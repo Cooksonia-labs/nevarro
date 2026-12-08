@@ -93,6 +93,13 @@ Nevarro is **AGPL-3.0** ([`LICENSE`](LICENSE)). Contributor-facing docs: [`READM
   addresses, the `in.flimsi.app` inbound domain, the `flimsi_security_pass` cookie and the
   `flimsi:` prefix swept by `lib/storage-namespace.ts` are load-bearing for live data. Renaming
   any of them logs users out or breaks mail routing.
+- **Two repositories.** Development, CI and Railway deploys happen in the private
+  `Clarke-inc/nevarro-archive`. The public `Clarke-inc/nevarro` is a copy:
+  `.github/workflows/sync-public.yml` copies the **files** of `main` there after every push
+  (never history, a generic commit message, token `PUBLIC_REPO_TOKEN`). So everything merged
+  to `main` here is published within minutes: treat every commit as public. Never push this
+  repository's history to the public one, and never commit to the public one directly — the
+  next sync overwrites it. Outside pull requests are applied here by hand (`CONTRIBUTING.md`).
 - **Public repo hygiene.** No real user addresses, IDs, personal names or local paths in tests,
   fixtures, docs or follow-ups. Security findings that are still open never go in the tree;
   they are added to `SECURITY-REVIEW.md` once fixed.
@@ -830,7 +837,8 @@ the production origin isn't in it.
 
 ## Branch protection (enabled)
 
-`main` on `Clarke-inc/nevarro` is **protected** (enabled 2026-06-14, after the
+`main` on `Clarke-inc/nevarro-archive` (named `Clarke-inc/nevarro` until the
+open-source release on 2026-12-08) is **protected** (enabled 2026-06-14, after the
 repo transferred to the Clarke-inc org). Merges require all CI status checks to
 pass **and** the branch to be up to date (`strict`): `Lint + format check`,
 `Typecheck`, `API tests`, `Web tests`, `E2E (Playwright)`,
@@ -849,7 +857,7 @@ re-merged a stale branch over a newer one and broke the build).
 Practical effect: you can't merge a PR until its checks are green and it's
 rebased on the latest `main` — so keep finishing/merging one PR before starting
 the next, and `git fetch && rebase origin/main` if main moved. To change the
-rule set: `gh api -X PUT repos/Clarke-inc/nevarro/branches/main/protection --input <body>`.
+rule set: `gh api -X PUT repos/Clarke-inc/nevarro-archive/branches/main/protection --input <body>`.
 
 ## When in Doubt
 

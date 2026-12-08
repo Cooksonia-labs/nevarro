@@ -39,6 +39,15 @@ See the [README](README.md#quick-start-local-development) for the manual steps a
 4. **Follow the conventions** below and the area notes in [CLAUDE.md](CLAUDE.md).
 5. **Open a pull request** against `main` and fill in the template.
 
+### How an accepted change lands
+
+This repository is published from the maintainers' development repository, which is
+also where the hosted service deploys from; every change there is copied here
+automatically. So a pull request is reviewed and discussed here as normal, but it is not
+merged with the button: once it is approved, a maintainer applies it in the development
+repository with you credited as co-author, and it arrives back here in the next sync. Your
+pull request is then closed with a link to that change.
+
 ### Commit messages
 
 [Conventional commits](https://www.conventionalcommits.org/): `type(scope): subject`, with the

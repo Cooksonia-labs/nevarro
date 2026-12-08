@@ -1,0 +1,79 @@
+# Copies this repository's `main` into the public open-source repository,
+# Clarke-inc/nevarro, after every push to `main`.
+#
+# Why this exists: development and deploys (Railway) stay on the private
+# repository, Clarke-inc/nevarro-archive. Its history holds material that was
+# redacted for the open-source release, so it can never be made public or
+# pushed whole. This job copies the *files* only — never commits, branches or
+# tags — and records each sync as one new commit on the public `main` with a
+# generic message, because a private commit message could describe unreleased
+# or still-open security work.
+#
+# Setup (once): a fine-grained token with Contents and Workflows read/write on
+# Clarke-inc/nevarro only, saved here as the Actions secret PUBLIC_REPO_TOKEN.
+# See followups/open-source-release-operator-steps.md.
+#
+# This file is published with everything else. The `if:` below keeps it from
+# running anywhere but the private repository, so in the public copy it never
+# starts and needs no secret.
+name: Sync to public repository
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One sync at a time, in order: a newer push waits rather than racing an older
+# one to the public `main`.
+concurrency:
+  group: sync-public-mirror
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: Sync to Clarke-inc/nevarro
+    if: github.repository == 'Clarke-inc/nevarro-archive'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require the token
+        env:
+          TOKEN: ${{ secrets.PUBLIC_REPO_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::PUBLIC_REPO_TOKEN is not set, so the public repository cannot be updated. See followups/open-source-release-operator-steps.md."
+            exit 1
+          fi
+
+      - name: Check out this repository
+        uses: actions/checkout@v4
+        with:
+          path: private
+          persist-credentials: false
+
+      - name: Check out the public repository
+        uses: actions/checkout@v4
+        with:
+          repository: Clarke-inc/nevarro
+          ref: main
+          path: public
+          token: ${{ secrets.PUBLIC_REPO_TOKEN }}
+
+      - name: Copy the files across
+        run: rsync -a --delete --exclude='/.git/' private/ public/
+
+      - name: Commit and push
+        working-directory: public
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The public repository already matches; nothing to sync."
+            exit 0
+          fi
+          git -c user.name="nevarro-sync" -c user.email="hello@nevarroapp.com" \
+            commit -q -m "Sync from the development repository" \
+            -m "$(git diff --cached --shortstat HEAD 2>/dev/null || true)"
+          git push origin HEAD:main
+          echo "Synced: $(git diff --stat HEAD~1 HEAD | tail -1)"
