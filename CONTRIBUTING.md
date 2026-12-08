@@ -21,7 +21,7 @@ belong to. If a change reverses one, say so in the issue.
 ## Setting up
 
 ```bash
-git clone https://github.com/Clarke-inc/nevarro.git
+git clone https://github.com/Cooksonia-labs/nevarro.git
 cd nevarro
 pnpm start:local          # Docker services, migrations, demo data, API + web
 ```

@@ -6,9 +6,9 @@
 
 ## How the two repositories fit together
 
-- **`Clarke-inc/nevarro-archive` (private)** — where all work happens. Railway
+- **`Cooksonia-labs/nevarro-archive` (private)** — where all work happens. Railway
   deploys from it, exactly as before the release; nothing in Railway changed.
-- **`Clarke-inc/nevarro` (public)** — the open-source copy.
+- **`Cooksonia-labs/nevarro` (public)** — the open-source copy.
   `.github/workflows/sync-public.yml` copies the files of `main` into it after
   every push. It never copies history.
 
@@ -19,14 +19,14 @@ The sync needs a token that can write to the public repository.
 1. Create a fine-grained token at
    [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new):
    - **Name** `nevarro-public-sync`; **Expiration** 1 year (diarise renewal).
-   - **Resource owner** `Clarke-inc`.
-   - **Repository access** → Only select repositories → `Clarke-inc/nevarro`.
+   - **Resource owner** `Cooksonia-labs`.
+   - **Repository access** → Only select repositories → `Cooksonia-labs/nevarro`.
    - **Permissions** → Repository permissions → **Contents: Read and write**
      and **Workflows: Read and write**. Leave everything else as it is.
    - **Generate token** and copy it.
 2. If the organization requires approval for fine-grained tokens, approve it
-   under Clarke-inc → Settings → Personal access tokens → Pending requests.
-3. In `Clarke-inc/nevarro-archive` → Settings → Secrets and variables →
+   under Cooksonia-labs → Settings → Personal access tokens → Pending requests.
+3. In `Cooksonia-labs/nevarro-archive` → Settings → Secrets and variables →
    Actions → **New repository secret**: name `PUBLIC_REPO_TOKEN`, paste the
    token, **Add secret**.
 4. Actions tab → **Sync to public repository** → **Run workflow** → `main`.
@@ -34,7 +34,7 @@ The sync needs a token that can write to the public repository.
 
 ## 2. Public repository settings
 
-In `Clarke-inc/nevarro` → Settings:
+In `Cooksonia-labs/nevarro` → Settings:
 
 - **Advanced Security** (named _Code security_ on some accounts): turn on
   Private vulnerability reporting (the security link in `SECURITY.md` needs

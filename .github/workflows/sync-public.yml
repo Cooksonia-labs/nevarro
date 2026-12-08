@@ -1,8 +1,8 @@
 # Copies this repository's `main` into the public open-source repository,
-# Clarke-inc/nevarro, after every push to `main`.
+# Cooksonia-labs/nevarro, after every push to `main`.
 #
 # Why this exists: development and deploys (Railway) stay on the private
-# repository, Clarke-inc/nevarro-archive. Its history holds material that was
+# repository, Cooksonia-labs/nevarro-archive. Its history holds material that was
 # redacted for the open-source release, so it can never be made public or
 # pushed whole. This job copies the *files* only — never commits, branches or
 # tags — and records each sync as one new commit on the public `main` with a
@@ -10,7 +10,7 @@
 # or still-open security work.
 #
 # Setup (once): a fine-grained token with Contents and Workflows read/write on
-# Clarke-inc/nevarro only, saved here as the Actions secret PUBLIC_REPO_TOKEN.
+# Cooksonia-labs/nevarro only, saved here as the Actions secret PUBLIC_REPO_TOKEN.
 # See followups/open-source-release-operator-steps.md.
 #
 # This file is published with everything else. The `if:` below keeps it from
@@ -34,8 +34,8 @@ permissions:
 
 jobs:
   sync:
-    name: Sync to Clarke-inc/nevarro
-    if: github.repository == 'Clarke-inc/nevarro-archive'
+    name: Sync to Cooksonia-labs/nevarro
+    if: github.repository == 'Cooksonia-labs/nevarro-archive'
     runs-on: ubuntu-24.04
     steps:
       - name: Require the token
@@ -56,7 +56,7 @@ jobs:
       - name: Check out the public repository
         uses: actions/checkout@v4
         with:
-          repository: Clarke-inc/nevarro
+          repository: Cooksonia-labs/nevarro
           ref: main
           path: public
           token: ${{ secrets.PUBLIC_REPO_TOKEN }}

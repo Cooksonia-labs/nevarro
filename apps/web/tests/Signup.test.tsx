@@ -14,7 +14,7 @@ vi.mock('../src/lib/paywall', () => ({
   get PAYWALL() {
     return paywall.on;
   },
-  SOURCE_REPO_URL: 'https://github.com/Clarke-inc/nevarro',
+  SOURCE_REPO_URL: 'https://github.com/Cooksonia-labs/nevarro',
 }));
 
 function renderSignup(path: string) {

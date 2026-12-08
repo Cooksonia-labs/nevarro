@@ -35,4 +35,4 @@ export const PAYWALL: boolean = false;
  * here. A fork that runs its own modified instance must point this at its own
  * repository.
  */
-export const SOURCE_REPO_URL = 'https://github.com/Clarke-inc/nevarro';
+export const SOURCE_REPO_URL = 'https://github.com/Cooksonia-labs/nevarro';

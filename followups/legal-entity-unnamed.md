@@ -51,8 +51,8 @@ is a decision, not an oversight, but it has consequences worth writing down:
 ## Safe resume
 
 1. Decide the entity: sole proprietor under the maintainer's own name, a registered
-   business name, or an incorporated company. (The GitHub org is `Clarke-inc`,
-   which may indicate a company already exists — unverified.)
+   business name, or an incorporated company. (The GitHub org is `Cooksonia-labs`, formerly
+   `Clarke-inc`; the trading name is Cooksonia, not a registered company as far as is known.)
 2. Name it in two places: the intro paragraph of both `EnglishBody()` and
    `FrenchBody()` in `Terms.tsx`, and a controller line in `Privacy.tsx`.
 3. Bump `LAST_UPDATED` in whichever files change (it is a hand-maintained

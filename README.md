@@ -3,7 +3,7 @@
 **A newsletter reader and discovery app.** Subscribe to newsletters inside Nevarro and their
 issues arrive in a calm reading inbox instead of your personal email.
 
-[![CI](https://github.com/Clarke-inc/nevarro/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Clarke-inc/nevarro/actions/workflows/ci.yml)
+[![CI](https://github.com/Cooksonia-labs/nevarro/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Cooksonia-labs/nevarro/actions/workflows/ci.yml)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 
 Nevarro is free and open source. The hosted version runs at **[nevarroapp.com](https://nevarroapp.com)**,
@@ -44,7 +44,7 @@ and every feature is available to every account. You can also run your own copy.
 You need **Node 20+**, **pnpm 9** (`corepack enable`) and **Docker** with Compose v2.
 
 ```bash
-git clone https://github.com/Clarke-inc/nevarro.git
+git clone https://github.com/Cooksonia-labs/nevarro.git
 cd nevarro
 pnpm start:local
 ```
@@ -132,7 +132,7 @@ Found a security problem? Please don't open a public issue. See **[SECURITY.md](
 
 ## Licence
 
-Copyright © 2026 Clarke Inc. and contributors.
+Copyright © 2026 Cooksonia and contributors.
 
 Nevarro is free software: you can redistribute it and/or modify it under the terms of the
 **GNU Affero General Public License, version 3** ([LICENSE](LICENSE)). If you run a modified

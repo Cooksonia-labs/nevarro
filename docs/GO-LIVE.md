@@ -57,7 +57,7 @@ back is a record edit.
 Goal: the whole stack running on `*.up.railway.app` URLs.
 
 - [ ] railway.com → **New Project** → add the **PostgreSQL** and **Redis** plugins.
-- [ ] Create the four services from `Clarke-inc/nevarro` per the table in
+- [ ] Create the four services from `Cooksonia-labs/nevarro` per the table in
       `DEPLOYMENT.md`: `api`, `worker`, `web`, `search`. On each: enable
       **"Wait for CI"**; healthcheck **`/ready`** on `api` (not `/health` — it
       answers 200 with a dead database) and `/health` on `search`.

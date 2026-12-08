@@ -182,6 +182,6 @@ the next Dependabot run on `main` and confirm the check suite concludes
 `success` rather than `failure`:
 
 ```bash
-gh api repos/Clarke-inc/nevarro/commits/main/check-suites \
+gh api repos/Cooksonia-labs/nevarro/commits/main/check-suites \
   -q '.check_suites[] | "\(.app.name): \(.status)/\(.conclusion // "-")"'
 ```

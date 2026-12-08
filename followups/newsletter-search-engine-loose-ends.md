@@ -3,7 +3,7 @@
 **Status: Open (all 8 phases built; integration + account-side remain)** — Phases
 1–8 all built/merged (Phase 3 semantic embeddings on `feat/search-semantic`).
 Remaining: schedule the crawl cron + account-side Railway deploy (the search
-service). Branch protection is now **enabled** (repo on Clarke-inc org). The
+service). Branch protection is now **enabled** (repo on Cooksonia-labs org). The
 inbox/cost reconciliation is **handled**: real subscriptions materialize via
 ingestion when issues arrive, and catalog subscriptions before that show in a
 "Following (not yet receiving)" section on the Subscriptions page (reads the

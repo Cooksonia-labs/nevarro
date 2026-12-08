@@ -3,7 +3,7 @@
 Newsletter ingestion, storage, and reading system. A pnpm monorepo, TypeScript from the database
 to the DOM, with one Python service for search.
 
-[![CI](https://github.com/Clarke-inc/nevarro/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Clarke-inc/nevarro/actions/workflows/ci.yml)
+[![CI](https://github.com/Cooksonia-labs/nevarro/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Cooksonia-labs/nevarro/actions/workflows/ci.yml)
 
 This is the deep technical tour. For what Nevarro is and how to run it, start with the
 [README](../README.md); for running your own copy, [SELF-HOSTING.md](SELF-HOSTING.md).

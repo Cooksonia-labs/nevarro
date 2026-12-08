@@ -1,16 +1,16 @@
 # Runbook: Branch protection on `main`
 
-> **Already enabled** (2026-06-14, after the repo moved to the Clarke-inc org).
+> **Already enabled** (2026-06-14, after the repo moved to the Cooksonia-labs org).
 > This documents the current rule set and how to change it — it is no longer a
 > "set this up" guide.
 
-`main` on `Clarke-inc/nevarro` refuses a merge until **eleven** required status
+`main` on `Cooksonia-labs/nevarro` refuses a merge until **eleven** required status
 checks pass **and** the branch is up to date (`strict`).
 
 Read the live rule rather than trusting this file:
 
 ```bash
-gh api repos/Clarke-inc/nevarro/branches/main/protection \
+gh api repos/Cooksonia-labs/nevarro/branches/main/protection \
   --jq '.required_status_checks | {strict, contexts}'
 ```
 
@@ -54,7 +54,7 @@ The UI works, but the API is the reliable path — it replaces the whole
 `required_status_checks` block, so send the full list every time:
 
 ```bash
-gh api -X PUT repos/Clarke-inc/nevarro/branches/main/protection --input body.json
+gh api -X PUT repos/Cooksonia-labs/nevarro/branches/main/protection --input body.json
 ```
 
 Beyond status checks, the rule also has: require a PR before merging, require

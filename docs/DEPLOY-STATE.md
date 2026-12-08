@@ -134,7 +134,7 @@ inspected**. The origin check above is the one thing neither CI nor a healthchec
 
 **One fix. Nothing else was touched.**
 
-**[#379](https://github.com/Clarke-inc/nevarro/pull/379) — `fix(scripts): require a port
+**[#379](https://github.com/Cooksonia-labs/nevarro/pull/379) — `fix(scripts): require a port
 before calling a bundle origin localhost`** (merged, squash, `df18ac1`)
 
 `scripts/verify-live.sh:115` matched a bare `https?://localhost` and reported

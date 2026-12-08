@@ -1,7 +1,7 @@
 # Deploy & payments readiness
 
 **Status: Code-ready — waiting on owner.** All application code is built, merged,
-and green on `main` (`Clarke-inc/nevarro`). The remaining work is **account-side**
+and green on `main` (`Cooksonia-labs/nevarro`). The remaining work is **account-side**
 (dashboards, domains, secrets, billing) and is intentionally left for the owner
 to do after testing. This note is the checklist to pick up from.
 
@@ -13,7 +13,7 @@ Everything code-side is done: Dockerfiles for `api`, `worker`, `web`, and
 `search`; CI gating; `docs/DEPLOY.md` is the full runbook. To go live:
 
 1. Railway → New Project → add **Postgres** + **Redis** plugins.
-2. Create 4 services from this repo (`Clarke-inc/nevarro`), per `docs/DEPLOY.md`:
+2. Create 4 services from this repo (`Cooksonia-labs/nevarro`), per `docs/DEPLOY.md`:
    - `api` (`apps/api/Dockerfile`), `worker` (`apps/api/Dockerfile.worker`),
      `web` (`apps/web/Dockerfile`), `search` (root dir `services/search`).
    - Set the env vars from the runbook's tables. `JWT_SECRET` **must match**

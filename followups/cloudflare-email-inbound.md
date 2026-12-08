@@ -130,7 +130,7 @@ incoming email → Email Routing → email() Worker → POST /api/email/inbound?
 - **The worker's CI job is not yet a _required_ check.** It runs on every PR but branch
   protection still lists only the original eight, so a red worker job cannot block a merge
   until it is added:
-  `gh api -X PUT repos/Clarke-inc/nevarro/branches/main/protection --input <body>`
+  `gh api -X PUT repos/Cooksonia-labs/nevarro/branches/main/protection --input <body>`
 - ~~**Email Routing is not configured.**~~ **Done.** `in.nevarroapp.com` MX points at
   `route1/2/3.mx.cloudflare.net` and a zone catch-all delivers to the Worker
   (`enabled, action: worker:nevarro-email-worker`). See the corrections at the top: the
