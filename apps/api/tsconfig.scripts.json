@@ -1,0 +1,27 @@
+{
+  // `tsconfig.json` includes `src/**` only, so everything under `scripts/` has
+  // always shipped untypechecked — `pnpm typecheck` reports success without
+  // having looked at any of it. A one-shot script that is run by hand against
+  // production is a bad place for the compiler to be silent.
+  //
+  // Separate config rather than widening `include`, because the main one is
+  // also the API's build input and `scripts/` must not land in `dist`.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": ["scripts/**/*", "src/**/*"],
+  // Two scripts that do not currently compile. Found by switching this on for
+  // the first time (2026-09-07) — they are pre-existing and unrelated to the
+  // hydration work that added this file, so they are excluded rather than
+  // fixed here, and named rather than hidden behind a narrower `include`:
+  //
+  //   gemini-smoke.ts        — 4 errors; `Citation` grew/lost a `domain` field
+  //                            and `AskGenerationInput` changed shape under it.
+  //   recheck-blocked-feeds.ts — 2 errors; unchecked array indexing under
+  //                            `noUncheckedIndexedAccess`.
+  //
+  // Tracked in followups/scripts-untypechecked.md. Deleting an entry from this
+  // list is the fix; adding one needs a reason.
+  "exclude": ["scripts/gemini-smoke.ts", "scripts/recheck-blocked-feeds.ts"]
+}

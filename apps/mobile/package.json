@@ -1,0 +1,42 @@
+{
+  "name": "@nevarro/mobile",
+  "version": "0.0.0",
+  "description": "Nevarro mobile app (Expo). Not containerised, but its package.json is a build input to the api, worker and web images — all three Dockerfiles copy every workspace package.json so pnpm install --frozen-lockfile can resolve the workspace graph.",
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@expo/vector-icons": "^15.0.3",
+    "@nevarro/api-client": "workspace:*",
+    "@nevarro/hooks": "workspace:*",
+    "@gorhom/bottom-sheet": "^5.2.14",
+    "@tanstack/react-query": "^5.100.10",
+    "expo": "~54.0.33",
+    "expo-constants": "~17.0.7",
+    "expo-device": "~7.0.3",
+    "expo-haptics": "~15.0.8",
+    "expo-linking": "~7.0.5",
+    "expo-notifications": "~0.29.13",
+    "expo-router": "~4.0.16",
+    "expo-secure-store": "~14.0.1",
+    "expo-status-bar": "~3.0.9",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-gesture-handler": "~2.20.2",
+    "react-native-reanimated": "~4.1.1",
+    "react-native-safe-area-context": "4.12.0",
+    "react-native-screens": "~4.4.0",
+    "react-native-webview": "13.12.5"
+  },
+  "devDependencies": {
+    "@types/react": "~19.1.0",
+    "typescript": "~5.9.2"
+  },
+  "private": true,
+  "license": "AGPL-3.0-only"
+}

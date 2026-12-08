@@ -1,0 +1,107 @@
+[
+  {
+    "domain": "bloomberg.com",
+    "name": "Money Stuff",
+    "signup_url": "https://www.bloomberg.com/account/newsletters/money-stuff"
+  },
+  {
+    "domain": "axios.com",
+    "name": "Axios Pro Rata",
+    "signup_url": "https://www.axios.com/newsletters/axios-pro-rata"
+  },
+  {
+    "domain": "marginalrevolution.com",
+    "name": "Marginal Revolution",
+    "signup_url": "https://marginalrevolution.com/"
+  },
+  {
+    "domain": "tldr.tech",
+    "name": "TLDR",
+    "signup_url": "https://tldr.tech/"
+  },
+  {
+    "domain": "moneycontrol.com",
+    "name": "Moneycontrol Pro",
+    "signup_url": "https://www.moneycontrol.com/"
+  },
+  {
+    "domain": "momentum.asia",
+    "name": "Momentum Works",
+    "signup_url": "https://thelowdown.momentum.asia/"
+  },
+  {
+    "domain": "moneysavingexpert.com",
+    "name": "Money Saving Expert",
+    "signup_url": "https://www.moneysavingexpert.com/"
+  },
+  {
+    "domain": "sifted.eu",
+    "name": "Sifted",
+    "signup_url": "https://sifted.eu/"
+  },
+  {
+    "domain": "thedefiant.io",
+    "name": "The Defiant",
+    "signup_url": "https://thedefiant.io/"
+  },
+  {
+    "domain": "join1440.com",
+    "name": "1440",
+    "signup_url": "https://join1440.com/"
+  },
+  {
+    "domain": "thepourover.org",
+    "name": "The Pour Over",
+    "signup_url": "https://www.thepourover.org/"
+  },
+  {
+    "domain": "tldr.tech/ai",
+    "name": "TLDR AI",
+    "signup_url": "https://tldr.tech/ai"
+  },
+  {
+    "domain": "producthunt.com",
+    "name": "Product Hunt Daily",
+    "signup_url": "https://www.producthunt.com/newsletters"
+  },
+  {
+    "domain": "tokyodev.com",
+    "name": "Tokyo Dev",
+    "signup_url": "https://www.tokyodev.com/"
+  },
+  {
+    "domain": "businessoffashion.com",
+    "name": "The Business of Fashion",
+    "signup_url": "https://www.businessoffashion.com/"
+  },
+  {
+    "domain": "cbinsights.com",
+    "name": "CB Insights",
+    "signup_url": "https://www.cbinsights.com/newsletter"
+  },
+  {
+    "domain": "levelup.gitconnected.com",
+    "name": "Level Up Coding",
+    "signup_url": "https://levelup.gitconnected.com/"
+  },
+  {
+    "domain": "tldr.tech/webdev",
+    "name": "TLDR Web Dev",
+    "signup_url": "https://tldr.tech/webdev/"
+  },
+  {
+    "domain": "stackedmarketer.com",
+    "name": "Stacked Marketer",
+    "signup_url": "https://stackedmarketer.com/"
+  },
+  {
+    "domain": "creatorscience.com",
+    "name": "Creator Science",
+    "signup_url": "https://creatorscience.com/"
+  },
+  {
+    "domain": "punchbowl.news",
+    "name": "Punchbowl News",
+    "signup_url": "https://punchbowl.news/"
+  }
+]

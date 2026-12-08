@@ -1,0 +1,284 @@
+# Dependabot configuration — SECURITY UPDATES ONLY, grouped to keep noise apart
+# from signal.
+#
+# ── Why this file exists ─────────────────────────────────────────────────────
+# Turning Dependabot alerts on (2026-08-30) surfaced 126 open alerts in one go.
+# A full hand triage — recorded in SECURITY-REVIEW.md and PR #428 — found
+# exactly ONE whose vulnerable code path attacker-controlled input actually
+# reaches (`linkify-it`, under `mailparser`, on the inbound email path).
+#
+# The other 125 were not "not yet fixed". They were unreachable, for three
+# distinct reasons. Those reasons are what the groups below encode. The point
+# is not to hide alerts — it is that a single ungrouped stream of 125 makes the
+# 126th, which is real, indistinguishable from the rest.
+#
+# ── Version updates are OFF ──────────────────────────────────────────────────
+# `open-pull-requests-limit: 0` is the documented way to disable version updates
+# for an ecosystem. Security update PRs are explicitly exempt from that limit
+# and still open normally, so this yields security-only behaviour.
+#
+# Do not remove the zeros unless you actually want routine dependency-bump PRs.
+# This repo has never had them, and 1600+ packages would produce a lot.
+#
+# ── Every group says `applies-to: security-updates` ──────────────────────────
+# Security updates are UNGROUPED by default; `groups` defaults to version
+# updates. Omit that key and these groups would apply only to version updates —
+# which are disabled above — so they would silently do nothing at all.
+#
+# ── Order is load-bearing ────────────────────────────────────────────────────
+# A dependency lands in the FIRST group whose patterns it matches. Most specific
+# first, catch-all last. Reordering these changes what gets grouped where.
+#
+# ── Four packages are pinned in package.json, not handled here (2026-09-02) ──
+# `js-yaml`, `deepmerge-ts`, `ip-address` and `tmp` are raised to non-vulnerable
+# versions by `pnpm.overrides` in the root package.json. Don't "clean those up".
+#
+# They are transitive, and Dependabot's security jobs run `allowed-updates:
+# direct` with `update-subdependencies: false` — so it could not fix them and
+# errored instead of skipping, failing four Dependabot Updates runs on every
+# push to main. A failing job opens no security PRs for the packages involved,
+# which would hide a future reachable advisory in the same tree.
+#
+# Note the three that failed were scoped to `/apps/extension`, which has NO
+# entry below. Jobs for an unconfigured directory get defaults — no groups and,
+# more importantly, no `ignore` conditions — so an ignore rule added to the `/`
+# entry would not have reached them. Adding an entry for that directory is what
+# a future ignore-based fix would need.
+#
+# Reasoning and the reachability analysis (they were never reachable; that is
+# not why they were fixed): followups/dependabot-triage-2026-09-01.md
+#
+# ── TWO packages are IGNORED, because grouping does NOT reliably save you (2026-09-08)
+# The note above says a grouped job absorbs an unfixable transitive dependency.
+# That claim is too strong, and BOTH of the repo's npm jobs disprove it:
+#
+#   /                    extract-zip  security_update_not_found      -> job ERRORED
+#   /services/email-worker  sharp     security_update_not_possible   -> job ERRORED
+#
+# The same `/` run tolerated `security_update_not_possible` for @vitest/mocker
+# and js-yaml without erroring, so the sub-type alone does not predict it. The
+# asymmetry is not explained here because it is not understood — what IS
+# established by measurement is that a grouped job can and does fail, and the
+# only lever that reliably stops it is `ignore`.
+#
+# `sharp` is transitive under wrangler -> miniflare, the local Workers simulator
+# @cloudflare/vitest-pool-workers runs tests in. `services/email-worker` has
+# `"dependencies": {}` — literally zero production dependencies — so it is test
+# tooling and is in no deployed bundle. Dependabot cannot fix it anyway: "A
+# patched version exists for sharp, but the available update path still resolves
+# it to 0.33.5".
+#
+# The `extract-zip` case, in full:
+#
+#   | extract-zip | security_update_not_found | {"dependency-name": "extract-zip",
+#                                               "dependency-version": "2.0.1"} |
+#   Error: The updater encountered one or more errors.
+#
+# The two advisories (GHSA-7pqw-9j4j-h8q3, GHSA-jmr9-qjv8-65gv — symlink path
+# traversal on extract) are `<= 2.0.1` with `firstPatchedVersion: NONE`, and
+# 2.0.1 is the newest version npm has. The package is unmaintained. So an
+# override cannot fix it the way `js-yaml` and friends were fixed, and every
+# Dependabot run fails until it is ignored.
+#
+# THAT FAILURE BLOCKS PRODUCTION DEPLOYS. Railway gates on GitHub check suites,
+# so a failed Dependabot run marks the deploy SKIPPED and main never reaches
+# production. This was found the hard way: PR #576 merged with all 14 CI checks
+# green, and the site kept serving the previous build because two unrelated
+# Dependabot runs happened to fire on that commit and fail. The previous merge
+# (#573) deployed fine only because no Dependabot run fired on it.
+#
+# Reachability, checked rather than assumed:
+#   `pnpm why extract-zip --prod` matches NOTHING. It is dev-only, reached via
+#   @lhci/cli -> lighthouse -> puppeteer-core -> @puppeteer/browsers, where it
+#   unzips a Chrome build downloaded from Google by puppeteer. No Dockerfile
+#   references lhci or lighthouse, so it is in no shipped image. The archive it
+#   extracts is not attacker-controlled.
+#
+# If extract-zip ever ships a fix, delete the ignore and let it upgrade.
+
+version: 2
+
+updates:
+  # ───────────────────────────────────────────────────────────────────────────
+  # The pnpm workspace (root `pnpm-lock.yaml` — apps/* and packages/*).
+  # This is where 92 of the 126 alerts landed.
+  # ───────────────────────────────────────────────────────────────────────────
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    open-pull-requests-limit: 0
+    # Unfixable and unreachable — see the header. Without this the whole job
+    # errors, and a failed check suite stops Railway deploying main.
+    ignore:
+      - dependency-name: 'extract-zip'
+      # image-size (2026-09-30). Same class as extract-zip: unreachable, and
+      # only "fixable" by a MAJOR bump forced on a toolchain that does not ship.
+      #
+      # Reachability, checked rather than assumed: its ONLY parents in
+      # pnpm-lock.yaml are `metro@0.83.3` and `metro@0.83.7` — the React Native
+      # bundler, reached via apps/mobile. That app is not built, tested or
+      # shipped by CI (the Docker matrix is api/worker/web/search, and there is
+      # no EAS or store publish workflow), which is the same reason the
+      # `mobile-unshipped` group below exists and already lists `metro`.
+      #
+      # Dependabot wants 2.0.3; the tree resolves 1.2.1, so the only lever is an
+      # override forcing image-size 2.x onto Metro. That risks breaking the
+      # mobile build to patch a path no shipped artefact contains — a worse
+      # trade than ignoring it. If apps/mobile ever ships, re-triage this with
+      # the rest of that group before release.
+      - dependency-name: 'image-size'
+    groups:
+      # apps/mobile is NOT built, tested or shipped by CI — the Docker matrix
+      # covers api, worker, web and search only, and there is no EAS or store
+      # publish workflow. 16 alerts came from its Expo/React Native toolchain,
+      # INCLUDING BOTH CRITICALS (`tar`, `shell-quote`, both under
+      # @expo/vector-icons). Dormant only because the app does not ship.
+      #
+      # Treat this group as a gate, not a pass: if mobile ever ships, its
+      # contents need re-triaging from scratch before release.
+      #
+      # Caveat worth knowing: grouping matches dependency NAMES, and in a single
+      # pnpm workspace mobile shares many transitive names with the API
+      # (undici, ws, nanoid, postcss, js-yaml, brace-expansion...). Those cannot
+      # be separated by name, so they fall through to the groups below and stay
+      # visible. Only the distinctly-Expo packages are captured here.
+      mobile-unshipped:
+        applies-to: security-updates
+        patterns:
+          - 'expo'
+          - 'expo-*'
+          - '@expo/*'
+          - 'react-native'
+          - 'react-native-*'
+          - '@react-native/*'
+          - '@react-native-community/*'
+          - 'metro'
+          - 'metro-*'
+
+      # apps/extension is likewise never built or shipped by CI. Its only
+      # flagged direct dependency is @mozilla/readability; @crxjs is its build
+      # plugin. Same gate rule as mobile — re-triage before the extension ships.
+      extension-unshipped:
+        applies-to: security-updates
+        patterns:
+          - '@mozilla/readability'
+          - '@crxjs/*'
+
+      # Build and test tooling — vite, rollup, postcss, esbuild, eslint,
+      # prettier, playwright, @lhci/cli and their trees. 60 of the 125
+      # non-reachable alerts were this: code that runs on a developer's laptop
+      # or in a CI runner, never in front of a user.
+      #
+      # `dependency-type: development` is the lever that does the separating;
+      # it is deliberately placed before the runtime catch-all so dev trees do
+      # not dilute it.
+      dev-tooling:
+        applies-to: security-updates
+        dependency-type: 'development'
+        patterns:
+          - '*'
+
+      # Everything reaching a user: apps/api (Fastify, Railway) and the
+      # apps/web bundle. THIS IS THE GROUP TO READ FIRST — it is the only one
+      # that can contain another `linkify-it`.
+      #
+      # Small by construction. The triage found only 11 distinct packages in the
+      # production graphs of the two deployed JS surfaces, so anything landing
+      # here deserves the reachability question asked properly: is the
+      # vulnerable path actually called, and by whom.
+      runtime:
+        applies-to: security-updates
+        patterns:
+          - '*'
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # apps/extension — part of the SAME pnpm workspace as the `/` entry above;
+  # it has no lockfile of its own. This entry exists to stop the update jobs
+  # ERRORING, not to change what gets updated.
+  #
+  # Dependabot indexes every package.json separately, so alerts attributed to
+  # apps/extension/package.json spawn jobs scoped to this directory. Without an
+  # entry here those jobs ran with defaults: no groups, no ignore conditions,
+  # `allowed-updates: direct` and `update-subdependencies: false`.
+  #
+  # Every alert here is on a TRANSITIVE package (the extension's own deps are
+  # @mozilla/readability, react, react-dom, @crxjs/vite-plugin, vite,
+  # typescript, @types/*). So Dependabot was asked to fix a sub-dependency it
+  # is not permitted to touch, and an UNGROUPED security job treats that as a
+  # fatal `security_update_not_possible` — four failed runs on every push to
+  # main, one per package, for js-yaml / deepmerge-ts / ip-address / undici.
+  #
+  # A GROUPED job does not. Measured on the `/` run of 2026-09-02: 19
+  # `update_not_possible` occurrences, zero job errors — it logs "Nothing to
+  # update for Dependency Group" and exits 0. That difference is the whole
+  # reason this entry exists, and it is why a catch-all group is required
+  # rather than optional. Deleting the group re-breaks the runs.
+  #
+  # `open-pull-requests-limit: 0` keeps this security-only, same as every other
+  # entry. Grouping does NOT suppress a fixable advisory — those still open a
+  # PR, grouped instead of one-per-package.
+  # ───────────────────────────────────────────────────────────────────────────
+  - package-ecosystem: 'npm'
+    directory: '/apps/extension'
+    schedule:
+      interval: 'weekly'
+    open-pull-requests-limit: 0
+    groups:
+      extension-transitive:
+        applies-to: security-updates
+        patterns:
+          - '*'
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # services/email-worker — its own package-lock.json, outside the pnpm
+  # workspace.
+  #
+  # This manifest has ZERO production dependencies: wrangler, vitest,
+  # @cloudflare/vitest-pool-workers and typescript are all devDependencies, and
+  # src/ imports exactly one local module. The deployed Worker bundle therefore
+  # contains no third-party code at all. All 20 of its alerts (undici x16,
+  # sharp, ws, esbuild) are build tooling.
+  #
+  # One group, because the distinction the other entry draws does not exist
+  # here — there is no runtime tier to separate out.
+  # ───────────────────────────────────────────────────────────────────────────
+  - package-ecosystem: 'npm'
+    directory: '/services/email-worker'
+    schedule:
+      interval: 'weekly'
+    open-pull-requests-limit: 0
+    # Transitive under wrangler -> miniflare; this manifest has zero production
+    # dependencies. Grouped and STILL fatal — see the header. Without this the
+    # job errors and Railway will not deploy main.
+    ignore:
+      - dependency-name: 'sharp'
+    groups:
+      email-worker-tooling:
+        applies-to: security-updates
+        patterns:
+          - '*'
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # services/search — Python FastAPI, deployed. Two manifests:
+  # requirements.txt (runtime) and requirements-dev.txt (pytest, mypy).
+  #
+  # Split rather than lumped, because unlike the worker above this service
+  # genuinely has both tiers, and `auth.py` verifies session JWTs — the runtime
+  # half is a real trust boundary.
+  # ───────────────────────────────────────────────────────────────────────────
+  - package-ecosystem: 'pip'
+    directory: '/services/search'
+    schedule:
+      interval: 'weekly'
+    open-pull-requests-limit: 0
+    groups:
+      search-dev:
+        applies-to: security-updates
+        dependency-type: 'development'
+        patterns:
+          - '*'
+      search-runtime:
+        applies-to: security-updates
+        patterns:
+          - '*'

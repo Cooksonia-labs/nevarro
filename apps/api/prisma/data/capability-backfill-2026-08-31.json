@@ -1,0 +1,2217 @@
+{
+  "measuredAt": "2026-08-31T00:00:00.000Z",
+  "probeVersion": 1,
+  "method": "deriveFeedUrls + parseFeed from apps/api/src/services/newsletter-feed.ts; excerpt test = median readTimeSeconds of 8 most recent < 90 (subscription-manager EXCERPT_READ_SECONDS)",
+  "caveats": [
+    "redirects followed automatically, which is more permissive than the product \u2014 if anything this over-counts feeds, not under",
+    "catalogProvider is seed metadata, not a fingerprint: loaded as platformSource=CATALOG",
+    "feed availability drifts \u2014 morningbrew.com returned 200/40 items on 2026-08-20 and 403 to every user-agent on 2026-08-31"
+  ],
+  "rows": [
+    {
+      "domain": "aftermath.site",
+      "feedState": "FULL",
+      "feedUrl": "https://aftermath.site/feed",
+      "feedItemCount": 15,
+      "feedMedianReadSec": 249,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "afterschool.dev",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "TIMEOUT_DNS",
+      "catalogProvider": "beehiiv"
+    },
+    {
+      "domain": "ageofinvention.xyz",
+      "feedState": "FULL",
+      "feedUrl": "https://www.ageofinvention.xyz/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 2207,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "ai-supremacy.com",
+      "feedState": "FULL",
+      "feedUrl": "https://www.ai-supremacy.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 145,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "aidailybrief.beehiiv.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "PARSE_FAILED",
+      "catalogProvider": "beehiiv"
+    },
+    {
+      "domain": "aisnakeoil.com",
+      "feedState": "FULL",
+      "feedUrl": "https://aisnakeoil.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 927,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "aitoolreport.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "beehiiv"
+    },
+    {
+      "domain": "aiweekly.co",
+      "feedState": "THIN",
+      "feedUrl": "https://aiweekly.co/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "andrewchen.com",
+      "feedState": "FULL",
+      "feedUrl": "https://andrewchen.com/feed",
+      "feedItemCount": 15,
+      "feedMedianReadSec": 337,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "androidweekly.net",
+      "feedState": "FULL",
+      "feedUrl": "https://androidweekly.net/rss",
+      "feedItemCount": 24,
+      "feedMedianReadSec": 189.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "architecturenotes.co",
+      "feedState": "FULL",
+      "feedUrl": "https://architecturenotes.co/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 201.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "astralcodexten.com",
+      "feedState": "FULL",
+      "feedUrl": "https://www.astralcodexten.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 650,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "austinkleon.com",
+      "feedState": "THIN",
+      "feedUrl": "https://austinkleon.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 30.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "awealthofcommonsense.com",
+      "feedState": "THIN",
+      "feedUrl": "https://awealthofcommonsense.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "axios.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "BLOCKED_403",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "axios.com/newsletters/axios-pro-rata",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "BLOCKED_403",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "bankless.com",
+      "feedState": "THIN",
+      "feedUrl": "https://bankless.com/feed",
+      "feedItemCount": 100,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "banklesshq.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "ben-evans.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "TIMEOUT_DNS",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "bensbites.com",
+      "feedState": "FULL",
+      "feedUrl": "https://bensbites.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 245.5,
+      "feedFailureReason": null,
+      "catalogProvider": "beehiiv"
+    },
+    {
+      "domain": "betakit.com",
+      "feedState": "FULL",
+      "feedUrl": "https://betakit.com/feed",
+      "feedItemCount": 150,
+      "feedMedianReadSec": 140.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "bigtechnology.com",
+      "feedState": "FULL",
+      "feedUrl": "https://www.bigtechnology.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 134.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "bitsaboutmoney.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": null,
+      "catalogProvider": "ghost"
+    },
+    {
+      "domain": "blockworks.co",
+      "feedState": "THIN",
+      "feedUrl": "https://blockworks.co/feed",
+      "feedItemCount": 50,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "blog.bytebytego.com",
+      "feedState": "FULL",
+      "feedUrl": "https://blog.bytebytego.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 673,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "bloomberg.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "BLOCKED_403",
+      "catalogProvider": "bloomberg"
+    },
+    {
+      "domain": "businessoffashion.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "BLOCKED_403",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "bytes.dev",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "canarymedia.com",
+      "feedState": "THIN",
+      "feedUrl": "https://canarymedia.com/feed",
+      "feedItemCount": 100,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "capitalbrief.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "cbinsights.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "PARSE_FAILED",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "cbinsights.com/newsletter",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "PARSE_FAILED",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "cenital.com",
+      "feedState": "FULL",
+      "feedUrl": "https://cenital.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 475.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "changelog.com",
+      "feedState": "FULL",
+      "feedUrl": "https://changelog.com/feed",
+      "feedItemCount": 50,
+      "feedMedianReadSec": 90.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "chartr.co",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "TIMEOUT_DNS",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "chinatalk.media",
+      "feedState": "FULL",
+      "feedUrl": "https://chinatalk.media/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 841.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "cogitospace.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "TIMEOUT_DNS",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "condia.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "TIMEOUT_DNS",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "console.dev",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "PARSE_FAILED",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "contxto.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "PARSE_FAILED",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "countercraft.substack.com",
+      "feedState": "FULL",
+      "feedUrl": "https://countercraft.substack.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 658,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "creatorscience.com",
+      "feedState": "FULL",
+      "feedUrl": "https://creatorscience.com/feed",
+      "feedItemCount": 15,
+      "feedMedianReadSec": 244.5,
+      "feedFailureReason": null,
+      "catalogProvider": "convertkit"
+    },
+    {
+      "domain": "css-weekly.com",
+      "feedState": "THIN",
+      "feedUrl": "https://css-weekly.com/feed",
+      "feedItemCount": 24,
+      "feedMedianReadSec": 31,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "dailymaverick.co.za",
+      "feedState": "THIN",
+      "feedUrl": "https://dailymaverick.co.za/rss",
+      "feedItemCount": 52,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "danielmiessler.com",
+      "feedState": "FULL",
+      "feedUrl": "https://danielmiessler.com/feed",
+      "feedItemCount": 128,
+      "feedMedianReadSec": 135.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "dataengineeringweekly.com",
+      "feedState": "FULL",
+      "feedUrl": "https://www.dataengineeringweekly.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 234.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "datascienceweekly.org",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "dbweekly.com",
+      "feedState": "FULL",
+      "feedUrl": "https://dbweekly.com/rss",
+      "feedItemCount": 4,
+      "feedMedianReadSec": 176,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "deconstructoroffun.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "deeplearning.ai",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "deeplearningweekly.com",
+      "feedState": "FULL",
+      "feedUrl": "https://www.deeplearningweekly.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 259,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "defector.com",
+      "feedState": "THIN",
+      "feedUrl": "https://defector.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 57,
+      "feedFailureReason": null,
+      "catalogProvider": "pico"
+    },
+    {
+      "domain": "demandcurve.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "densediscovery.com",
+      "feedState": "FULL",
+      "feedUrl": "https://densediscovery.com/feed",
+      "feedItemCount": 100,
+      "feedMedianReadSec": 128.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "devopsish.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "devopsweekly.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "dezeen.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "BLOCKED_403",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "disrupt-africa.com",
+      "feedState": "FULL",
+      "feedUrl": "https://disrupt-africa.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 114,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "doomberg.substack.com",
+      "feedState": "FULL",
+      "feedUrl": "https://doomberg.substack.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 140.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "entrackr.com",
+      "feedState": "THIN",
+      "feedUrl": "https://entrackr.com/rss",
+      "feedItemCount": 50,
+      "feedMedianReadSec": 76,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "erictopol.substack.com",
+      "feedState": "FULL",
+      "feedUrl": "https://erictopol.substack.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 208.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "europeancorrespondent.com",
+      "feedState": "FULL",
+      "feedUrl": "https://europeancorrespondent.com/feed.xml",
+      "feedItemCount": 100,
+      "feedMedianReadSec": 193.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "every.to",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "PARSE_FAILED",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "examine.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "BLOCKED_403",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "execsum.co",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "experimental-history.com",
+      "feedState": "FULL",
+      "feedUrl": "https://experimental-history.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 797.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "exponentialview.co",
+      "feedState": "FULL",
+      "feedUrl": "https://www.exponentialview.co/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 117,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "eye-on.ai",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "filtercoffee.substack.com",
+      "feedState": "FULL",
+      "feedUrl": "https://filtercoffee.substack.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 345,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "finanz-szene.de",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "OTHER_500",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "finimize.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "OTHER_405",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "finshots.in",
+      "feedState": "FULL",
+      "feedUrl": "https://finshots.in/feed",
+      "feedItemCount": 15,
+      "feedMedianReadSec": 378.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "frontendfoc.us",
+      "feedState": "FULL",
+      "feedUrl": "https://frontendfoc.us/rss",
+      "feedItemCount": 4,
+      "feedMedianReadSec": 243,
+      "feedFailureReason": null,
+      "catalogProvider": "cooperpress"
+    },
+    {
+      "domain": "fs.blog",
+      "feedState": "THIN",
+      "feedUrl": "https://fs.blog/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 66,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "futurestartup.com",
+      "feedState": "THIN",
+      "feedUrl": "https://futurestartup.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "futuretools.io",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "garbageday.email",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "beehiiv"
+    },
+    {
+      "domain": "generalist.com",
+      "feedState": "FULL",
+      "feedUrl": "https://www.generalist.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 160,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "going.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "golangweekly.com",
+      "feedState": "FULL",
+      "feedUrl": "https://golangweekly.com/rss",
+      "feedItemCount": 4,
+      "feedMedianReadSec": 192,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "gradientflow.com",
+      "feedState": "FULL",
+      "feedUrl": "https://gradientflow.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 372,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "gritcap.io",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "hackernewsletter.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "mailchimp"
+    },
+    {
+      "domain": "heated.world",
+      "feedState": "FULL",
+      "feedUrl": "https://heated.world/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 310,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "heathercoxrichardson.substack.com",
+      "feedState": "FULL",
+      "feedUrl": "https://heathercoxrichardson.substack.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 159,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "heatmap.news",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "honest-broker.com",
+      "feedState": "FULL",
+      "feedUrl": "https://www.honest-broker.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 371,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "huddleup.dev",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "huddleup.substack.com",
+      "feedState": "THIN",
+      "feedUrl": "https://huddleup.substack.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 78,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "huyenchip.com",
+      "feedState": "FULL",
+      "feedUrl": "https://huyenchip.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 741,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "importai.net",
+      "feedState": "FULL",
+      "feedUrl": "https://importai.net/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 633.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "inc42.com",
+      "feedState": "FULL",
+      "feedUrl": "https://inc42.com/feed",
+      "feedItemCount": 24,
+      "feedMedianReadSec": 123.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "interconnected.blog",
+      "feedState": "FULL",
+      "feedUrl": "https://interconnected.blog/feed",
+      "feedItemCount": 15,
+      "feedMedianReadSec": 272,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "interconnects.ai",
+      "feedState": "FULL",
+      "feedUrl": "https://interconnects.ai/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 414,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "iosdevweekly.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "jamesclear.com",
+      "feedState": "FULL",
+      "feedUrl": "https://jamesclear.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 475,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "japanoptimist.substack.com",
+      "feedState": "FULL",
+      "feedUrl": "https://japanoptimist.substack.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 802.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "javascriptweekly.com",
+      "feedState": "FULL",
+      "feedUrl": "https://javascriptweekly.com/rss",
+      "feedItemCount": 4,
+      "feedMedianReadSec": 277.5,
+      "feedFailureReason": null,
+      "catalogProvider": "cooperpress"
+    },
+    {
+      "domain": "join1440.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "BLOCKED_403",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "koreatechtoday.com",
+      "feedState": "FULL",
+      "feedUrl": "https://koreatechtoday.com/feed",
+      "feedItemCount": 883,
+      "feedMedianReadSec": 336.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "kotlinweekly.net",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "PARSE_FAILED",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "kr-asia.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "PARSE_FAILED",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "lastweekin.ai",
+      "feedState": "FULL",
+      "feedUrl": "https://lastweekin.ai/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 158,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "lastweekinaws.com",
+      "feedState": "FULL",
+      "feedUrl": "https://lastweekinaws.com/feed",
+      "feedItemCount": 12,
+      "feedMedianReadSec": 423.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "latamlist.com",
+      "feedState": "THIN",
+      "feedUrl": "https://latamlist.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 37,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "latent.space",
+      "feedState": "FULL",
+      "feedUrl": "https://latent.space/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 440.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "lennysnewsletter.com",
+      "feedState": "FULL",
+      "feedUrl": "https://lennysnewsletter.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 139.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "levelup.gitconnected.com",
+      "feedState": "THIN",
+      "feedUrl": "https://levelup.gitconnected.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "lithub.com",
+      "feedState": "FULL",
+      "feedUrl": "https://lithub.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 480.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "litquidity.io",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "TIMEOUT_DNS",
+      "catalogProvider": "beehiiv"
+    },
+    {
+      "domain": "londoncentric.media",
+      "feedState": "FULL",
+      "feedUrl": "https://londoncentric.media/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 573,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "lucidityinsights.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "lynalden.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "OTHER_202",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "machinelearningmastery.com",
+      "feedState": "THIN",
+      "feedUrl": "https://machinelearningmastery.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "magasin.substack.com",
+      "feedState": "FULL",
+      "feedUrl": "https://magasin.substack.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 325.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "magazine.sebastianraschka.com",
+      "feedState": "FULL",
+      "feedUrl": "https://magazine.sebastianraschka.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 1123.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "marginalrevolution.com",
+      "feedState": "THIN",
+      "feedUrl": "https://marginalrevolution.com/feed",
+      "feedItemCount": 15,
+      "feedMedianReadSec": 32,
+      "feedFailureReason": null,
+      "catalogProvider": "wordpress"
+    },
+    {
+      "domain": "marketingexamples.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "medianama.com",
+      "feedState": "FULL",
+      "feedUrl": "https://medianama.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 226,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "menabytes.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "OTHER_202",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "milkroad.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "PARSE_FAILED",
+      "catalogProvider": "beehiiv"
+    },
+    {
+      "domain": "mindstream.news",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "PARSE_FAILED",
+      "catalogProvider": "beehiiv"
+    },
+    {
+      "domain": "momentum.asia",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "moneycontrol.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "OTHER_503",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "moneysavingexpert.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "BLOCKED_403",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "morningbrew.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "BLOCKED_403",
+      "catalogProvider": "sailthru"
+    },
+    {
+      "domain": "naavik.co",
+      "feedState": "FULL",
+      "feedUrl": "https://naavik.co/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 826.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "nautil.us",
+      "feedState": "THIN",
+      "feedUrl": "https://nautil.us/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "nesslabs.com",
+      "feedState": "FULL",
+      "feedUrl": "https://nesslabs.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 473.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "netinterest.co",
+      "feedState": "FULL",
+      "feedUrl": "https://www.netinterest.co/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 159.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "newsletter.bloomberg.com/money-stuff",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "TIMEOUT_DNS",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "newsletter.pragmaticengineer.com",
+      "feedState": "FULL",
+      "feedUrl": "https://newsletter.pragmaticengineer.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 397.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "nextdraft.com",
+      "feedState": "THIN",
+      "feedUrl": "https://nextdraft.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "noahpinion.blog",
+      "feedState": "FULL",
+      "feedUrl": "https://www.noahpinion.blog/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 573.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "nodeweekly.com",
+      "feedState": "FULL",
+      "feedUrl": "https://nodeweekly.com/rss",
+      "feedItemCount": 4,
+      "feedMedianReadSec": 190,
+      "feedFailureReason": null,
+      "catalogProvider": "cooperpress"
+    },
+    {
+      "domain": "nordic9.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "notboring.co",
+      "feedState": "FULL",
+      "feedUrl": "https://www.notboring.co/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 371.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "nowiknow.com",
+      "feedState": "FULL",
+      "feedUrl": "https://nowiknow.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 175,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "numlock.com",
+      "feedState": "FULL",
+      "feedUrl": "https://www.numlock.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 253,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "ofdollarsanddata.com",
+      "feedState": "FULL",
+      "feedUrl": "https://ofdollarsanddata.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 325.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "oneusefulthing.org",
+      "feedState": "FULL",
+      "feedUrl": "https://www.oneusefulthing.org/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 424.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "orbitalindex.com",
+      "feedState": "FULL",
+      "feedUrl": "https://orbitalindex.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 383,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "pandaily.com",
+      "feedState": "THIN",
+      "feedUrl": "https://pandaily.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 84.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "parentdata.org",
+      "feedState": "THIN",
+      "feedUrl": "https://parentdata.org/feed",
+      "feedItemCount": 16,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "payloadspace.com",
+      "feedState": "FULL",
+      "feedUrl": "https://payloadspace.com/feed",
+      "feedItemCount": 13,
+      "feedMedianReadSec": 108,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "peterattiamd.com",
+      "feedState": "THIN",
+      "feedUrl": "https://peterattiamd.com/feed",
+      "feedItemCount": 24,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "platformer.news",
+      "feedState": "FULL",
+      "feedUrl": "https://platformer.news/feed",
+      "feedItemCount": 15,
+      "feedMedianReadSec": 866,
+      "feedFailureReason": null,
+      "catalogProvider": "ghost"
+    },
+    {
+      "domain": "pointer.io",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "OTHER_410",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "politico.eu",
+      "feedState": "FULL",
+      "feedUrl": "https://politico.eu/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 92.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "pomp.substack.com",
+      "feedState": "FULL",
+      "feedUrl": "https://pomp.substack.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 325.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "popular.info",
+      "feedState": "FULL",
+      "feedUrl": "https://popular.info/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 208,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "postgresweekly.com",
+      "feedState": "FULL",
+      "feedUrl": "https://postgresweekly.com/rss",
+      "feedItemCount": 4,
+      "feedMedianReadSec": 171.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "pragmaticengineer.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "producthunt.com",
+      "feedState": "THIN",
+      "feedUrl": "https://producthunt.com/feed",
+      "feedItemCount": 50,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "profit.pakistantoday.com.pk",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "punchbowl.news",
+      "feedState": "THIN",
+      "feedUrl": "https://punchbowl.news/rss",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "pycoders.com",
+      "feedState": "FULL",
+      "feedUrl": "https://pycoders.com/feed",
+      "feedItemCount": 3,
+      "feedMedianReadSec": 198,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "pythonweekly.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "PARSE_FAILED",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "quantamagazine.org",
+      "feedState": "THIN",
+      "feedUrl": "https://quantamagazine.org/feed",
+      "feedItemCount": 5,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "quastor.org",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "PARSE_FAILED",
+      "catalogProvider": "beehiiv"
+    },
+    {
+      "domain": "reactnewsletter.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "readtangle.com",
+      "feedState": "FULL",
+      "feedUrl": "https://readtangle.com/feed",
+      "feedItemCount": 15,
+      "feedMedianReadSec": 134.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "readthepeak.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "refactoring.fm",
+      "feedState": "FULL",
+      "feedUrl": "https://refactoring.fm/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 214.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "resiclubanalytics.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "review.firstround.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "rubyweekly.com",
+      "feedState": "FULL",
+      "feedUrl": "https://rubyweekly.com/rss",
+      "feedItemCount": 4,
+      "feedMedianReadSec": 228.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "saastr.com",
+      "feedState": "FULL",
+      "feedUrl": "https://saastr.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 332,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "sahilbloom.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "beehiiv"
+    },
+    {
+      "domain": "semafor.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "semianalysis.com",
+      "feedState": "FULL",
+      "feedUrl": "https://semianalysis.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 1002,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "sidebar.io",
+      "feedState": "THIN",
+      "feedUrl": "https://sidebar.io/feed.xml",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "sifted.eu",
+      "feedState": "THIN",
+      "feedUrl": "https://sifted.eu/feed",
+      "feedItemCount": 24,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "slowboring.com",
+      "feedState": "THIN",
+      "feedUrl": "https://slowboring.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 47.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "snaxshot.com",
+      "feedState": "THIN",
+      "feedUrl": "https://www.snaxshot.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "snowball.xyz",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "PARSE_FAILED",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "softwareleadweekly.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "spec.fm",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "sreweekly.com",
+      "feedState": "THIN",
+      "feedUrl": "https://sreweekly.com/feed",
+      "feedItemCount": 5,
+      "feedMedianReadSec": 89,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "stackedmarketer.com",
+      "feedState": "THIN",
+      "feedUrl": "https://stackedmarketer.com/rss",
+      "feedItemCount": 8,
+      "feedMedianReadSec": 63,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "stackoverflow.blog/newsletter",
+      "feedState": "THIN",
+      "feedUrl": "https://stackoverflow.blog/feed",
+      "feedItemCount": 40,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "startupeable.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "OTHER_202",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "stears.co",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "stratechery.com",
+      "feedState": "THIN",
+      "feedUrl": "https://stratechery.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "passport"
+    },
+    {
+      "domain": "sumapositiva.com",
+      "feedState": "FULL",
+      "feedUrl": "https://www.sumapositiva.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 564.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "superhuman.ai",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "beehiiv"
+    },
+    {
+      "domain": "tech.eu",
+      "feedState": "FULL",
+      "feedUrl": "https://tech.eu/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 91.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "techcabal.com",
+      "feedState": "FULL",
+      "feedUrl": "https://techcabal.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 415.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "techcollectivesea.com",
+      "feedState": "FULL",
+      "feedUrl": "https://techcollectivesea.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 305,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "techinasia.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "BLOCKED_403",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "technode.com",
+      "feedState": "THIN",
+      "feedUrl": "https://technode.com/feed",
+      "feedItemCount": 2000,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "tedium.co",
+      "feedState": "FULL",
+      "feedUrl": "https://tedium.co/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 566,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "the-decoder.com",
+      "feedState": "THIN",
+      "feedUrl": "https://the-decoder.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "the-ken.com",
+      "feedState": "THIN",
+      "feedUrl": "https://the-ken.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "theankler.com",
+      "feedState": "FULL",
+      "feedUrl": "https://theankler.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 172,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "theathletic.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "PARSE_FAILED",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "thebrowser.com",
+      "feedState": "THIN",
+      "feedUrl": "https://thebrowser.com/feed",
+      "feedItemCount": 1,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "thebulwark.com",
+      "feedState": "THIN",
+      "feedUrl": "https://thebulwark.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 47,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "thecontinent.org",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "thedailyaus.com.au",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "thedailyupside.com",
+      "feedState": "FULL",
+      "feedUrl": "https://thedailyupside.com/feed",
+      "feedItemCount": 50,
+      "feedMedianReadSec": 127,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "thedefiant.io",
+      "feedState": "THIN",
+      "feedUrl": "https://thedefiant.io/feed",
+      "feedItemCount": 100,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "thediff.co",
+      "feedState": "THIN",
+      "feedUrl": "https://thediff.co/feed",
+      "feedItemCount": 5,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "theflip.africa",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "thefp.com",
+      "feedState": "FULL",
+      "feedUrl": "https://thefp.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 104.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "thegradient.pub",
+      "feedState": "FULL",
+      "feedUrl": "https://thegradient.pub/feed",
+      "feedItemCount": 15,
+      "feedMedianReadSec": 1123,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "thehustle.co",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "BLOCKED_403",
+      "catalogProvider": "sailthru"
+    },
+    {
+      "domain": "theinformation.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "BLOCKED_403",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "theknowledge.io",
+      "feedState": "FULL",
+      "feedUrl": "https://theknowledge.io/feed",
+      "feedItemCount": 15,
+      "feedMedianReadSec": 238.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "thekobeissiletter.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "themarginalian.org",
+      "feedState": "FULL",
+      "feedUrl": "https://themarginalian.org/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 337,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "themarketingmillennials.com",
+      "feedState": "FULL",
+      "feedUrl": "https://themarketingmillennials.com/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 421.5,
+      "feedFailureReason": null,
+      "catalogProvider": "beehiiv"
+    },
+    {
+      "domain": "themorningcontext.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "theneurondaily.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "PARSE_FAILED",
+      "catalogProvider": "beehiiv"
+    },
+    {
+      "domain": "thepointsguy.com",
+      "feedState": "FULL",
+      "feedUrl": "https://thepointsguy.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 434,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "thepourover.org",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "BLOCKED_403",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "theprofile.substack.com",
+      "feedState": "FULL",
+      "feedUrl": "https://theprofile.substack.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 187.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "theresanaiforthat.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "BLOCKED_403",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "therundown.ai",
+      "feedState": "THIN",
+      "feedUrl": "https://therundown.ai/feed",
+      "feedItemCount": 50,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "beehiiv"
+    },
+    {
+      "domain": "thesequence.substack.com",
+      "feedState": "THIN",
+      "feedUrl": "https://thesequence.substack.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 48.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "theskimm.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "this-week-in-rust.org",
+      "feedState": "FULL",
+      "feedUrl": "https://this-week-in-rust.org/rss",
+      "feedItemCount": 4,
+      "feedMedianReadSec": 561.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "tim.blog",
+      "feedState": "FULL",
+      "feedUrl": "https://tim.blog/feed",
+      "feedItemCount": 10,
+      "feedMedianReadSec": 1447.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "tldr.tech",
+      "feedState": "THIN",
+      "feedUrl": "https://tldr.tech/rss",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "tldr.tech/ai",
+      "feedState": "THIN",
+      "feedUrl": "https://tldr.tech/rss",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "tldr.tech/webdev",
+      "feedState": "THIN",
+      "feedUrl": "https://tldr.tech/rss",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "todayintabs.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "tokyodev.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "BLOCKED_403",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "towardsdatascience.com",
+      "feedState": "THIN",
+      "feedUrl": "https://towardsdatascience.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "trapital.co",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "trungphan.substack.com",
+      "feedState": "FULL",
+      "feedUrl": "https://trungphan.substack.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 1616.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "uxdesignweekly.com",
+      "feedState": "THIN",
+      "feedUrl": "https://uxdesignweekly.com/feed",
+      "feedItemCount": 1,
+      "feedMedianReadSec": 47,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "vietcetera.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "TIMEOUT_DNS",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "vittles.substack.com",
+      "feedState": "FULL",
+      "feedUrl": "https://vittles.substack.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 164.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "volts.wtf",
+      "feedState": "FULL",
+      "feedUrl": "https://volts.wtf/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 2953.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "wamda.com",
+      "feedState": "FULL",
+      "feedUrl": "https://wamda.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 185.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "waterandmusic.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "ABSENT_404",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "webtoolsweekly.com",
+      "feedState": "THIN",
+      "feedUrl": "https://webtoolsweekly.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 30,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "weekinethereum.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": "PARSE_FAILED",
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "wheresyoured.at",
+      "feedState": "FULL",
+      "feedUrl": "https://wheresyoured.at/feed",
+      "feedItemCount": 15,
+      "feedMedianReadSec": 1242.5,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "whyisthisinteresting.com",
+      "feedState": "NONE",
+      "feedUrl": null,
+      "feedItemCount": 0,
+      "feedMedianReadSec": null,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "whyisthisinteresting.substack.com",
+      "feedState": "FULL",
+      "feedUrl": "https://whyisthisinteresting.substack.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 163,
+      "feedFailureReason": null,
+      "catalogProvider": "substack"
+    },
+    {
+      "domain": "workweek.com",
+      "feedState": "FULL",
+      "feedUrl": "https://workweek.com/feed",
+      "feedItemCount": 6,
+      "feedMedianReadSec": 107.5,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    },
+    {
+      "domain": "workweek.com/brand/the-marketing-millennials",
+      "feedState": "FULL",
+      "feedUrl": "https://workweek.com/feed",
+      "feedItemCount": 6,
+      "feedMedianReadSec": 107.5,
+      "feedFailureReason": null,
+      "catalogProvider": "beehiiv"
+    },
+    {
+      "domain": "yourstory.com",
+      "feedState": "FULL",
+      "feedUrl": "https://yourstory.com/feed",
+      "feedItemCount": 20,
+      "feedMedianReadSec": 189,
+      "feedFailureReason": null,
+      "catalogProvider": "custom"
+    }
+  ]
+}

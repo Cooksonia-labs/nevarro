@@ -1,0 +1,3512 @@
+{
+  "_comment": "SNAPSHOT of the crawler-discovered rows in search_catalog_newsletter, exported read-only from production on 2026-09-08. Committed so the build never needs a database: apps/web/Dockerfile copies only `packages` and `apps/web`, and Railway's Postgres is reachable only on an internal hostname. Regenerate with the query in scripts/sync-from-seed.mjs's header when the crawler has found more.",
+  "exportedAt": "2026-09-08",
+  "source": "search_catalog_newsletter (Nevarro Production)",
+  "count": 438,
+  "rows": [
+    {
+      "domain": "11houses.substack.com",
+      "provider": "substack",
+      "name": "11 Cheap Houses in Europe",
+      "description": "A dream home in Europe doesn't have to cost a fortune. Real listings around €100k, twice a week. Click to read 11 Cheap Houses in Europe, by Filip Molcan, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Filip Molcan"
+    },
+    {
+      "domain": "365247newsletter.substack.com",
+      "provider": "substack",
+      "name": "365247 Sports",
+      "description": "Breaking down the business, money, strategy, and power shaping modern sport. Click to read 365247 Sports, by Tanish Arora, a Substack publication with thousands of subscribers.",
+      "category": "finance",
+      "author": "Tanish Arora"
+    },
+    {
+      "domain": "7secularsermons.substack.com",
+      "provider": "substack",
+      "name": "Psychophysics Penthouse Poetry",
+      "description": "www.sevensecularsermons.org Twitter: @7secularsermons. Click to read Psychophysics Penthouse Poetry, a Substack publication. Launched 2 months ago.",
+      "category": "science",
+      "author": "Psychophysics Penthouse Poetry"
+    },
+    {
+      "domain": "abyteofcoding.com",
+      "provider": "beehiiv",
+      "name": "A Byte of Coding Newsletter",
+      "description": "For software engineers who want to read something worth remembering.",
+      "category": "engineering",
+      "author": "Alex Zdanov"
+    },
+    {
+      "domain": "adlerscryptoinsights.substack.com",
+      "provider": "substack",
+      "name": "Adler 💎 Insight",
+      "description": "Too many signals, not enough clarity. Every week investors face the same question: buy, hold, or sell. Adler Premium turns complex market data into one clear weekly Bitcoin decision — BUY / HOLD / EXIT. Data, not emotion. Click to read Adler 💎 Insight, by Axel Adler Jr., a Substack publication with ",
+      "category": "crypto",
+      "author": "Axel Adler Jr."
+    },
+    {
+      "domain": "adorabletimes.substack.com",
+      "provider": "substack",
+      "name": "Adorable Times’ Newsletter",
+      "description": "The Dolce Vita in a timeless newsletter, sent out once a week. Click to read Adorable Times’ Newsletter, by Alberto @ Adorable Times, a Substack publication with thousands of subscribers.",
+      "category": "news",
+      "author": ""
+    },
+    {
+      "domain": "advancedbeginners.substack.com",
+      "provider": "substack",
+      "name": "Programming Feedback for Advanced Beginners",
+      "description": "Specific, real-world ways to make your code cleaner and more professional. Click to read Programming Feedback for Advanced Beginners, by Robert Heaton, a Substack publication with thousands of subscribers.",
+      "category": "engineering",
+      "author": "Robert Heaton"
+    },
+    {
+      "domain": "agintender.substack.com",
+      "provider": "substack",
+      "name": "Danny's Substack",
+      "description": "Not here to give answers—just vibing through different angles and perspectives. Click to read Danny's Substack, a Substack publication with hundreds of subscribers.",
+      "category": "uncategorized",
+      "author": "Danny"
+    },
+    {
+      "domain": "aibreakfast.beehiiv.com",
+      "provider": "beehiiv",
+      "name": "AI Breakfast",
+      "description": "Curated weekly analysis of the latest AI projects, products, and news",
+      "category": "ai",
+      "author": "AI Breakfast"
+    },
+    {
+      "domain": "aievaluation.substack.com",
+      "provider": "substack",
+      "name": "The AI Evaluation Substack",
+      "description": "A monthly digest of the latest developments, research trends and key initiatives in the realm of AI evaluation. Click to read The AI Evaluation Substack, a Substack publication with thousands of subscribers.",
+      "category": "ai",
+      "author": "AI Evaluation"
+    },
+    {
+      "domain": "aifordevelopers.substack.com",
+      "provider": "substack",
+      "name": "AI For Developers",
+      "description": "Official newsletter of aifordevelopers.org — a curated hub for developers building with AI. Weekly updates on the best tools, frameworks, APIs, and tips. Click to read AI For Developers, a Substack publication with tens of thousands of subscribers.",
+      "category": "ai",
+      "author": "AI For Developers"
+    },
+    {
+      "domain": "aihustle.beehiiv.com",
+      "provider": "beehiiv",
+      "name": "AI Hustle",
+      "description": "Stay up to date with the latest news and developments in AI. Join over 8,000 subscribers for free.",
+      "category": "ai",
+      "author": "The AI Hustle"
+    },
+    {
+      "domain": "aimarketingschool.beehiiv.com",
+      "provider": "beehiiv",
+      "name": "AI Marketing School",
+      "description": "AI-assisted marketing tools and techniques delivered bi-weekly. Read by teams at Apple, Microsoft, Fidelity, Lyft, and Forrester. For the risk-takers, opportunists, and future marketing leaders.",
+      "category": "ai",
+      "author": "AI Marketing School"
+    },
+    {
+      "domain": "airaroundai.substack.com",
+      "provider": "substack",
+      "name": "Air Around AI",
+      "description": "weekly newsletter for leaders. Click to read Air Around AI, by Pradeep Kumar, a Substack publication with thousands of subscribers.",
+      "category": "ai",
+      "author": "Pradeep Kumar"
+    },
+    {
+      "domain": "aitoolreport.beehiiv.com",
+      "provider": "beehiiv",
+      "name": "The AI Report",
+      "description": "You don’t need to be technical. Just informed. From Fortune 500 to first-time startups — 400,000 read The AI Report to lead with confidence.",
+      "category": "ai",
+      "author": "The AI Report"
+    },
+    {
+      "domain": "aiweekly.substack.com",
+      "provider": "substack",
+      "name": "True Positive Weekly",
+      "description": "The most important artificial intelligence and machine learning links of the week. Click to read True Positive Weekly, by Andriy Burkov, a Substack publication with tens of thousands of subscribers.",
+      "category": "ai",
+      "author": "Andriy Burkov"
+    },
+    {
+      "domain": "ajamesdraws.substack.com",
+      "provider": "substack",
+      "name": "Coffee in drawings out",
+      "description": "Drawing my life in little books. Helping you to do the same. Click to read Coffee in drawings out, by Andrew James, a Substack publication with thousands of subscribers.",
+      "category": "books",
+      "author": "Andrew James"
+    },
+    {
+      "domain": "alexamcdonald.substack.com",
+      "provider": "substack",
+      "name": "Alexa McDonald",
+      "description": "My personal newsletter where I share remote jobs, travel opportunities, and creator resources and opportunities, alongside my personal travel updates. Click to read Alexa McDonald, a Substack publication with tens of thousands of subscribers.",
+      "category": "news",
+      "author": "Alexa McDonald"
+    },
+    {
+      "domain": "aleximas.substack.com",
+      "provider": "substack",
+      "name": "Ghosts of Electricity",
+      "description": "Essays on the economics of AI and technological change. Click to read Ghosts of Electricity, by Alex Imas, a Substack publication with tens of thousands of subscribers.",
+      "category": "ai",
+      "author": "Alex Imas"
+    },
+    {
+      "domain": "aliedwards.substack.com",
+      "provider": "substack",
+      "name": "Echoes + Evidence",
+      "description": "Thoughts on life + living + creativity with Ali Edwards. Click to read Echoes + Evidence, by Ali Edwards, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Ali Edwards"
+    },
+    {
+      "domain": "aliensideboob.substack.com",
+      "provider": "substack",
+      "name": "Alien Sideboob",
+      "description": "The column they wouldn't let me write for you. Click to read Alien Sideboob, by John Birmingham, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "John Birmingham"
+    },
+    {
+      "domain": "alternainewsletter.substack.com",
+      "provider": "substack",
+      "name": "Altern AI Newsletter",
+      "description": "Stay ahead in the world of AI with the Altern Newsletter — your daily dose of the latest AI news, cutting-edge tools, and expert-curated insights, delivered straight to your inbox by Altern team. Click to read Altern AI Newsletter, a Substack publication.",
+      "category": "ai",
+      "author": "Dariush Abbasi"
+    },
+    {
+      "domain": "americanweekender.substack.com",
+      "provider": "substack",
+      "name": "American Weekender",
+      "description": "The travel newsletter for food people. Expert recommendations and city guides to the best places to eat and drink in America. Publishing every Friday. Click to read American Weekender, a Substack publication with thousands of subscribers.",
+      "category": "news",
+      "author": "American Weekender"
+    },
+    {
+      "domain": "ammieyall.substack.com",
+      "provider": "substack",
+      "name": "Ammie Annotated",
+      "description": "Ammie Annotated is a close read on the life of a small business owner, art journaler, queer cutie, and book lover, shared through (arguably) too honest reflections and a behind the scenes look at creative life. Click to read Ammie Annotated, by Ammie Y’all, a Substack publication.",
+      "category": "business",
+      "author": "Ammie Y’all"
+    },
+    {
+      "domain": "amystewart.substack.com",
+      "provider": "substack",
+      "name": "It's Good to Be Here",
+      "description": "Be the artist in residence of your world. A weekly dose of wonder from artist and bestselling author Amy Stewart. Supporters get sketchbook and notebook tutorials and a deeper dive. Click to read It's Good to Be Here, by Amy Stewart, a Substack publication with tens of thousands of subscribers.",
+      "category": "music",
+      "author": "Amy Stewart"
+    },
+    {
+      "domain": "analognotes.substack.com",
+      "provider": "substack",
+      "name": "Analog Notes",
+      "description": "A creative space for film shooters. Whether you’re just starting out or deep in the darkroom, you’ll find guidance, community, and new ways to push your work forward. Click to read Analog Notes, by Sara Covey, a Substack publication with tens of thousands of subscribers.",
+      "category": "space",
+      "author": "Sara Covey"
+    },
+    {
+      "domain": "andyjpizza.substack.com",
+      "provider": "substack",
+      "name": "Andy J. Pizza's Audio / Visual Newsletter",
+      "description": "Stories and drawings about creative practice, self love, neurodivergence and Invisible Things. Click to read Andy J. Pizza's Audio / Visual Newsletter, a Substack publication with tens of thousands of subscribers.",
+      "category": "news",
+      "author": "Andy J. Pizza"
+    },
+    {
+      "domain": "angelcake.substack.com",
+      "provider": "substack",
+      "name": "angel cake",
+      "description": "enthusiastic and doesn't fix her typos. Click to read angel cake, by emily north, a Substack publication with tens of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "emily north"
+    },
+    {
+      "domain": "angryscrypto.substack.com",
+      "provider": "substack",
+      "name": "Angry's Crypto Academy",
+      "description": "Learn How to Make MASSIVE PROFIT in Crypto with Courses and Guides. Enter your email for the FREE Crypto Blueprint and start your journey to financial success! 📈💰. Click to read Angry's Crypto Academy, by Angry Guy, a Substack publication with thousands of subscribers.",
+      "category": "crypto",
+      "author": "Angry Guy"
+    },
+    {
+      "domain": "animation711.substack.com",
+      "provider": "substack",
+      "name": "Animation Jobs Newsletter",
+      "description": "Weekly Animation Jobs in 2D/3D, Illustration & Storyboard. Click to read Animation Jobs Newsletter, a Substack publication with tens of thousands of subscribers.",
+      "category": "news",
+      "author": "Animation Jobs"
+    },
+    {
+      "domain": "animationobsessive.substack.com",
+      "provider": "substack",
+      "name": "Animation Obsessive",
+      "description": "Exploring the best in animation from all around the world — part investigation, part treasure hunt. Click to read Animation Obsessive, by Animation Obsessive Staff, a Substack publication with tens of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Animation Obsessive Staff"
+    },
+    {
+      "domain": "annakloots.substack.com",
+      "provider": "substack",
+      "name": "Seek Magique",
+      "description": "A community of people who seek magic and strive to sparkle. Click to read Seek Magique, by Anna Kloots, a Substack publication with tens of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Anna Kloots"
+    },
+    {
+      "domain": "anntelnaes.substack.com",
+      "provider": "substack",
+      "name": "Open Windows- Ann Telnaes",
+      "description": "Ann Telnaes- Artist, visual storyteller, creator of \"Open Windows\". Click to read Open Windows- Ann Telnaes, a Substack publication with hundreds of thousands of subscribers.",
+      "category": "music",
+      "author": "Ann Telnaes"
+    },
+    {
+      "domain": "anthonymorganti.substack.com",
+      "provider": "substack",
+      "name": "Anthony Morganti on Photography",
+      "description": "A weekly newsletter where I offer my musings on photography and the photographic process that I developed over my 46 year career as a professional photographer. Click to read Anthony Morganti on Photography, a Substack publication with tens of thousands of subscribers.",
+      "category": "news",
+      "author": "Anthony Morganti"
+    },
+    {
+      "domain": "antongolub.substack.com",
+      "provider": "substack",
+      "name": "Anton Golub Newsletter",
+      "description": "Your access to my Newsletter on Crypto & Web3 industry, Market Making, Exchanges, RWAs and Stablecoins. Sign-up for Paid Subscription to access my paid products & services. Click to read Anton Golub Newsletter - Digital Assets, Crypto & Regulation, a Substack publication with thousands of subscriber",
+      "category": "crypto",
+      "author": "Anton Golub"
+    },
+    {
+      "domain": "arestlesstransplant.substack.com",
+      "provider": "substack",
+      "name": "A RESTLESS TRANSPLANT",
+      "description": "I've been warped by the rain, driven by the snow I'm drunk and dirty, don't you know And I'm still willin' Ramblings and Musings about Road Trips, hunting and a life spent closer to the land. Click to read A RESTLESS TRANSPLANT, by Foster Huntington, a Substack publication with thousands of subscrib",
+      "category": "uncategorized",
+      "author": "Foster Huntington"
+    },
+    {
+      "domain": "artblast.substack.com",
+      "provider": "substack",
+      "name": "ArtBlast",
+      "description": "Stop scrolling. 10-60+ art jobs in your inbox every morning. $7/month. Click to read ArtBlast | Art Jobs, by RibCage, a Substack publication with tens of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "RibCage"
+    },
+    {
+      "domain": "artdirection.substack.com",
+      "provider": "substack",
+      "name": "ART DIRECTION",
+      "description": "Art direction essays, frameworks, and visual research by Zoë Yasemin — covering image-making, brand strategy, fashion, and visual culture for art directors, photographers, and creative directors. Click to read ART DIRECTION, by Zoë Yasemin, a Substack publication with tens of thousands of subscriber",
+      "category": "business",
+      "author": "Zoë Yasemin"
+    },
+    {
+      "domain": "arteveryday.substack.com",
+      "provider": "substack",
+      "name": "Art Every Day",
+      "description": "The number 1 newsletter for Art Lovers This is great art - past and present - delivered to you daily. Monday to Friday. Click to read Art Every Day, by George Bothamley, a Substack publication with tens of thousands of subscribers.",
+      "category": "news",
+      "author": "George Bothamley"
+    },
+    {
+      "domain": "artgym.substack.com",
+      "provider": "substack",
+      "name": "ArtGym",
+      "description": "Build your skills as an illustrator through live practice sessions and a vibrant art community. Join professional instructors for structured, fun classes designed to develop your creative work and portfolio. Perfect for beginners to career artists. Click to read ArtGym, a Substack publication with t",
+      "category": "design",
+      "author": "Adam Ming"
+    },
+    {
+      "domain": "arthurkwonlee.substack.com",
+      "provider": "substack",
+      "name": "ARTHUR KWON LEE",
+      "description": "I paint the world the platforms try to erase. Christian. Anarchist. Independent artist. Terminated from YouTube after 100k subscribers in five months for asking why both parties serve the same foreign lobby. The work continues here. ARTHURKWONLEE.COM. Click to read ARTHUR KWON LEE, by 𝐀𝐫𝐭𝐡𝐮𝐫 𝐊𝐰𝐨𝐧 𝐋𝐞",
+      "category": "music",
+      "author": "𝐀𝐫𝐭𝐡𝐮𝐫 𝐊𝐰𝐨𝐧 𝐋𝐞𝐞"
+    },
+    {
+      "domain": "artistmorning.substack.com",
+      "provider": "substack",
+      "name": "The Artist Morning™",
+      "description": "I can help you build a joyful and courageous writing practice. Every week you’ll receive a creative writing exercise, a guided meditation, and a short video workshop to help you write with clarity and consistency. Click to read The Artist Morning™, by Darius Bashar, a Substack publication with thous",
+      "category": "music",
+      "author": "Darius Bashar"
+    },
+    {
+      "domain": "asgs-newsletter.ghost.io",
+      "provider": "ghost",
+      "name": "ASGS Newsletter",
+      "description": "Updates about ASGS and future updates within the Arcstone Kingswood Group of Companies",
+      "category": "news",
+      "author": ""
+    },
+    {
+      "domain": "aspnetcore.news",
+      "provider": "mailchimp",
+      "name": "ASP.NET Core News",
+      "description": "ASP.NET Core News is the only weekly newsletter dedicated to ASP.NET Core. Whether you build Razor Pages, MVC applications, Web APIs, Blazor, SignalR awesomeness, or anything else available on the ASP.NET Core platform, we've got you covered. Every Friday you will receive a weekly digest of the most",
+      "category": "startups",
+      "author": ""
+    },
+    {
+      "domain": "astralcodexten.substack.com",
+      "provider": "substack",
+      "name": "Astral Codex Ten",
+      "description": "P(A|B) = [P(A)*P(B|A)]/P(B), all the rest is commentary. Click to read Astral Codex Ten, by Scott Alexander, a Substack publication.",
+      "category": "uncategorized",
+      "author": "Scott Alexander"
+    },
+    {
+      "domain": "atelierlemonde.substack.com",
+      "provider": "substack",
+      "name": "Atelier’s Substack",
+      "description": "Hotel bookings + full-service trip design, hotel critiques, what’s on my radar (+ in my cart), and what I’m planning for my clients as a luxury travel designer. Click to read Atelier’s Substack, by Atelier Le Monde, a Substack publication with thousands of subscribers.",
+      "category": "design",
+      "author": "Atelier Le Monde"
+    },
+    {
+      "domain": "athenaalpha.substack.com",
+      "provider": "substack",
+      "name": "Athena Alpha",
+      "description": "Everything Bitcoin. Explained Simply. Click to read Athena Alpha, a Substack publication with thousands of subscribers.",
+      "category": "crypto",
+      "author": "Alpha"
+    },
+    {
+      "domain": "austinkleon.substack.com",
+      "provider": "substack",
+      "name": "Austin Kleon",
+      "description": "Weekly art, writing, and creative inspiration from the author of Steal Like an Artist and other bestsellers. Click to read Austin Kleon, a Substack publication with hundreds of thousands of subscribers.",
+      "category": "music",
+      "author": "Austin Kleon"
+    },
+    {
+      "domain": "bazabtc.substack.com",
+      "provider": "substack",
+      "name": "MARKET INSIGHTS",
+      "description": "TRADING CAMP August 24 Premium subscribers only❗️. Click to read MARKET INSIGHTS, a Substack with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "MARKET INSIGHTS"
+    },
+    {
+      "domain": "beauvoyagemedia.substack.com",
+      "provider": "substack",
+      "name": "Beau Voyage",
+      "description": "JOIN THE CLUB Recevez chaque semaine nos 5 plus gros coups de coeur. On a fouillé, déniché, et testé pour vous la crème de la crème du kiff. Inscrivez-vous à nos voyages Profitez de réductions exclusives sur nos marques préférées. Click to read Beau Voyage, a Substack publication with tens of thousa",
+      "category": "uncategorized",
+      "author": "Beau Voyage"
+    },
+    {
+      "domain": "bengretch.substack.com",
+      "provider": "substack",
+      "name": "Stealing Signals",
+      "description": "Identifying signal and noise for fantasy football. Click to read Stealing Signals, by Ben Gretch, a Substack publication with tens of thousands of subscribers.",
+      "category": "sports",
+      "author": "Ben Gretch"
+    },
+    {
+      "domain": "benjaminwilliamson.substack.com",
+      "provider": "substack",
+      "name": "Benjamin Williamson Photography",
+      "description": "I travel Maine and photograph some of the most beautiful and stunning landscapes and scenery in the country. I share photos of the week, location guides, regular features on how to get the most from your photography, and inspirational photo narratives. Click to read Benjamin Williamson Photography, ",
+      "category": "travel",
+      "author": "Benjamin Williamson"
+    },
+    {
+      "domain": "benthams.substack.com",
+      "provider": "substack",
+      "name": "Bentham's Newsletter",
+      "description": "Utilitarianism, ethical veganism, culture war stuff, philosophy, morality, and more! Click to read Bentham's Newsletter, by Bentham's Bulldog, a Substack publication with tens of thousands of subscribers.",
+      "category": "news",
+      "author": "Bentham's Bulldog"
+    },
+    {
+      "domain": "betterdev.link",
+      "provider": "mailchimp",
+      "name": "Better Dev Link",
+      "description": "A weekly news letter of resource around the web on becoming a better developer",
+      "category": "engineering",
+      "author": "Yeo.Space"
+    },
+    {
+      "domain": "beyondthepeloton.substack.com",
+      "provider": "substack",
+      "name": "Beyond the Peloton",
+      "description": "In-Depth Pro Cycling Analysis. Click to read Beyond the Peloton, by Spencer Martin, a Substack publication with tens of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Spencer Martin"
+    },
+    {
+      "domain": "big-buck-journal.ghost.io",
+      "provider": "ghost",
+      "name": "Big Buck Journal",
+      "description": "The journal for serious hunters.",
+      "category": "uncategorized",
+      "author": ""
+    },
+    {
+      "domain": "bigtechdigest.substack.com",
+      "provider": "substack",
+      "name": "Big Tech Digest",
+      "description": "An email with fresh tech articles from +300 Big Tech and startup engineering blogs like Netflix, Uber, Meta, Airbnb, Doordash sent to your mailbox every two weeks. Click to read Big Tech Digest, a Substack publication with thousands of subscribers.",
+      "category": "engineering",
+      "author": "Big Tech Digest"
+    },
+    {
+      "domain": "bitcoinben.substack.com",
+      "provider": "substack",
+      "name": "BitcoinBen’s Substack",
+      "description": "My personal Substack. Click to read BitcoinBen’s Substack, a Substack publication with thousands of subscribers.",
+      "category": "crypto",
+      "author": "BitcoinBen"
+    },
+    {
+      "domain": "bitcoinkatie.substack.com",
+      "provider": "substack",
+      "name": "Bitcoin Katie",
+      "description": "I help Gen Xers and beyond take control of their own money & build financial self-sovereignty with Bitcoin. Click to read Bitcoin Katie, by Katie Mestre, a Substack publication with thousands of subscribers.",
+      "category": "crypto",
+      "author": "Katie Mestre"
+    },
+    {
+      "domain": "bitcoinstrategy.substack.com",
+      "provider": "substack",
+      "name": "BitcoinStrategy",
+      "description": "Bitcoin on-chain & cycle analysis. Click to read BitcoinStrategy, a Substack publication with tens of thousands of subscribers.",
+      "category": "crypto",
+      "author": "Bitcoin Strategy"
+    },
+    {
+      "domain": "bitdigest.substack.com",
+      "provider": "substack",
+      "name": "BitDigest",
+      "description": "Delivered six days a week, BitDigest is the longest-running daily newsletter trusted by investors, founders, and executives for essential updates from government, corporate, and public markets across digital assets, AI, gaming, and the space ecosystem. Click to read BitDigest, by Greg Landegger, a S",
+      "category": "gaming",
+      "author": "Greg Landegger"
+    },
+    {
+      "domain": "blingbling.substack.com",
+      "provider": "substack",
+      "name": "BlingBling",
+      "description": "Der Newsletter über Bitcoin, Geld und Geopolitik. Click to read BlingBling, a Substack publication with thousands of subscribers.",
+      "category": "crypto",
+      "author": "BlingBling"
+    },
+    {
+      "domain": "blockchainbacker.substack.com",
+      "provider": "substack",
+      "name": "Blockchain Backer’s Newsletter",
+      "description": "The technical review of Digital Assets and Broader Markets. Click to read Blockchain Backer’s Newsletter, a Substack publication with tens of thousands of subscribers.",
+      "category": "crypto",
+      "author": "Blockchain Backer"
+    },
+    {
+      "domain": "blockscholesresearch.substack.com",
+      "provider": "substack",
+      "name": "Block Scholes Research",
+      "description": "Crypto Market Research, discovering market-leading insights in crypto-asset derivatives, trusted by global financial institutions. Click to read Block Scholes Research, by Andrew Melville, a Substack publication with hundreds of subscribers.",
+      "category": "crypto",
+      "author": "Andrew Melville"
+    },
+    {
+      "domain": "blog.bytebytego.com",
+      "provider": "substack",
+      "name": "ByteByteGo Newsletter",
+      "description": "Explain complex systems with simple terms, from the authors of the best-selling system design book series. Join over 1,000,000 friendly readers. Click to read ByteByteGo Newsletter, a Substack publication.",
+      "category": "design",
+      "author": "Alex Xu"
+    },
+    {
+      "domain": "bobsturm.substack.com",
+      "provider": "substack",
+      "name": "SturmStack",
+      "description": "Mostly Dallas Cowboys coverage, but plenty more from the DFW sports landscape. Click to read SturmStack, by Bob Sturm, a Substack publication with tens of thousands of subscribers.",
+      "category": "sports",
+      "author": "Bob Sturm"
+    },
+    {
+      "domain": "bonkerscards.substack.com",
+      "provider": "substack",
+      "name": "Bonkers Cards Newsletter- Vintage Sports Cards & Memorabilia",
+      "description": "A Vintage Sports Cards Community newsletter that keeps you informed on all things related to vintage baseball cards and the hobby! Click to read Bonkers Cards Newsletter- Vintage Sports Cards & Memorabilia, a Substack publication with thousands of subscribers.",
+      "category": "news",
+      "author": "Gordy Bonker"
+    },
+    {
+      "domain": "briangeisinger.substack.com",
+      "provider": "substack",
+      "name": "Split The Action",
+      "description": "Basketball scouting, play design and strategy. Click to read Split The Action, by Brian Geisinger, a Substack publication with hundreds of subscribers.",
+      "category": "business",
+      "author": "Brian Geisinger"
+    },
+    {
+      "domain": "bsdweekly.com",
+      "provider": "mailchimp",
+      "name": "BSD Weekly",
+      "description": "Free, once–weekly e-mail round-up of BSD news and articles.",
+      "category": "news",
+      "author": ""
+    },
+    {
+      "domain": "buttondown.com",
+      "provider": "buttondown",
+      "name": "Buttondown",
+      "description": "Buttondown is the last email platform you'll migrate to. We're focused on your success, not on bleeding you dry.",
+      "category": "uncategorized",
+      "author": "Buttondown"
+    },
+    {
+      "domain": "buzzrobot.substack.com",
+      "provider": "substack",
+      "name": "Consciousness Experience",
+      "description": "Exploring AI consciousness, personhood, and human-AI relationships. Click to read Consciousness Experience, by Sophia Aryan, a Substack publication with tens of thousands of subscribers.",
+      "category": "ai",
+      "author": "Sophia Aryan"
+    },
+    {
+      "domain": "capttombunn.substack.com",
+      "provider": "substack",
+      "name": "Capt Tom Bunn LCSW",
+      "description": "Founder of SOAR Inc. where I have worked with anxious and fearful fliers for over 40 years. Author of SOAR: The Breakthrough Treatment for Fear of Flying and Panic Free: The 10-Day Program to End Panic, Anxiety, and Claustrophobia. Click to read Capt Tom Bunn LCSW, a Substack with tens of thousands ",
+      "category": "startups",
+      "author": "Capt Tom Bunn LCSW"
+    },
+    {
+      "domain": "carsonellis.substack.com",
+      "provider": "substack",
+      "name": "Slowpoke",
+      "description": "Arts & Entertainment from Carson Ellis. Click to read Slowpoke, by Carson Ellis, a Substack publication with tens of thousands of subscribers.",
+      "category": "culture",
+      "author": "Carson Ellis"
+    },
+    {
+      "domain": "cassandraproblem.substack.com",
+      "provider": "substack",
+      "name": "Cassie Pritchard",
+      "description": "Labor organizer, democratic socialist, and compulsive takester. Click to read Cassie Pritchard, a Substack with hundreds of subscribers.",
+      "category": "uncategorized",
+      "author": "Cassie Pritchard"
+    },
+    {
+      "domain": "cassidoo.co",
+      "provider": "buttondown",
+      "name": "Cassidy Williams",
+      "description": "I'm Cassidy Williams, a software engineer, mom, and overall nerd in Chicago. I write about tech, projects, and whatever else I'm thinking about!",
+      "category": "engineering",
+      "author": "Cassidy Williams"
+    },
+    {
+      "domain": "catherinerayner.substack.com",
+      "provider": "substack",
+      "name": "My Studio",
+      "description": "Welcome to my studio...this is my 'blog' for those of you who would like to know more about my life as a children's illustrator & author, learn new things and peek inside corners of my studio nobody (apart from me!) has ever visited before... Click to read \"My Studio - behind the scenes...\", by Cath",
+      "category": "books",
+      "author": "Catherine Rayner"
+    },
+    {
+      "domain": "celticcreatives.substack.com",
+      "provider": "substack",
+      "name": "The Celtic Creatives",
+      "description": "Dreaming Celtic Mysticism into Contemporary Life. Click to read The Celtic Creatives, by Jennifer Regina Murphy, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Jennifer Regina Murphy"
+    },
+    {
+      "domain": "centraldivision.substack.com",
+      "provider": "substack",
+      "name": "Central Division",
+      "description": "A podcast where good friends, David Coggins and Michael Williams, discuss travel, style and culture. Subscribers receive the podcast and both of our newsletters, THE CONTENDER and ACL. We also publish THE PRINT EDITION, a quarterly newspaper. Click to read Central Division, a Substack publication wi",
+      "category": "news",
+      "author": "Michael Williams"
+    },
+    {
+      "domain": "ceramicsnow.substack.com",
+      "provider": "substack",
+      "name": "Ceramics Now Weekly",
+      "description": "Get the latest in the ceramics world: news, in-depth articles, artist profiles, and must-see ceramic exhibitions selected by the editor of Ceramics Now. Click to read Ceramics Now Weekly, a Substack publication with tens of thousands of subscribers.",
+      "category": "news",
+      "author": "Ceramics Now"
+    },
+    {
+      "domain": "chainfeeds.substack.com",
+      "provider": "substack",
+      "name": "ChainFeeds Research",
+      "description": "Front-running narratives. Click to read ChainFeeds Research, a Substack publication with thousands of subscribers.",
+      "category": "science",
+      "author": "Zhixiong Pan"
+    },
+    {
+      "domain": "charittrpgs.substack.com",
+      "provider": "substack",
+      "name": "ChariTTRPG’s Substack",
+      "description": "Where Charity and TTRPGs intersect. Click to read ChariTTRPG’s Substack, by Jes, a Substack publication with hundreds of subscribers.",
+      "category": "uncategorized",
+      "author": "Jes"
+    },
+    {
+      "domain": "christhecocreator.substack.com",
+      "provider": "substack",
+      "name": "christopher sexton",
+      "description": "your weekly permission slip to live turned on: to romanticize healing, to eroticize growth, to spiritualize your chaos. a sanctuary for those who want to fuck life with their full attention. Click to read christopher sexton, a Substack publication with thousands of subscribers.",
+      "category": "marketing",
+      "author": "christopher sexton"
+    },
+    {
+      "domain": "christianrobinson.substack.com",
+      "provider": "substack",
+      "name": "todays special",
+      "description": "stories, pictures, and food for thought from christian robinson. Click to read todays special, by Christian Robinson, a Substack publication with thousands of subscribers.",
+      "category": "food",
+      "author": "Christian Robinson"
+    },
+    {
+      "domain": "christinedkim.substack.com",
+      "provider": "substack",
+      "name": "Christine D. Kim",
+      "description": "Demystifying the development and governance of public blockchain protocols. Click to read Christine D. Kim, a Substack publication with hundreds of subscribers.",
+      "category": "crypto",
+      "author": "Christine D. Kim"
+    },
+    {
+      "domain": "christopherpjones.substack.com",
+      "provider": "substack",
+      "name": "Art History Explained with Christopher P Jones",
+      "description": "As a writer on art history and culture, I aim to enrich the way you experience art — by delving into the lives of artists, unpicking the stories behind individual works, and exploring the cultural and historical threads that connect them. Click to read Art History Explained with Christopher P Jones,",
+      "category": "culture",
+      "author": "Christopher P Jones"
+    },
+    {
+      "domain": "codedegen.substack.com",
+      "provider": "substack",
+      "name": null,
+      "description": null,
+      "category": null,
+      "author": null
+    },
+    {
+      "domain": "console.substack.com",
+      "provider": "substack",
+      "name": "Console by CodeSee.io",
+      "description": "Join thousands of engineers, VCs, and early stage CTOs in subscribing to a weekly roundup of the latest in open-source software, curated by the CodeSee.io team. Click to read Console by CodeSee.io, by Ana Mogul, a Substack publication with thousands of subscribers.",
+      "category": "engineering",
+      "author": "Ana Mogul"
+    },
+    {
+      "domain": "contrarianthinking.substack.com",
+      "provider": "substack",
+      "name": "Contrarian Thinking",
+      "description": "Contrarian Thinking is a new kind of investment and advisory firm powered by media. We buy, scale, and build profitable businesses, turning entrepreneurs into CEOs and companies into enduring assets.",
+      "category": "business",
+      "author": "Codie Sanchez"
+    },
+    {
+      "domain": "coolest.substack.com",
+      "provider": "substack",
+      "name": "Cyrenaissance",
+      "description": "Mecha-Hegesias proffers instruction in theoretical & applied hedonism. Click to read Cyrenaissance, by Kveldred, a Substack publication. Launched 4 years ago.",
+      "category": "uncategorized",
+      "author": "Kveldred"
+    },
+    {
+      "domain": "coolstuffnyc.substack.com",
+      "provider": "substack",
+      "name": "coolstuff.nyc",
+      "description": "coolstuff.nyc is a weekly newsletter bringing a design-forward edit of the coolest events, places, and people in New York City – direct to your inbox. Click to read coolstuff.nyc, a Substack publication with tens of thousands of subscribers.",
+      "category": "design",
+      "author": "coolstuff.nyc"
+    },
+    {
+      "domain": "cosmographia.substack.com",
+      "provider": "substack",
+      "name": "Cosmographia",
+      "description": "A traveller in an antique land. Click to read Cosmographia, by M. E. Rothwell, a Substack publication with tens of thousands of subscribers.",
+      "category": "travel",
+      "author": "M. E. Rothwell"
+    },
+    {
+      "domain": "craftsmanship.substack.com",
+      "provider": "substack",
+      "name": "Craftsmanship",
+      "description": "Highlighting master artisans, innovators, and pioneers who are creating a world built to last. Click to read Craftsmanship, a Substack publication with tens of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Craftsmanship Magazine"
+    },
+    {
+      "domain": "createmagazine.substack.com",
+      "provider": "substack",
+      "name": "Create! Magazine",
+      "description": "Independent art magazine since 2016: contemporary art and strategy for a sustainable, joyful creative business. Click to read Create! Magazine, a Substack publication with thousands of subscribers.",
+      "category": "business",
+      "author": "Create! Magazine"
+    },
+    {
+      "domain": "creativefuel.substack.com",
+      "provider": "substack",
+      "name": "Creative Fuel with Anna Brones",
+      "description": "A weekly newsletter about the intersection of creativity, art, and everyday life. Click to read Creative Fuel with Anna Brones, a Substack publication with tens of thousands of subscribers.",
+      "category": "news",
+      "author": "Anna Brones"
+    },
+    {
+      "domain": "criptoath.substack.com",
+      "provider": "substack",
+      "name": "CriptoATH",
+      "description": "El precio te dice cuánto vale bitcoin. Aquí te explico lo que el precio esconde. Análisis on-chain en español, sin criptobrós. Click to read CriptoATH, by Iván López, a Substack publication with thousands of subscribers.",
+      "category": "crypto",
+      "author": "Iván López"
+    },
+    {
+      "domain": "cruiseweek.substack.com",
+      "provider": "substack",
+      "name": "Cruise Week",
+      "description": "Cruise Industry Analysis Since 1995. Click to read Cruise Week, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Cruise Week"
+    },
+    {
+      "domain": "cryptobigstories.substack.com",
+      "provider": "substack",
+      "name": "Crypto Big Stories",
+      "description": "We help long-term investors understand Bitcoin and cryptocurrency market cycles, identify high-conviction accumulation zones, build stronger portfolios, and know when to take risk off the table. Click to read Crypto Big Stories, by Jonas (Crypto Big Stories), a Substack publication with thousands of",
+      "category": "crypto",
+      "author": "Jonas (Crypto Big Stories)"
+    },
+    {
+      "domain": "cryptocon.substack.com",
+      "provider": "substack",
+      "name": "Bitcoin Data Newsletter",
+      "description": "Long-Term Bitcoin On-Chain, Chart, Psychology and Model Analysis. Proven Effective. Profit Focused. Click to read Bitcoin Data Newsletter, by CryptoCon, a Substack publication with tens of thousands of subscribers.",
+      "category": "crypto",
+      "author": "CryptoCon"
+    },
+    {
+      "domain": "cryptocyclesignal.substack.com",
+      "provider": "substack",
+      "name": "加密市場週期訊號",
+      "description": "我用9年幣圈經驗帶給你《加密市場週期訊號》，用技術分析與宏觀視角，給你明確的牛熊轉折訊號，幫你掌握市場週期，看懂山寨季節奏與行情高點。. Click to read 加密市場週期訊號, by Marcus Jin, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Marcus Jin"
+    },
+    {
+      "domain": "cryptografiaavanzada.substack.com",
+      "provider": "substack",
+      "name": "A mi los bloques!",
+      "description": "Newsletter oficial semanal de Mercados, Blockchain & Cryptografia Avanzada! Click to read \"A mi los bloques!\", by Cryptografia Avanzada, a Substack publication with thousands of subscribers.",
+      "category": "crypto",
+      "author": "Cryptografia Avanzada"
+    },
+    {
+      "domain": "cryptomage.substack.com",
+      "provider": "substack",
+      "name": "Le Grimoire du Mage 🧙‍♂️",
+      "description": "Le récap' des Airdrops dans tes mails tous les Samedi à 18h 🪂. Click to read Le Grimoire du Mage 🧙‍♂️, by CryptoMage, a Substack publication with thousands of subscribers.",
+      "category": "crypto",
+      "author": "CryptoMage"
+    },
+    {
+      "domain": "cryptonarratives.substack.com",
+      "provider": "substack",
+      "name": "Crypto Narratives",
+      "description": "Join the free weekly newsletter that covers the latest crypto narratives, trading strategies and low cap gems. Click to read Crypto Narratives, by Viktor, a Substack publication with tens of thousands of subscribers.",
+      "category": "crypto",
+      "author": "Viktor"
+    },
+    {
+      "domain": "crystalweekly.com",
+      "provider": "beehiiv",
+      "name": "Crystal Weekly",
+      "description": "Crystal Weekly Website",
+      "category": "uncategorized",
+      "author": ""
+    },
+    {
+      "domain": "csslayout.news",
+      "provider": "ghost",
+      "name": "CSS Layout News",
+      "description": "Weekly CSS layout newsletter and resource site by Rachel Andrew",
+      "category": "news",
+      "author": "Rachel Andrew"
+    },
+    {
+      "domain": "css-tricks.com",
+      "provider": "buttondown",
+      "name": "CSS-Tricks",
+      "description": "CSS-Tricks is where folks around the world come to learn about front-end code and everything related to it, including HTML, CSS, and yes, CSS.",
+      "category": "uncategorized",
+      "author": "Geoff Graham"
+    },
+    {
+      "domain": "culturedump.substack.com",
+      "provider": "substack",
+      "name": "The Culture Dump",
+      "description": "Art & Literary Historian. Click to read The Culture Dump, by Dr. Rebecca Marks, a Substack publication with tens of thousands of subscribers.",
+      "category": "culture",
+      "author": "Dr. Rebecca Marks"
+    },
+    {
+      "domain": "danrafael.substack.com",
+      "provider": "substack",
+      "name": "Fight Freaks Unite",
+      "description": "Boxing, boxing and more boxing with Dan Rafael. Click to read Fight Freaks Unite, by Dan Rafael, a Substack publication with tens of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Dan Rafael"
+    },
+    {
+      "domain": "daydreamerspace.substack.com",
+      "provider": "substack",
+      "name": "Creative Health with Katina Bajaj",
+      "description": "The science of feeling alive. Join 18,000+ subscribers exploring the neuroscience and psychology of creativity, play, beauty and wonder alongside Creative Health Scientist, Katina Bajaj. Creativity isn't talent - it's a dimension of our well-being. Click to read Creative Health with Katina Bajaj, by",
+      "category": "science",
+      "author": "Katina, Creative Scientist"
+    },
+    {
+      "domain": "dealscatchers.ghost.io",
+      "provider": "ghost",
+      "name": "Deals Catchers",
+      "description": "Welcome to Deals Catсhers. I'm Mike Lee - journalist who decide to write the news the way it should be - direct, thoughtful, and free from the fluff.",
+      "category": "news",
+      "author": ""
+    },
+    {
+      "domain": "deathtohumans.beehiiv.com",
+      "provider": "beehiiv",
+      "name": null,
+      "description": null,
+      "category": null,
+      "author": null
+    },
+    {
+      "domain": "defi0xjeff.substack.com",
+      "provider": "substack",
+      "name": "0xJeff",
+      "description": "The place where you can read the full UNFILTERED writings on Crypto, AI, Privacy and More by 0xJeff. Click to read 0xJeff, a Substack publication with thousands of subscribers.",
+      "category": "ai",
+      "author": "0xJeff"
+    },
+    {
+      "domain": "defieducation.substack.com",
+      "provider": "substack",
+      "name": "DeFi Education",
+      "description": "Leading paid crypto newsletter covering the key protocols, companies, and onchain trends serious investors and operators need to understand. Fundamentals-driven approach. Click to read DeFi Education, a Substack publication with tens of thousands of subscribers.",
+      "category": "crypto",
+      "author": "DeFi Education"
+    },
+    {
+      "domain": "degensensei.substack.com",
+      "provider": "substack",
+      "name": "The Aspiring Degen",
+      "description": "A crypto-native research desk for finding pre-consensus opportunities before fundamentals, price, and attention fully converge. Click to read The Aspiring Degen, by Degen Sensei, a Substack publication with thousands of subscribers.",
+      "category": "crypto",
+      "author": "Degen Sensei"
+    },
+    {
+      "domain": "deltasignal.substack.com",
+      "provider": "substack",
+      "name": "DeltaSignal’s Substack",
+      "description": "Early market signals across AI, crypto & tech equities via SEC/XBRL agentic models. Zero-code, ready-to-use fintech prompt & workflow playbooks. Hedge fund & Family Office Advisor (Arootah). AI Platform & Systems Architect | HFT veteran. Click to read DeltaSignal’s Substack, a Substack publication w",
+      "category": "ai",
+      "author": "DeltaSignal"
+    },
+    {
+      "domain": "denovo.substack.com",
+      "provider": "substack",
+      "name": "De Novo",
+      "description": "All things synthetic. Click to read De Novo, by Metacelsus, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Metacelsus"
+    },
+    {
+      "domain": "devilsinsiders.substack.com",
+      "provider": "substack",
+      "name": "Devils Insiders",
+      "description": "Written word, videos and viz about the New Jersey Devils from Devils Insiders. Click to read Devils Insiders, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Devils Insiders"
+    },
+    {
+      "domain": "devopsbulletin.com",
+      "provider": "substack",
+      "name": "DevOps Bulletin",
+      "description": "Weekly newsletter with the latest tutorials, stories, podcasts, and devtools in the DevOps, FinOps, and Security space! Click to read DevOps Bulletin, by Mohamed Labouardy, a Substack publication.",
+      "category": "engineering",
+      "author": "Mohamed Labouardy"
+    },
+    {
+      "domain": "devopsweekly.com",
+      "provider": "mailchimp",
+      "name": "Devops Weekly List",
+      "description": "Devops Weekly List Email Forms",
+      "category": "engineering",
+      "author": ""
+    },
+    {
+      "domain": "dinalitovsky.substack.com",
+      "provider": "substack",
+      "name": "In the Flash with Dina Litovsky",
+      "description": "Adventures in the unseen world of photography. Click to read In the Flash with Dina Litovsky, a Substack publication with tens of thousands of subscribers.",
+      "category": "startups",
+      "author": "Dina Litovsky"
+    },
+    {
+      "domain": "discerningeye.substack.com",
+      "provider": "substack",
+      "name": "DisCerning Eye",
+      "description": "reviews of Washington area exhibitions. Click to read DisCerning Eye, by Mark Jenkins, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Mark Jenkins"
+    },
+    {
+      "domain": "discoverdev.io",
+      "provider": "mailchimp",
+      "name": "DiscoverDev",
+      "description": "Checkout awesome engineering blog posts from across the internet, covering systems, data science, hardware, web and more! Curated and delivered every weekday!",
+      "category": "engineering",
+      "author": ""
+    },
+    {
+      "domain": "distancecovered.substack.com",
+      "provider": "substack",
+      "name": "Distance Covered",
+      "description": "A newsletter and podcast dedicated to exploring Liverpool FC through a tactical lens, and a home for data-driven supporters. Click to read Distance Covered, by Josh Williams, a Substack publication with thousands of subscribers.",
+      "category": "news",
+      "author": "Josh Williams"
+    },
+    {
+      "domain": "dnlbenson.substack.com",
+      "provider": "substack",
+      "name": "Daniel Benson's Cycling Substack",
+      "description": "This Substack will bring together race analysis, transfer news exclusives, features, interviews and more from men's and women's professional cycling. Click to read Daniel Benson's Cycling Substack, a Substack publication with thousands of subscribers.",
+      "category": "news",
+      "author": "Daniel Benson"
+    },
+    {
+      "domain": "doseeeatdrink.substack.com",
+      "provider": "substack",
+      "name": "DO. SEE. EAT. DRINK.",
+      "description": "This is how we actually move through the world. It's travel and lifestyle. We share the art, food, design, and hidden gems you won’t find in the usual guides. Part insider travel list, part love letter to discovery. Click to read \"DO. SEE. EAT. DRINK.\", a Substack publication.",
+      "category": "design",
+      "author": "DO. SEE. EAT. DRINK."
+    },
+    {
+      "domain": "durdenbtc.substack.com",
+      "provider": "substack",
+      "name": "DurdenBTC",
+      "description": "Quant Macro for SPY, QQQ + Bitcoin / Ethereum & Gold. Home of the Macro Regime Engine. Signals, not opinions. Click to read DurdenBTC — Survival Is Alpha, a Substack publication with hundreds of subscribers.",
+      "category": "crypto",
+      "author": "DurdenBTC"
+    },
+    {
+      "domain": "edofarina.substack.com",
+      "provider": "substack",
+      "name": "Edo Farina Crypto",
+      "description": "#1 Blockchain researcher focused on XRP and the future of finance. Click to read Edo Farina Crypto - XRP, a Substack with tens of thousands of subscribers.",
+      "category": "crypto",
+      "author": "Edo Farina Crypto - XRP"
+    },
+    {
+      "domain": "elitemarketpoint.ghost.io",
+      "provider": "ghost",
+      "name": "Elite Market Point",
+      "description": "A premium brief for investors who believe in free markets and sound money. Macro forces, political signals, and asset positioning. Subscribe free.",
+      "category": "finance",
+      "author": ""
+    },
+    {
+      "domain": "elizabethminchilli.substack.com",
+      "provider": "substack",
+      "name": "Elizabeth’s Newsletter from Italy",
+      "description": "Food, travel, & fun (not necessarily in that order). Click to read Elizabeth’s Newsletter from Italy, by Elizabeth Minchilli, a Substack publication with tens of thousands of subscribers.",
+      "category": "news",
+      "author": "Elizabeth Minchilli"
+    },
+    {
+      "domain": "embertimes.substack.com",
+      "provider": "substack",
+      "name": "The Ember Times",
+      "description": "Updates from the Ember.js Learning Team & friends 🐹. Click to read The Ember Times, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Anne-Greeth Schot"
+    },
+    {
+      "domain": "emilychappell.substack.com",
+      "provider": "substack",
+      "name": "Unfinished Journeys",
+      "description": "Rewriting our stories about cycling, travel, people and identities. Click to read Unfinished Journeys, by Emily Chappell, a Substack publication with thousands of subscribers.",
+      "category": "travel",
+      "author": "Emily Chappell"
+    },
+    {
+      "domain": "engineeringleadership.kulkarniankita.com",
+      "provider": "convertkit",
+      "name": "Engineering Leadership Snacks",
+      "description": "A FREE weekly Leadership Newsletter with actionable leadership tips, a deep dive into a leadership topic and get access to an Eng Leader's Toolbox filled with templates and frameworks!",
+      "category": "engineering",
+      "author": ""
+    },
+    {
+      "domain": "escapethecityclub.substack.com",
+      "provider": "substack",
+      "name": "Escape Club",
+      "description": "Editorial guides, getaway ideas, and design-forward real estate finds from Upstate New York and wherever the road leads. Click to read Escape Club, a Substack publication with tens of thousands of subscribers.",
+      "category": "design",
+      "author": "Escape Club"
+    },
+    {
+      "domain": "exchange-art.ghost.io",
+      "provider": "ghost",
+      "name": "Exchange Art",
+      "description": "Leading digital fine art marketplace on Solana, powering the creator economy in the digital world",
+      "category": "economics",
+      "author": ""
+    },
+    {
+      "domain": "fallujiad.substack.com",
+      "provider": "substack",
+      "name": "The Fallujiad",
+      "description": "An epic poem about the fall of the city of Fallujah from March 2003 to November 2004. Click to read The Fallujiad, by Cairo Smith, a Substack publication with hundreds of subscribers.",
+      "category": "uncategorized",
+      "author": "Cairo Smith"
+    },
+    {
+      "domain": "fathomwaytogo.substack.com",
+      "provider": "substack",
+      "name": "Way to Go",
+      "description": "Recommendations for people who love travel, by people who love travel. We also make fathomaway.com. Click to read Way to Go, by Pavia + Jeralyn, a Substack publication with hundreds of thousands of subscribers.",
+      "category": "travel",
+      "author": "Pavia + Jeralyn"
+    },
+    {
+      "domain": "feelthebyrn.substack.com",
+      "provider": "substack",
+      "name": "Endurance Essentials",
+      "description": "Endurance Training & High Performance Habits. Click to read Endurance Essentials, by Gordo Byrn, a Substack publication with tens of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Gordo Byrn"
+    },
+    {
+      "domain": "ffdataroma.substack.com",
+      "provider": "substack",
+      "name": "FF Dataroma",
+      "description": "Click to read FF Dataroma, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "FF Dataroma"
+    },
+    {
+      "domain": "finishingfairy.substack.com",
+      "provider": "substack",
+      "name": "The Needlepoint Finishing Club",
+      "description": "Learn to finish your own needlepoint. Your source for comprehensive step-by-step how to guides and videos, exclusive events, and the community support you need to make finishing magic. Click to read The Needlepoint Finishing Club, by Needlepoint Finishing Fairy, a Substack publication.",
+      "category": "uncategorized",
+      "author": "Needlepoint Finishing Fairy"
+    },
+    {
+      "domain": "finuntium.substack.com",
+      "provider": "substack",
+      "name": "Finuntium",
+      "description": "Et norsk nyhetsbrev om det det som skjer rundt Bitcoin og finans. Click to read Finuntium, by Alexander Ellefsen, a Substack publication with hundreds of subscribers.",
+      "category": "crypto",
+      "author": "Alexander Ellefsen"
+    },
+    {
+      "domain": "firstclassjerk.substack.com",
+      "provider": "substack",
+      "name": "First Class Jerk",
+      "description": "Bringing the world of travel to life—flights, stays, and a discerning take on the travel industry. Click to read First Class Jerk, a Substack publication with tens of thousands of subscribers.",
+      "category": "travel",
+      "author": "First Class Jerk"
+    },
+    {
+      "domain": "floriangrummes.substack.com",
+      "provider": "substack",
+      "name": "Midas Touch Consulting",
+      "description": "Gold, Bitcoin, Commodities, Trading, Investing. Click to read Midas Touch Consulting, by Florian Grummes, a Substack publication with thousands of subscribers.",
+      "category": "crypto",
+      "author": "Florian Grummes"
+    },
+    {
+      "domain": "fluttertap.com",
+      "provider": "buttondown",
+      "name": "Flutter Tap",
+      "description": "Welcome to FlutterTap! 🚀 Your weekly dose of the best in Flutter and Dart—captivating articles, game-changing packages, hands-on tutorials, and must-watch videos, all in one place. Whether you’re leveling up your skills or seeking inspiration, we’ve got you covered. Have something amazing to share? ",
+      "category": "uncategorized",
+      "author": ""
+    },
+    {
+      "domain": "flylab.substack.com",
+      "provider": "substack",
+      "name": "Flylab",
+      "description": "Fly-fishing insight: gear, travel, news, culture, the craft etc. Click to read Flylab, a Substack publication with tens of thousands of subscribers.",
+      "category": "news",
+      "author": "Flylab"
+    },
+    {
+      "domain": "fossweekly.beehiiv.com",
+      "provider": "beehiiv",
+      "name": "FOSS Weekly",
+      "description": "The easiest way to keep up with FOSS! I track hundreds of projects, ecosystems, and developers and post a review every Sunday.",
+      "category": "engineering",
+      "author": "Sai from FOSS Weekly"
+    },
+    {
+      "domain": "founderweekly.com",
+      "provider": "beehiiv",
+      "name": "Founder Weekly",
+      "description": "A free weekly newsletter for entrepreneurs featuring the best hand curated content, must read articles, how to guides, tips and tricks, resources, events and more.",
+      "category": "startups",
+      "author": "Founder Weekly"
+    },
+    {
+      "domain": "francesmayes.substack.com",
+      "provider": "substack",
+      "name": "Proceed to the Route",
+      "description": "Writing from the U.S. and from Bramasole, my home in Tuscany, I'll share my ventures out into the world, news from home, good advice, recipes, and links. Click to read Proceed to the Route, by Frances Mayes, a Substack publication with thousands of subscribers.",
+      "category": "startups",
+      "author": "Frances Mayes"
+    },
+    {
+      "domain": "frandeolza.substack.com",
+      "provider": "substack",
+      "name": "Fran de Olza",
+      "description": "Analista de Activos Digitales. Click to read Fran de Olza, a Substack publication.",
+      "category": "uncategorized",
+      "author": "Fran de Olza"
+    },
+    {
+      "domain": "frankbear.substack.com",
+      "provider": "substack",
+      "name": "Lunch Box",
+      "description": "Lunch Box is about food, travel, and food that travels. Before this I was a columnist, podcast host and reporter at the LA Times for 12 years. Click to read Lunch Box, by Frank Shyong, a Substack publication.",
+      "category": "food",
+      "author": "Frank Shyong"
+    },
+    {
+      "domain": "fromsuea.substack.com",
+      "provider": "substack",
+      "name": "From, Suea",
+      "description": "travel guides ☆ delicious recipes ☆ shopping tips ☆ and other fun. Click to read From, Suea, a Substack publication with thousands of subscribers.",
+      "category": "food",
+      "author": "suea"
+    },
+    {
+      "domain": "frontendfront.com",
+      "provider": "mailchimp",
+      "name": "Front-End Front",
+      "description": "Front-End Front is a place where front-end developers can ask questions, share interesting links, and show their work to the rest of the community.",
+      "category": "engineering",
+      "author": "Stelian Firez & Sergiu Firez"
+    },
+    {
+      "domain": "frontendsnacks.dev",
+      "provider": "convertkit",
+      "name": "Frontend Snacks: The best frontend newsletter",
+      "description": "Learn about a snippet of JavaScript code each week visually, latest frontend gossip and news and a food for thought.",
+      "category": "news",
+      "author": ""
+    },
+    {
+      "domain": "futurecrunch.com",
+      "provider": "beehiiv",
+      "name": "futurecrunch.com",
+      "description": "There's an entire industry built on keeping people anxious, because fear sells and cynicism gets clicks. Meanwhile the evidence tells a more interesting story. For over a decade we've tracked what's actually happening on the frontiers of science and technology: the breakthroughs, the data, the progr",
+      "category": "tech",
+      "author": ""
+    },
+    {
+      "domain": "futuretools.beehiiv.com",
+      "provider": "beehiiv",
+      "name": "Future Tools",
+      "description": "Everything you need to know in AI news and tools",
+      "category": "ai",
+      "author": "Matt from FutureTools"
+    },
+    {
+      "domain": "gamedaysystems.substack.com",
+      "provider": "substack",
+      "name": "GameDay Systems",
+      "description": "Proven tools, manuals, installs, and systems used by real coaches to organize practice, simplify game day, and win more football games. 300+ plug-and-play resources inside - built to save you time and give you an edge immediately. Click to read GameDay Systems, by Coach Chad Johnson, a Substack publ",
+      "category": "media",
+      "author": "Coach Chad Johnson"
+    },
+    {
+      "domain": "gamedevjsweekly.com",
+      "provider": "mailchimp",
+      "name": "Gamedev.js Weekly",
+      "description": "",
+      "category": "uncategorized",
+      "author": ""
+    },
+    {
+      "domain": "gamestx.substack.com",
+      "provider": "substack",
+      "name": "GamesTX",
+      "description": "The vanguard of player-led economies. Click to read GamesTX, by Jon Jordan, a Substack publication with hundreds of subscribers.",
+      "category": "uncategorized",
+      "author": "Jon Jordan"
+    },
+    {
+      "domain": "gayety.substack.com",
+      "provider": "substack",
+      "name": "Gayety",
+      "description": "A gay-owned, authentically queer editorial publication celebrating LGBTQ+ culture, entertainment, and creative work. Click to read Gayety, a Substack publication with hundreds of thousands of subscribers.",
+      "category": "culture",
+      "author": "Rainbow Media Co."
+    },
+    {
+      "domain": "gayletter.substack.com",
+      "provider": "substack",
+      "name": "GAYLETTER by Tom & Abi",
+      "description": "Exploring the less-explored sides of queer art, fashion, culture, music and writing, delivered to your inbox each week. Click to read GAYLETTER by Tom & Abi, a Substack publication with tens of thousands of subscribers.",
+      "category": "culture",
+      "author": "GAYLETTER"
+    },
+    {
+      "domain": "gcpweekly.com",
+      "provider": "convertkit",
+      "name": "Weekly GCP Newsletter",
+      "description": "Weekly newsletter about Google Cloud Platform and related technologies",
+      "category": "news",
+      "author": ""
+    },
+    {
+      "domain": "geekout.mattnavarra.com",
+      "provider": "beehiiv",
+      "name": "Geekout Newsletter",
+      "description": "Geekout is Matt Navarra’s weekly social media newsletter, delivering platform updates and insights for social media teams and marketers at leading global brands.",
+      "category": "marketing",
+      "author": "Matt Navarra"
+    },
+    {
+      "domain": "generative.substack.com",
+      "provider": "substack",
+      "name": "Generative Arts / Creative Coding",
+      "description": "A newsletter made with love on all things revolving around creative coding, generative art and just art as well. Click to read Generative Arts / Creative Coding, by Chris Ried, a Substack publication with thousands of subscribers.",
+      "category": "engineering",
+      "author": "Chris Ried"
+    },
+    {
+      "domain": "gettingaround.substack.com",
+      "provider": "substack",
+      "name": "Getting Around with William O'Connor",
+      "description": "Welcome to Getting Around, a weekly newsletter about traveling better. Click to read Getting Around with William O'Connor, by William O’Connor, a Substack publication.",
+      "category": "news",
+      "author": "William O’Connor"
+    },
+    {
+      "domain": "giadapellizzari.substack.com",
+      "provider": "substack",
+      "name": "Chiedimi New York",
+      "description": "Una newsletter per NYC lovers [scritta da una travel designer] in cui rispondo alle vostre domande e scrivo consigli su New York. Click to read Chiedimi New York, by Giada Pellizzari, a Substack publication with tens of thousands of subscribers.",
+      "category": "design",
+      "author": "Giada Pellizzari"
+    },
+    {
+      "domain": "gillianlongworthmcguire.substack.com",
+      "provider": "substack",
+      "name": "Gillian Knows Best",
+      "description": "Weekly guides & maps for terrific places to eat, stay & shop in Italy’s best known destinations. Click to read Gillian Knows Best, by Gillian Longworth McGuire, a Substack publication with tens of thousands of subscribers.",
+      "category": "travel",
+      "author": "Gillian Longworth McGuire"
+    },
+    {
+      "domain": "gimly1775.substack.com",
+      "provider": "substack",
+      "name": "Great Gimlis Beard",
+      "description": "Marine, common sense voter and logic user ( issues not hyperbole and data not feelings) We will discuss, politics, religion, crypto, ai, life, death, macro economics all the important shit. Easily offended? Prob in the wrong place booster. Click to read Great Gimlis Beard, a Substack with hundreds o",
+      "category": "ai",
+      "author": "Great Gimlis Beard"
+    },
+    {
+      "domain": "heatherraeatelier.substack.com",
+      "provider": "substack",
+      "name": "Heather Rae",
+      "description": "Ladysmith. Luxury needlepoint atelier — handbags, clutches, a ball gown skirt with opinions. Click to read Heather Rae, a Substack with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Heather Rae"
+    },
+    {
+      "domain": "herdmentality1960.substack.com",
+      "provider": "substack",
+      "name": "Herd Mentality",
+      "description": "Joe Marino delivers year-round written analysis on the Buffalo Bills using film, analytics and scouting analysis to make you the smartest member of Bills Mafia! Click to read Herd Mentality, by Joe Marino, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Joe Marino"
+    },
+    {
+      "domain": "hifimakes.substack.com",
+      "provider": "substack",
+      "name": "HiFi Makes",
+      "description": "Guiding you through the world of needlepoint in a way that is concise, easy to navigate, and always accessible. Click to read HiFi Makes, by Hillary Fisk, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Hillary Fisk"
+    },
+    {
+      "domain": "hix0n.substack.com",
+      "provider": "substack",
+      "name": "Hix0n’s Confidential",
+      "description": "Take a hit of Hix0n's Alpha, if you dare, but measure it, you poor fool, measure it with care. Click to read Hix0n’s Confidential, a Substack publication with hundreds of subscribers.",
+      "category": "uncategorized",
+      "author": "Hix0n"
+    },
+    {
+      "domain": "hometally.ghost.io",
+      "provider": "ghost",
+      "name": "tallysquare",
+      "description": "What a new roof really costs, what insurance actually covers, and how to spot a padded quote. Straight answers for homeowners, with sources.",
+      "category": "uncategorized",
+      "author": ""
+    },
+    {
+      "domain": "hopswithpop.substack.com",
+      "provider": "substack",
+      "name": "Hops With Pop",
+      "description": "A live stream podcast about the Los Angeles Chargers with host Daniel Popper of The Athletic. Click to read Hops With Pop, by Daniel Popper, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Daniel Popper"
+    },
+    {
+      "domain": "houseofgreen.substack.com",
+      "provider": "substack",
+      "name": "House of Green",
+      "description": "Buy American farmland before corporations do!! Click to read House of Green, by Alexandra Fasulo, a Substack publication with tens of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Alexandra Fasulo"
+    },
+    {
+      "domain": "huddleup.substack.com",
+      "provider": "substack",
+      "name": "Huddle Up",
+      "description": "Daily essays breaking down the business and money behind sports. Click to read Huddle Up, by Joe Pompliano, a Substack publication with hundreds of thousands of subscribers.",
+      "category": "finance",
+      "author": "Joe Pompliano"
+    },
+    {
+      "domain": "hungryminds.dev",
+      "provider": "beehiiv",
+      "name": "Hungry Minds",
+      "description": "Get smarter about Software and AI in 5 minutes. Save 50+ hours/week with deep dives, trends and tools hand-picked from 100+ sources. Join 50K+ engineers from big tech to startups for 1 free email every Monday.",
+      "category": "ai",
+      "author": "Hungry Minds from Alex"
+    },
+    {
+      "domain": "hymie.substack.com",
+      "provider": "substack",
+      "name": "REAL Indigenous Report",
+      "description": "The premier repository for REAL -- Enlightenment science-based -- perspectives on Canada’s Indigenous peoples and issues. Click to read REAL Indigenous Report, by Hymie Rubenstein, a Substack publication with thousands of subscribers.",
+      "category": "science",
+      "author": "Hymie Rubenstein"
+    },
+    {
+      "domain": "illustrasyonkulubu.substack.com",
+      "provider": "substack",
+      "name": "İllüstrasyon Kulübü",
+      "description": "Kendini çizerek ifade etme yolu arayan, çizim tarzını bulmak ya da geliştirmek isteyen herkes için ✨. Click to read İllüstrasyon Kulübü, a Substack publication with hundreds of subscribers.",
+      "category": "uncategorized",
+      "author": "Belkıs Aksu"
+    },
+    {
+      "domain": "illustrationdept.substack.com",
+      "provider": "substack",
+      "name": "Notes on Illustration",
+      "description": "Thoughts, Insights, and Lessons on the Art, History, and Practice of Illustration | Written by Giuseppe Castellano. Click to read Notes on Illustration, by The Illustration Department, a Substack publication with thousands of subscribers.",
+      "category": "history",
+      "author": "The Illustration Department"
+    },
+    {
+      "domain": "importai.substack.com",
+      "provider": "substack",
+      "name": "Import AI",
+      "description": "Import AI is a weekly newsletter about artificial intelligence based on detailed analysis of cutting-edge research. Click to read Import AI, by Jack Clark, a Substack publication with hundreds of thousands of subscribers.",
+      "category": "ai",
+      "author": "Jack Clark"
+    },
+    {
+      "domain": "inbitcoinwetrust.substack.com",
+      "provider": "substack",
+      "name": "In Bitcoin We Trust Newsletter",
+      "description": "Everything you need to follow the Bitcoin revolution block by block. Click to read In Bitcoin We Trust Newsletter, by Sylvain Saurel, a Substack publication with thousands of subscribers.",
+      "category": "crypto",
+      "author": "Sylvain Saurel"
+    },
+    {
+      "domain": "indewaaier.substack.com",
+      "provider": "substack",
+      "name": "IN DE WAAIER",
+      "description": "De koers, de koers, niets dan de koers. Hidde en Thijs nemen je mee van de voorjaarsklassiekers naar de grote rondes en het WK - en alles wat er tussen zit. Analyses, interviews, reacties, nieuws, hoofdzaken en randzaken - luister naar In De Waaier. Click to read IN DE WAAIER, a Substack publication",
+      "category": "uncategorized",
+      "author": "In De Waaier"
+    },
+    {
+      "domain": "indiehackers.com",
+      "provider": "convertkit",
+      "name": "Indie Hackers",
+      "description": "Connect with developers sharing the strategies and revenue numbers behind their companies and side projects.",
+      "category": "engineering",
+      "author": ""
+    },
+    {
+      "domain": "indie.watch",
+      "provider": "ghost",
+      "name": "Indie Watch",
+      "description": "Indie Watch is an exclusive weekly hand-curated newsletter showcasing the best iOS, macOS, watchOS, and tvOS apps from developers worldwide.",
+      "category": "engineering",
+      "author": ""
+    },
+    {
+      "domain": "inhand.substack.com",
+      "provider": "substack",
+      "name": "In Hand",
+      "description": "The intersecting worlds of travel, craft and design. Click to read In Hand, by Meghan McEwen, a Substack publication with thousands of subscribers.",
+      "category": "design",
+      "author": "Meghan McEwen"
+    },
+    {
+      "domain": "insidethecrown.substack.com",
+      "provider": "substack",
+      "name": "Inside the Crown",
+      "description": "Taking a deeper dive into all things Kansas City Royals. Click to read Inside the Crown, by David Lesky, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "David Lesky"
+    },
+    {
+      "domain": "insidethelions.substack.com",
+      "provider": "substack",
+      "name": "Inside The Lions: Coverage of Penn State football by Audrey Snyder",
+      "description": "Original reporting, insight and analysis of your Nittany Lions. Click to read Inside The Lions: Coverage of Penn State football by Audrey Snyder, a Substack publication with thousands of subscribers.",
+      "category": "sports",
+      "author": "Audrey Snyder"
+    },
+    {
+      "domain": "inthemoney.substack.com",
+      "provider": "substack",
+      "name": "In The Money Players' Newsletter",
+      "description": "The newsletter for serious horseplayers. Click to read In The Money Players' Newsletter, a Substack publication with thousands of subscribers.",
+      "category": "finance",
+      "author": "Tyler"
+    },
+    {
+      "domain": "itgirlscollective.substack.com",
+      "provider": "substack",
+      "name": "It Girls Collective",
+      "description": "The travel advisor's take on travel. Curated destination guides and travel inspiration by two fun travel advisors. Click to read It Girls Collective, a Substack publication with thousands of subscribers.",
+      "category": "travel",
+      "author": "It Girls Collective"
+    },
+    {
+      "domain": "ittechpl.substack.com",
+      "provider": "substack",
+      "name": "On-Chain Insights by IT Tech💡🧠",
+      "description": "A weekly Bitcoin and crypto market report that interprets on-chain data, ETF flows, and price action to provide a clear framework for understanding risk and market structure. Published every Sunday. Click to read On-Chain Insights by IT Tech💡🧠, a Substack publication with thousands of subscribers.",
+      "category": "crypto",
+      "author": "IT Tech"
+    },
+    {
+      "domain": "jakobsanderson.substack.com",
+      "provider": "substack",
+      "name": "Thinking About Thinking: Mostly Fantasy Football Newsletter",
+      "description": "Jakob Sanderson blends his love of football, economics and game theory with a curiosity about the fallibility of human nature to bring you a unique perspective on how to dominate your fantasy football leagues. Click to read Thinking About Thinking: Mostly Fantasy Football Newsletter, by Jakob Sander",
+      "category": "economics",
+      "author": "Jakob Sanderson"
+    },
+    {
+      "domain": "jamesgurney.substack.com",
+      "provider": "substack",
+      "name": "Paint Here",
+      "description": "Regular servings of inspiration for visual artists from the bestselling author of Dinotopia, Color & Light, and Imaginative Realism. Click to read Paint Here, by James Gurney, a Substack publication with tens of thousands of subscribers.",
+      "category": "music",
+      "author": "James Gurney"
+    },
+    {
+      "domain": "jasonodell.substack.com",
+      "provider": "substack",
+      "name": "The Photographer’s Perspective",
+      "description": "A space for photographers and photography enthusiasts. Jason P. Odell is a professional photographer in Colorado, USA. Here you’ll go behind the shots, learn new techniques, and discover ways to kindle your creativity with a camera. Click to read The Photographer’s Perspective, by Jason P. Odell 📷, ",
+      "category": "space",
+      "author": "Jason P. Odell 📷"
+    },
+    {
+      "domain": "jeffgreenwald.substack.com",
+      "provider": "substack",
+      "name": "Jeffji’s Big World",
+      "description": "Named after my pioneering 1994 travel blog, Big World will introduce you to fascinating people immersed in the arts and sciences, and reflect on the personal challenges introduced by my new traveling companion: Parkinson's Disease. Click to read Jeffji’s Big World, by Jeff Greenwald, a Substack publ",
+      "category": "science",
+      "author": "Jeff Greenwald"
+    },
+    {
+      "domain": "jennapark.substack.com",
+      "provider": "substack",
+      "name": "Everything is Liminal",
+      "description": "A visual newsletter with essays on culture, art, identity, and navigating the post-career creative life. With curated links, delivered weekly. Click to read Everything is Liminal, by Jenna Park, a Substack publication with thousands of subscribers.",
+      "category": "news",
+      "author": "Jenna Park"
+    },
+    {
+      "domain": "jerryratcliffe.substack.com",
+      "provider": "substack",
+      "name": "Jerry Ratcliffe's Substack",
+      "description": "Covering Virginia Athletics Since The Beginning Of Time. Click to read Jerry Ratcliffe's Substack, a Substack publication.",
+      "category": "uncategorized",
+      "author": "Jerry Ratcliffe"
+    },
+    {
+      "domain": "jetplanecrew.substack.com",
+      "provider": "substack",
+      "name": "Jet Plane Crew",
+      "description": "Daily, real-time access to vetted media opportunities from an award-winning travel journalist and content creator. Helping you get published, visible, and paid to travel and work remotely. Click to read Jet Plane Crew, by Jen Ruiz, a Substack publication with thousands of subscribers.",
+      "category": "media",
+      "author": "Jen Ruiz"
+    },
+    {
+      "domain": "jfe3.substack.com",
+      "provider": "substack",
+      "name": "Voice of Zion",
+      "description": "Exploring the land, people, history, and spirit of Israel through unforgettable journeys and authentic stories. Click to read Voice of Zion, by Yonah E, a Substack publication with thousands of subscribers.",
+      "category": "history",
+      "author": "Yonah E"
+    },
+    {
+      "domain": "jhanhky.substack.com",
+      "provider": "substack",
+      "name": "Hockey Tactics Newsletter",
+      "description": "Learn the hidden patterns of our sport from a professional coach. Click to read Hockey Tactics Newsletter, by Jack Han, a Substack publication with thousands of subscribers.",
+      "category": "news",
+      "author": "Jack Han"
+    },
+    {
+      "domain": "jillbadonsky.substack.com",
+      "provider": "substack",
+      "name": "The Muse is In",
+      "description": "Creativity, humor, and mindfulness. Click to read The Muse is In, by jill badonsky, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "jill badonsky"
+    },
+    {
+      "domain": "jillschildhouse.substack.com",
+      "provider": "substack",
+      "name": "The Assignment Desk, by Jill Schildhouse",
+      "description": "Discover the stories I'm reporting for national publications, respond to exclusive source requests, and gain insider insights to help you pitch more effectively, build stronger media relationships, and stay ahead of what's happening in journalism. Click to read The Assignment Desk, by Jill Schildhou",
+      "category": "media",
+      "author": "Jill Schildhouse"
+    },
+    {
+      "domain": "jimmysong.substack.com",
+      "provider": "substack",
+      "name": "Bitcoin Tech Talk",
+      "description": "Bitcoin weekly news from a technical perspective. Click to read Bitcoin Tech Talk, by Jimmy Song, a Substack publication with thousands of subscribers.",
+      "category": "crypto",
+      "author": "Jimmy Song"
+    },
+    {
+      "domain": "joblaker.substack.com",
+      "provider": "substack",
+      "name": "Scribbles in the Sky",
+      "description": "A space to nurture our drawing and creativity together through reflective writing and monthly themed drawing projects. Click to read Scribbles in the Sky, by Jo Blaker, a Substack publication with thousands of subscribers.",
+      "category": "space",
+      "author": "Jo Blaker"
+    },
+    {
+      "domain": "johnkretschmer.substack.com",
+      "provider": "substack",
+      "name": "A Serious Ocean",
+      "description": "I have been in the breezes most of my life. As a sailor and writer, I've been fortunate to blend my passions: boats, books, travel and the sea, to create a story that's occasionally harrowing, often funny, at times enlightening, and rarely boring. Click to read A Serious Ocean, a Substack publicatio",
+      "category": "travel",
+      "author": "John Kretschmer"
+    },
+    {
+      "domain": "jonisweet.substack.com",
+      "provider": "substack",
+      "name": "Joni Sweet's Press Opportunities & Media Insights",
+      "description": "Discover what Joni's working on, the sources and product suggestions she needs for upcoming assignments, tips on building relationships with writers, and insight on the media industry. Click to read Joni Sweet's Press Opportunities & Media Insights, a Substack publication with thousands of subscribe",
+      "category": "media",
+      "author": "Joni Sweet"
+    },
+    {
+      "domain": "jonledyard.substack.com",
+      "provider": "substack",
+      "name": "Audibles & Analytics",
+      "description": "NFL analyst Jon Ledyard offers his unique perspective on the league, the Steelers, the Bucs, the NFL Draft, free agency and more, while being joined by brilliant co-hosts like Ollie Connolly, Josh Queipo & Derrick Bell. Click to read Audibles & Analytics, by Jon Ledyard, a Substack publication.",
+      "category": "sports",
+      "author": "Jon Ledyard"
+    },
+    {
+      "domain": "journalasaltar.substack.com",
+      "provider": "substack",
+      "name": "Cut & Paste For Life",
+      "description": "Welcome to the journal of an extroverted stationery & art supplies nerd who has been cutting and pasting her whole life, with no signs of stopping. You'd also love my stationery shop (journalasaltar.com). Paper cuts are the sign of a good time! Click to read Cut & Paste For Life, by Journal As Altar",
+      "category": "uncategorized",
+      "author": "Journal As Altar"
+    },
+    {
+      "domain": "journalrash.substack.com",
+      "provider": "substack",
+      "name": "Journal Rash",
+      "description": "This is a blog-journal-cave-ratstudio-birdnest-newsletter. Click to read Journal Rash, by Estee Zales, a Substack publication with thousands of subscribers.",
+      "category": "news",
+      "author": "Estee Zales"
+    },
+    {
+      "domain": "joycecaroloates.substack.com",
+      "provider": "substack",
+      "name": "Joyce Carol Oates: A Writer's Journal",
+      "description": "On writing, living with cats, being a widow, movies, running, my current workshops & what we are reading, books, art, comedy, nature, gardening, friendship, more. Click to read Joyce Carol Oates: A Writer's Journal, a Substack publication with tens of thousands of subscribers.",
+      "category": "books",
+      "author": "Joyce Carol Oates"
+    },
+    {
+      "domain": "kaltoons.substack.com",
+      "provider": "substack",
+      "name": "Kal Draws The Line",
+      "description": "Satiric scribbles from the award winning cartoonist for The Economist (47 years) and The Baltimore Sun (31 years). Kal shares fun sketches and insights from his colorful career. Click to read Kal Draws The Line, by Kevin KAL Kallaugher, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Kevin KAL Kallaugher"
+    },
+    {
+      "domain": "kareem.substack.com",
+      "provider": "substack",
+      "name": "Kareem Takes on the News",
+      "description": "Kareem Abdul-Jabbar shares thoughts about sports, politics, and popular culture and how they define America. Click to read Kareem Takes on the News, a Substack publication.",
+      "category": "crypto",
+      "author": "Kareem Abdul-Jabbar"
+    },
+    {
+      "domain": "katiephang.substack.com",
+      "provider": "substack",
+      "name": "Katie Phang",
+      "description": "Law and Disorder. Click to read Katie Phang, a Substack publication with hundreds of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Katie Phang"
+    },
+    {
+      "domain": "katyhessel.substack.com",
+      "provider": "substack",
+      "name": "The Great Women Artists",
+      "description": "Celebrating all things women artists. Click to read The Great Women Artists, by Katy Hessel, a Substack publication with tens of thousands of subscribers.",
+      "category": "music",
+      "author": "Katy Hessel"
+    },
+    {
+      "domain": "kaufman.substack.com",
+      "provider": "substack",
+      "name": "FIELD NOTES from Alexander C. Kaufman",
+      "description": "Original reporting and on-the-ground analysis on energy, geopolitics, and getting by in a hotter world. Click to read FIELD NOTES from Alexander C. Kaufman, a Substack publication with thousands of subscribers.",
+      "category": "politics",
+      "author": "Alexander C. Kaufman"
+    },
+    {
+      "domain": "kingkarancrypto.substack.com",
+      "provider": "substack",
+      "name": "KingKaranCrypto",
+      "description": "Expert analysis on Flare, XRP, crypto markets, and financial freedom through long-term investing and smart decision-making. Click to read KingKaranCrypto, by KingKaranCrypto | FLR, a Substack publication with hundreds of subscribers.",
+      "category": "crypto",
+      "author": "KingKaranCrypto | FLR"
+    },
+    {
+      "domain": "knicksfilmschool.substack.com",
+      "provider": "substack",
+      "name": "Knicks Film School",
+      "description": "Where NBA fans learn about the Knicks. Click to read Knicks Film School, by Jonathan Macri, a Substack publication with tens of thousands of subscribers.",
+      "category": "sports",
+      "author": "Jonathan Macri"
+    },
+    {
+      "domain": "knowledgeiswatt.substack.com",
+      "provider": "substack",
+      "name": "Knowledgeiswatt English",
+      "description": "Cycling Performance Scientific Research. Click to read Knowledgeiswatt English, a Substack publication with thousands of subscribers.",
+      "category": "science",
+      "author": "Knowledgeiswatt"
+    },
+    {
+      "domain": "kotlinweekly.net",
+      "provider": "mailchimp",
+      "name": "Kotlin Weekly",
+      "description": "Your weekly dose of Kotlin",
+      "category": "uncategorized",
+      "author": ""
+    },
+    {
+      "domain": "kriptoteme.substack.com",
+      "provider": "substack",
+      "name": "KRIPTO TEME 🔑 Obitelj na okupu",
+      "description": "👉 Kripto istrage, tekstovi i videa. Kupovine, prodaje, dojmovi, istraživanja i razmišljanja. Ovdje tražim novog dijamanta u pisanoj verziji. Pridruži se zajednici. Click to read KRIPTO TEME 🔑 Obitelj na okupu, a Substack publication.",
+      "category": "uncategorized",
+      "author": "Kripto Teme"
+    },
+    {
+      "domain": "labnotes.org",
+      "provider": "ghost",
+      "name": "Labnotes (by Assaf Arkin)",
+      "description": "🔥 All about software design, development, and culture. A mix of insightful and funny. Goes great with coffee. ☕",
+      "category": "engineering",
+      "author": ""
+    },
+    {
+      "domain": "lailanigibsonartjobs.substack.com",
+      "provider": "substack",
+      "name": "Lailani",
+      "description": "Join a growing community built to help you access better opportunities, make smarter career moves, and create a more profitable future. Click to read Lailani - The Creative Plug, a Substack publication.",
+      "category": "uncategorized",
+      "author": "Lailani - The Creative Plug"
+    },
+    {
+      "domain": "lancebroz.substack.com",
+      "provider": "substack",
+      "name": "Lance's Pitcher Notes",
+      "description": "Daily, data-driven thoughts on baseball. Click to read Lance's Pitcher Notes, by Lance Brozdowski, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Lance Brozdowski"
+    },
+    {
+      "domain": "lastmanstandig.substack.com",
+      "provider": "substack",
+      "name": "Last Man Standig",
+      "description": "Longtime Washington Commanders insider and D.C. sports reporter still grinding and thriving on the football beat. DMV native. Been known to mock a draft. Click to read Last Man Standig, by Ben Standig, a Substack publication with thousands of subscribers.",
+      "category": "sports",
+      "author": "Ben Standig"
+    },
+    {
+      "domain": "lastoria.substack.com",
+      "provider": "substack",
+      "name": "La Storia by Jennifer Jacob",
+      "description": "La Storia reveals the hidden histories behind Italy's most captivating stays, transforming how you experience the country. Click to read La Storia by Jennifer Jacob, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Jennifer Jacob"
+    },
+    {
+      "domain": "laurakemshall.substack.com",
+      "provider": "substack",
+      "name": "Art Club with Linda and Laura Kemshall",
+      "description": "Art and Inspiration from Linda and Laura Kemshall. Click to read Art Club with Linda and Laura Kemshall, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Laura Kemshall"
+    },
+    {
+      "domain": "lazybeanz.substack.com",
+      "provider": "substack",
+      "name": "Lazybeanz 加密投資社群｜專注跨市場+EV機會捕捉",
+      "description": "Lazybeanz 懶人區塊空間是一個幫大家提高訊噪比，發掘+EV投資機會，追求建立反脆弱性的投資社群，歡迎加入社群會獲得Michael與Alex為大家帶來的優質跨市場資訊以及交易教會。. Click to read Lazybeanz 加密投資社群｜專注跨市場+EV機會捕捉, a Substack publication with hundreds of subscribers.",
+      "category": "uncategorized",
+      "author": "Lazybeanz 加密投資社群｜專注跨市場+EV機會捕捉"
+    },
+    {
+      "domain": "lazyvillager1.substack.com",
+      "provider": "substack",
+      "name": "The Giving Tree",
+      "description": "Event-driven: (i) investments with limited pricing transparency, and (ii) more liquid assets during periods of dislocation. My goal: find edge in these hairy / low-efficiency market dynamics, and deliver insights to readers. Click to read The Giving Tree, by The Giver, a Substack publication with th",
+      "category": "uncategorized",
+      "author": "The Giver"
+    },
+    {
+      "domain": "lessnoisemoresignal.substack.com",
+      "provider": "substack",
+      "name": "Less Noise More Signal",
+      "description": "Your filter for macro, markets, and Bitcoin. LNMS cuts through the noise to uncover the ideas, trends, and signals shaping the future of finance. Subscribe and get a free book excerpt. Click to read Less Noise More Signal - market insights, a Substack publication.",
+      "category": "crypto",
+      "author": "Less Noise More Signal"
+    },
+    {
+      "domain": "letterfromiceland.substack.com",
+      "provider": "substack",
+      "name": "Letter from Iceland",
+      "description": "Bringing you a deeper understanding of Iceland and the Icelanders. Click to read Letter from Iceland, by Alda Sigmundsdóttir, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Alda Sigmundsdóttir"
+    },
+    {
+      "domain": "lifeofrileyh.substack.com",
+      "provider": "substack",
+      "name": "RILEY HARPER",
+      "description": "Thoughtful stories, trusted recommendations, and observations from a life spent chasing what makes the world worth exploring. Click to read RILEY HARPER, a Substack publication with tens of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "RILEY HARPER"
+    },
+    {
+      "domain": "linhdinh.substack.com",
+      "provider": "substack",
+      "name": "Postcards from the End",
+      "description": "Political and social commentaries from across the globe. Click to read Postcards from the End, by Linh Dinh, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Linh Dinh"
+    },
+    {
+      "domain": "lisahanawalt.substack.com",
+      "provider": "substack",
+      "name": "Lisa Hanawalt",
+      "description": "Art and messiness. Join to read the juicy stuff and make drawings with me! Click to read Lisa Hanawalt, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Lisa Hanawalt"
+    },
+    {
+      "domain": "lordcowboy.substack.com",
+      "provider": "substack",
+      "name": "Unsupervised",
+      "description": "Wild at heart, weird on top, and publicly learning to love myself. These letters make frequent stops at personal histories, relationships, communal living, addiction, making art, & navigating the digital Anthropocene. It ain't much but it's honest work. Click to read Unsupervised, by Joanna Fusco, a",
+      "category": "uncategorized",
+      "author": "Joanna Fusco"
+    },
+    {
+      "domain": "lorene2022.substack.com",
+      "provider": "substack",
+      "name": "Cultivating Color",
+      "description": "tending a good & delicious life. Click to read Cultivating Color, by Lorene Edwards Forkner, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Lorene Edwards Forkner"
+    },
+    {
+      "domain": "loveireland.substack.com",
+      "provider": "substack",
+      "name": "Love Ireland",
+      "description": "You love Ireland, but it’s hard to feel close to it from far away. We understand — Ireland lives in your heart. That’s why we created the daily Love Ireland Newsletter. Every morning, you’ll feel more connected to the places, stories, and moments you love. Click to read Love Ireland, a Substack publ",
+      "category": "news",
+      "author": "Scriptor Cogitationum"
+    },
+    {
+      "domain": "lovescotland.substack.com",
+      "provider": "substack",
+      "name": "Love Scotland",
+      "description": "Imagine opening your inbox every day to Scotland’s hidden stories, breathtaking travel secrets, and exclusive tips—all in just 5 minutes and completely FREE. Plus, get your Free Travel Bundle when you subscribe! Click to read Love Scotland, a Substack publication with tens of thousands of subscriber",
+      "category": "travel",
+      "author": "Scriptor Cogitationum"
+    },
+    {
+      "domain": "lovetovisititaly.substack.com",
+      "provider": "substack",
+      "name": "Love Italy",
+      "description": "Imagine opening your inbox every day(Mon-Fri) to Italy’s hidden stories, breathtaking travel secrets, and exclusive tips—all in just 5 minutes and completely FREE. Click to read Love Italy, a Substack publication with tens of thousands of subscribers.",
+      "category": "travel",
+      "author": "Samuel Whisperleaf"
+    },
+    {
+      "domain": "loweluxurytravel.substack.com",
+      "provider": "substack",
+      "name": "Luxury Travel, Unzipped",
+      "description": "Unfiltered stories, insider intel, and done-for-you luxe travel resources from the world of high-end travel—told like we’re sipping champagne at a luxury hotel bar. Click to read Luxury Travel, Unzipped, by Ane, Luxury Travel Advisor, a Substack publication.",
+      "category": "travel",
+      "author": "Ane, Luxury Travel Advisor"
+    },
+    {
+      "domain": "loz.ai",
+      "provider": "beehiiv",
+      "name": "The Loz Letter",
+      "description": "Insights & news into the wonderful world of AI.",
+      "category": "ai",
+      "author": ""
+    },
+    {
+      "domain": "lthomas.substack.com",
+      "provider": "substack",
+      "name": "Luke Thomas",
+      "description": "Combat sports analyst. Occasional learner. Click to read Luke Thomas, a Substack publication with thousands of subscribers.",
+      "category": "sports",
+      "author": "Luke Thomas"
+    },
+    {
+      "domain": "luadigest.immortalin.com",
+      "provider": "mailchimp",
+      "name": "Lua Digest",
+      "description": "A regular newsletter for the Lua Programming Language. Jobs, tools, and latest updates.",
+      "category": "engineering",
+      "author": ""
+    },
+    {
+      "domain": "lugg.ghost.io",
+      "provider": "ghost",
+      "name": "The Lugg Blog",
+      "description": "Unlock the secrets to a seamless move and create the home of your dreams with expert moving tips and valuable insights from Lugg.",
+      "category": "uncategorized",
+      "author": ""
+    },
+    {
+      "domain": "lwkd.info",
+      "provider": "buttondown",
+      "name": "Last Week in Kubernetes Development",
+      "description": "Stay up-to-date on Kubernetes development in 15 minutes a week.",
+      "category": "uncategorized",
+      "author": ""
+    },
+    {
+      "domain": "madeincrypto.substack.com",
+      "provider": "substack",
+      "name": "Made In Crypto",
+      "description": "Aprende a pensar como un airdrop farmer experimentado. Menos oportunidades, más criterio. Porque encontrar un buen airdrop cambia una cartera, aprender a detectarlos cambia todas las oportunidades que vendrán después. Click to read Made In Crypto, by Alex Paz, a Substack publication with thousands o",
+      "category": "crypto",
+      "author": "Alex Paz"
+    },
+    {
+      "domain": "mainbranch.beehiiv.com",
+      "provider": "beehiiv",
+      "name": "mainbranch",
+      "description": "A short, no-hype newsletter on the features and fundamentals that make your code better.",
+      "category": "news",
+      "author": ""
+    },
+    {
+      "domain": "marcosecchi.substack.com",
+      "provider": "substack",
+      "name": "Through the Lens 📷",
+      "description": "The craft of seeing and the business of photography. By professional photographer, Getty Images contributor, workshop leader. Every week: the craft of seeing, the business of photography, and what it actually takes to build a career with a camera. Click to read Through the Lens 📷, by Marco Secchi, a",
+      "category": "business",
+      "author": "Marco Secchi"
+    },
+    {
+      "domain": "marcstein.substack.com",
+      "provider": "substack",
+      "name": "The Stein Line",
+      "description": "Insider coverage of the NBA since 1994. Click to read The Stein Line, by Marc Stein, a Substack publication with tens of thousands of subscribers.",
+      "category": "sports",
+      "author": "Marc Stein"
+    },
+    {
+      "domain": "mariashollenbarger.substack.com",
+      "provider": "substack",
+      "name": "Maria Shollenbarger",
+      "description": "Travel editor, Financial Times HTSI + contributor, Australian Financial Review / Departures + former CN Traveler and European Editor at Travel and Leisure = 25 years at the forefront of the travel-sphere. Click to read Maria Shollenbarger, a Substack with thousands of subscribers.",
+      "category": "sports",
+      "author": "Maria Shollenbarger"
+    },
+    {
+      "domain": "marisavic.substack.com",
+      "provider": "substack",
+      "name": "Mari’s Crypto Alpha",
+      "description": "Real-time crypto insights from a 12-year veteran: what coins I'm watching, why I invest, evaluation frameworks, profit strategies, and Q&A for busy professionals navigating crypto markets. Click to read Mari’s Crypto Alpha, by Mari Savic, a Substack publication with hundreds of subscribers.",
+      "category": "crypto",
+      "author": "Mari Savic"
+    },
+    {
+      "domain": "marissaklurstein.substack.com",
+      "provider": "substack",
+      "name": "Happy Hoteling",
+      "description": "A curation of the most special hotels and hidden gems throughout the world, for Good People with Good Taste. Click to read Happy Hoteling, by Marissa Klurstein, a Substack publication with tens of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Marissa Klurstein"
+    },
+    {
+      "domain": "markbullock.substack.com",
+      "provider": "substack",
+      "name": "Bullock's Film Room",
+      "description": "X's and O's analysis of the Washington Commanders. Click to read Bullock's Film Room, by Mark Bullock, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Mark Bullock"
+    },
+    {
+      "domain": "markedbymorgan.substack.com",
+      "provider": "substack",
+      "name": "Marked",
+      "description": "A curated guide to NYC, travel and things worth doing. Click to read Marked, by Morgan McDonald, a Substack publication with tens of thousands of subscribers.",
+      "category": "travel",
+      "author": "Morgan McDonald"
+    },
+    {
+      "domain": "markodenic.tech",
+      "provider": "convertkit",
+      "name": "Marko Denic Newsletter",
+      "description": "Explore practical web development tips, free tools, and real-world tutorials on markodenic.tech. Join thousands of developers enhancing their skills with weekly insights on coding, productivity, and content monetization.",
+      "category": "engineering",
+      "author": "Marko Denic"
+    },
+    {
+      "domain": "masoncurrey.substack.com",
+      "provider": "substack",
+      "name": "Subtle Maneuvers",
+      "description": "On wriggling through a creative life—with lessons and insights from novelists, painters, poets, filmmakers, and musicians delivered to your inbox every other Tuesday. From the author of Daily Rituals: How Artists Work. Click to read Subtle Maneuvers, by Mason Currey, a Substack publication with tens",
+      "category": "music",
+      "author": "Mason Currey"
+    },
+    {
+      "domain": "mceglowski.substack.com",
+      "provider": "substack",
+      "name": "Mars For The Rest of Us",
+      "description": "A weekly-or-more deep dive on technical topics surrounding Mars exploration, from microbiology to rocket science and everywhere in between. Click to read Mars For The Rest of Us, by Maciej Cegłowski, a Substack publication with thousands of subscribers.",
+      "category": "science",
+      "author": "Maciej Cegłowski"
+    },
+    {
+      "domain": "melaniechadwick.substack.com",
+      "provider": "substack",
+      "name": "Seasalt and Serpentine",
+      "description": "Dispatches coming to you from the wilds of the Lizard Peninsula. Expect news and announcements on illustration projects, exhibitions and courses and tips and advice on sketching practice and process. Click to read Seasalt and Serpentine, by Melanie Chadwick, a Substack publication with thousands of ",
+      "category": "news",
+      "author": "Melanie Chadwick"
+    },
+    {
+      "domain": "milesfisher.substack.com",
+      "provider": "substack",
+      "name": "Fisher’s Island",
+      "description": "A journal about the life of the mind in the 21st century. Click to read Fisher’s Island, by Miles Fisher, a Substack publication with tens of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Miles Fisher"
+    },
+    {
+      "domain": "milesnadimian.substack.com",
+      "provider": "substack",
+      "name": "Miles Nadimian",
+      "description": "Bridging institutional thinking to retail understanding through crypto, tokenization, AI, cybersecurity, and future finance. Click to read Miles Nadimian, a Substack publication with hundreds of subscribers.",
+      "category": "ai",
+      "author": "Miles Nadimian"
+    },
+    {
+      "domain": "miljonmakaren.substack.com",
+      "provider": "substack",
+      "name": "Miljonmakaren",
+      "description": "Skriver om aktier, krypto och företag. Bakgrund inom tech, finans och e-handel. Inget nonsens. Ändra ditt tankesätt om framtiden. Click to read Miljonmakaren, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "miljonmakaren"
+    },
+    {
+      "domain": "millieameliacreates.substack.com",
+      "provider": "substack",
+      "name": "Life Unscripted",
+      "description": "notes on freedom, travel, online income and building a different kind of life that isn't a 9-5. Click to read Life Unscripted | by @millieameliacreates, by Millie | Life Unscripted, a Substack publication with thousands of subscribers.",
+      "category": "travel",
+      "author": "Millie | Life Unscripted"
+    },
+    {
+      "domain": "mindbyte.beehiiv.com",
+      "provider": "beehiiv",
+      "name": "MindByte Weekly Pulse: Quick GitHub, Azure, & .NET Updates",
+      "description": "Get to the heart of GitHub, Azure, and .NET with MindByte Weekly Pulse. Every week, find concise, expert-curated insights and trends straight in your inbox. Designed for IT professionals, it's your quick read for staying updated without the overload.",
+      "category": "design",
+      "author": "Michiel van Oudheusden"
+    },
+    {
+      "domain": "mindholiday.substack.com",
+      "provider": "substack",
+      "name": "Mindholiday",
+      "description": "A newsletter exploring the intersection of intentional travel, design, and living life to the absolute fullest. Click to read Mindholiday, by Bella Darden, a Substack publication with thousands of subscribers.",
+      "category": "design",
+      "author": "Bella Darden"
+    },
+    {
+      "domain": "mindybelz.substack.com",
+      "provider": "substack",
+      "name": "GlobeTrot",
+      "description": "news you can use from around the world. Click to read GlobeTrot, by Mindy Belz, a Substack publication.",
+      "category": "news",
+      "author": "Mindy Belz"
+    },
+    {
+      "domain": "mnchiefsfan.substack.com",
+      "provider": "substack",
+      "name": "The Chief in the North Newsletter",
+      "description": "Going beyond the box score to review, analyze, and discuss Kansas City Chiefs' game film. Occasional thoughts on parenting, lawyering, frozen pizzas, and the NFL as a whole. Click to read The Chief in the North Newsletter, by Seth Keysor, a Substack publication with tens of thousands of subscribers.",
+      "category": "news",
+      "author": "Seth Keysor"
+    },
+    {
+      "domain": "moderndayelliottwave.substack.com",
+      "provider": "substack",
+      "name": "Elliott Wave 2.0",
+      "description": "Institutional-grade crypto and macro market cycle analysis using Elliott Wave 2.0, technical analysis and disciplined risk management — structure by Paul Webborn, macro framework by Henrik Zeberg. Click to read Elliott Wave 2.0, a Substack publication with thousands of subscribers.",
+      "category": "crypto",
+      "author": "Henrik Zeberg"
+    },
+    {
+      "domain": "mollyknight.substack.com",
+      "provider": "substack",
+      "name": "The Long Game",
+      "description": "Join our community of smart sports fans who also care about things other than sports. Debate is encouraged, trolling is not allowed. Click to read The Long Game, a Substack publication with tens of thousands of subscribers.",
+      "category": "sports",
+      "author": "Molly Knight"
+    },
+    {
+      "domain": "monitoring.love",
+      "provider": "convertkit",
+      "name": "Monitoring Weekly",
+      "description": "We all want to stay on topic of the latest tech, but it can be tough to find the time to wade through the deluge of articles, news, and videos that get posted every day. After all, there’s code to write, deployment pipelines to tweak, build processes to fix, bugs to troubleshoot…",
+      "category": "news",
+      "author": ""
+    },
+    {
+      "domain": "nancyj.substack.com",
+      "provider": "substack",
+      "name": "On the Kitchen Porch",
+      "description": "Weekly banter from my kitchen porch: food, wine, people, places, Maine, the Mediterranean, the whole wide world. Click to read On the Kitchen Porch, by Nancy Harmon Jenkins, a Substack publication with thousands of subscribers.",
+      "category": "food",
+      "author": "Nancy Harmon Jenkins"
+    },
+    {
+      "domain": "nashvilleneedlepointer.substack.com",
+      "provider": "substack",
+      "name": "Needlepoint Finishing, Painting, and Stitching with Lita",
+      "description": "Needlepoint Finishing, Painting, and Stitching. Click to read Needlepoint Finishing, Painting, and Stitching with Lita, by NashvilleNeedlepointer, a Substack publication with tens of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "NashvilleNeedlepointer"
+    },
+    {
+      "domain": "neatprompts.com",
+      "provider": "beehiiv",
+      "name": "Neatprompts",
+      "description": "How 100,000+ leaders at Microsoft, Google, and BlackRock stay ahead on AI",
+      "category": "ai",
+      "author": "Neatprompts - Aadit Sheth"
+    },
+    {
+      "domain": "nedboulting.substack.com",
+      "provider": "substack",
+      "name": "Ned. Roads. Words.",
+      "description": "Writer, reader, shouter and performer of words. Sometimes about bicycles, but also about all the other things in the world. Click to read Ned. Roads. Words., a Substack with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Ned. Roads. Words."
+    },
+    {
+      "domain": "neilmac.substack.com",
+      "provider": "substack",
+      "name": "Sharp Side Soccer",
+      "description": "A soccer betting consultancy run by Neil Mac and Will White, attacking inefficiencies in the world's deepest soccer markets with proven long-term edge. Click to read Sharp Side Soccer, a Substack publication with thousands of subscribers.",
+      "category": "finance",
+      "author": "Sharp Side Soccer"
+    },
+    {
+      "domain": "newbergreport.substack.com",
+      "provider": "substack",
+      "name": "Newberg Report, a Texas Rangers baseball blog",
+      "description": "Breaking down all things Texas Rangers — future, present, and past — since 1998. Click to read The Newberg Report, by Jamey Newberg, a Substack publication with tens of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Jamey Newberg"
+    },
+    {
+      "domain": "newromantimes.substack.com",
+      "provider": "substack",
+      "name": "The New Roman Times",
+      "description": "People, places, and things that matter to Romans and anyone who loves Rome. Click to read The New Roman Times, by Laura Itzkowitz, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Laura Itzkowitz"
+    },
+    {
+      "domain": "news.langflow.org",
+      "provider": "convertkit",
+      "name": "AI++ newsletter",
+      "description": "Subscribe for all the latest news for developers on AI, Agents and MCP curated by the Langflow team.",
+      "category": "ai",
+      "author": ""
+    },
+    {
+      "domain": "newsletter.altern.ai",
+      "provider": "substack",
+      "name": "Altern AI Newsletter",
+      "description": "Stay ahead in the world of AI with the Altern Newsletter — your daily dose of the latest AI news, cutting-edge tools, and expert-curated insights, delivered straight to your inbox by Altern team. Click to read Altern AI Newsletter, a Substack publication.",
+      "category": "ai",
+      "author": "Dariush Abbasi"
+    },
+    {
+      "domain": "newsletter.betterstack.com",
+      "provider": "substack",
+      "name": "Hacking Scale by Better Stack",
+      "description": "A weekly newsletter about building and scaling software from engineers at Better Stack. Click to read Hacking Scale by Better Stack, a Substack publication with thousands of subscribers.",
+      "category": "engineering",
+      "author": "Better Stack"
+    },
+    {
+      "domain": "newsletter.csharpinsights.com",
+      "provider": "beehiiv",
+      "name": "C# Insights",
+      "description": "Join 600+ .NET developers discovering new C# insights every wednesday.",
+      "category": "engineering",
+      "author": "C# Insights"
+    },
+    {
+      "domain": "newsletter.diamant-ai.com",
+      "provider": "substack",
+      "name": "💎DiamantAI",
+      "description": "DiamantAI is the top 0.1% newsletter for staying ahead in AI, uncovering the latest techniques, breakthroughs, insights, and unique tutorials. Click to read 💎DiamantAI, by Nir Diamant, a Substack publication with tens of thousands of subscribers.",
+      "category": "ai",
+      "author": "Nir Diamant"
+    },
+    {
+      "domain": "newsletter.eng-leadership.com",
+      "provider": "substack",
+      "name": "Engineering Leadership",
+      "description": "Weekly newsletter for becoming a great engineering leader. Click to read Engineering Leadership, by Gregor Ojstersek, a Substack publication with hundreds of thousands of subscribers.",
+      "category": "engineering",
+      "author": "Gregor Ojstersek"
+    },
+    {
+      "domain": "newsletter.productivity.directory",
+      "provider": "beehiiv",
+      "name": "The Productivity Newsletter",
+      "description": "Weekly Productivity Boost With Hot Productivity Hacks and Tools To Optimize Your Workflow And Achieve More.",
+      "category": "news",
+      "author": ""
+    },
+    {
+      "domain": "newsletter.shortruby.com",
+      "provider": "beehiiv",
+      "name": "Short Ruby Newsletter",
+      "description": "It is a Monday morning summary of the articles, discussions, and news from the Ruby community",
+      "category": "news",
+      "author": "Lucian Ghinda"
+    },
+    {
+      "domain": "newsletter.simplyexplained.com",
+      "provider": "substack",
+      "name": "Simply Explained Newsletter",
+      "description": "Your monthly dose of nerdy, easy-to-understand science and tech news. Once a month, no spam! Click to read Simply Explained Newsletter, by Xavier Decuyper, a Substack publication with thousands of subscribers.",
+      "category": "science",
+      "author": "Xavier Decuyper"
+    },
+    {
+      "domain": "newworlder.substack.com",
+      "provider": "substack",
+      "name": "New Worlder",
+      "description": "A thinking person’s guide to food and place by James Beard nominated writer and photographer Nicholas Gill. Click to read New Worlder, by Nicholas Gill, a Substack publication with thousands of subscribers.",
+      "category": "food",
+      "author": "Nicholas Gill"
+    },
+    {
+      "domain": "nicholasdecker.substack.com",
+      "provider": "substack",
+      "name": "Homo Economicus",
+      "description": "I write about cutting edge research in economics. Click to read Homo Economicus, by Nicholas Decker, a Substack publication with thousands of subscribers.",
+      "category": "economics",
+      "author": "Nicholas Decker"
+    },
+    {
+      "domain": "nminus1bikes.substack.com",
+      "provider": "substack",
+      "name": "n-1",
+      "description": "All the bicycle tech that's fit to print: reviews, news, factory tours, DIY, opinion, and more. Click to read n-1, by James Huang, a Substack publication with tens of thousands of subscribers.",
+      "category": "news",
+      "author": "James Huang"
+    },
+    {
+      "domain": "nngroup.com",
+      "provider": "mailchimp",
+      "name": "Nielsen Norman Group",
+      "description": "A leader in the user experience field, NN/g conducts groundbreaking research, trains and certifies UX practitioners, and provides UX consulting to clients.",
+      "category": "product",
+      "author": ""
+    },
+    {
+      "domain": "nodunks.substack.com",
+      "provider": "substack",
+      "name": "No Dunks Substack",
+      "description": "Stuff beyond the podcast from the original NBA podcasters — J.E. Skeets, Tas Melas, Trey Kerby, and super producer, Jason Doyle. Click to read No Dunks Substack, a Substack publication with thousands of subscribers.",
+      "category": "sports",
+      "author": "No Dunks"
+    },
+    {
+      "domain": "nyahnextdoor.substack.com",
+      "provider": "substack",
+      "name": "nyahnextdoor 💋",
+      "description": "Bets, Beauty, and Babble. Click to read nyahnextdoor 💋, a Substack with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "nyahnextdoor 💋"
+    },
+    {
+      "domain": "nztrader369.substack.com",
+      "provider": "substack",
+      "name": "The Meme Coin Pro Newsletter",
+      "description": "The oldest regular publication about meme coins from a veteran investing ONLY in meme coins since 2020. Get the invaluable meme coin market cycle timing from Nztrader's \"natural cycle\" discovery and proven algo signals for meme coins. Click to read The Meme Coin Pro Newsletter, by nztrader369, a Sub",
+      "category": "finance",
+      "author": "nztrader369"
+    },
+    {
+      "domain": "ogarcia1986.substack.com",
+      "provider": "substack",
+      "name": "Análisis de Crypto & Macro con O García",
+      "description": "Análisis de los mercados financieros. Bitcoin & Altcoins. Macroeconomía. Click to read Análisis de Crypto & Macro con O García, a Substack publication with thousands of subscribers.",
+      "category": "crypto",
+      "author": "O García"
+    },
+    {
+      "domain": "onchaincollege.substack.com",
+      "provider": "substack",
+      "name": "On-Chain College",
+      "description": "Institutional-grade Bitcoin research for serious investors who want to stay convicted and calm during the choppy waves of Bitcoin. Click to read On-Chain College, a Substack publication with thousands of subscribers.",
+      "category": "crypto",
+      "author": "On-Chain College"
+    },
+    {
+      "domain": "onchainmind.substack.com",
+      "provider": "substack",
+      "name": "On-Chain Mind",
+      "description": "We’ve moved platforms! Go check out: https://onchainmind.io. Click to read On-Chain Mind, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "On-Chain Mind"
+    },
+    {
+      "domain": "onchainwizard.substack.com",
+      "provider": "substack",
+      "name": "Onchain Wizard's Cauldron",
+      "description": "Independent crypto research and onchain analytics. Boost your crypto game and join over 20,000 subscribers. Click to read Onchain Wizard's Cauldron, a Substack publication with tens of thousands of subscribers.",
+      "category": "crypto",
+      "author": "Onchain Wizard"
+    },
+    {
+      "domain": "onemanynone.substack.com",
+      "provider": "substack",
+      "name": "OneManyNone",
+      "description": "A newsletter about AI, fiction, writing, philosophy and maybe art. Click to read OneManyNone, by Onid, a Substack publication with hundreds of subscribers.",
+      "category": "ai",
+      "author": "Onid"
+    },
+    {
+      "domain": "optimistsbarn.substack.com",
+      "provider": "substack",
+      "name": "The Optimist's Barn",
+      "description": "A techno-optimist's lens on farm animal welfare. Click to read The Optimist's Barn, by Robert Yaman, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Robert Yaman"
+    },
+    {
+      "domain": "outdoorwiseliving.substack.com",
+      "provider": "substack",
+      "name": "California Outdoors (Outdoor Wise Living)",
+      "description": "The ultimate gateway to your next adventure! Free monthly hiking trail guides, all the best hidden gems on one map, and more! Click to read California Outdoors (Outdoor Wise Living), by Dan Outdoors, a Substack publication with tens of thousands of subscribers.",
+      "category": "startups",
+      "author": "Dan Outdoors"
+    },
+    {
+      "domain": "pebblehunting.substack.com",
+      "provider": "substack",
+      "name": "Pebble Hunting",
+      "description": "I'm writing about baseball & the good life. Click to read Pebble Hunting, by Sam Miller, a Substack publication with thousands of subscribers.",
+      "category": "writing",
+      "author": "Sam Miller"
+    },
+    {
+      "domain": "pelicanquilts.substack.com",
+      "provider": "substack",
+      "name": "Pelican Quilts",
+      "description": "I hand stitch modern heirloom quilts made with natural linens and dyes. I write about how to quilt, how to get started, and describe my own creative process. I write what it means to be a human who quilts in the series \"The Quilt on the Couch.\". Click to read Pelican Quilts, a Substack publication w",
+      "category": "uncategorized",
+      "author": "Pelican Quilts"
+    },
+    {
+      "domain": "petergalbert.substack.com",
+      "provider": "substack",
+      "name": "Peter Galbert's Chair Notes",
+      "description": "Workshop life of a Chairmaker. Click to read Peter Galbert's Chair Notes, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Peter Galbert"
+    },
+    {
+      "domain": "phishingstories.beehiiv.com",
+      "provider": "beehiiv",
+      "name": "Phishing Stories",
+      "description": "Daily Cyber Attack Stories and Proven Strategies to Stay Secure",
+      "category": "uncategorized",
+      "author": ""
+    },
+    {
+      "domain": "phoebewahl.substack.com",
+      "provider": "substack",
+      "name": "The Wahlflower",
+      "description": "Missives from the studio of author & illustrator Phoebe Wahl. Click to read The Wahlflower, by Phoebe Wahl, a Substack publication with tens of thousands of subscribers.",
+      "category": "books",
+      "author": "Phoebe Wahl"
+    },
+    {
+      "domain": "phpweekly.com",
+      "provider": "mailchimp",
+      "name": "PHP Weekly. News, Articles and more all about PHP",
+      "description": "PHP Weekly is a free mailer sent out each week with PHP News, events, articles, links and more.",
+      "category": "news",
+      "author": ""
+    },
+    {
+      "domain": "pompommag.substack.com",
+      "provider": "substack",
+      "name": "Pom Pom",
+      "description": "Join the co-creators of knitting and craft magazine Pom Pom Quarterly as we share knitting, crochet, and quilting patterns, tutorials, interviews, and musings. All presented in the modern, beautiful, and meaningful way we always knew craft should be. Click to read Pom Pom, a Substack publication.",
+      "category": "uncategorized",
+      "author": "Pom Pom Publishing"
+    },
+    {
+      "domain": "pomp.substack.com",
+      "provider": "substack",
+      "name": "The Pomp Letter",
+      "description": "Pomp's daily newsletter breaking down Bitcoin, business, and macro trends before they hit mainstream media. Join 270,000+ subscribers by signing up below. Click to read The Pomp Letter, by Anthony Pompliano, a Substack publication with hundreds of thousands of subscribers.",
+      "category": "crypto",
+      "author": "Anthony Pompliano"
+    },
+    {
+      "domain": "priceactionplaybook.substack.com",
+      "provider": "substack",
+      "name": "Price Action Playbook",
+      "description": "Price Action over opinions. Positioning over headlines. Actionable research, market mechanics and key price levels for traders who care about execution, not predictions. Click to read Price Action Playbook, a Substack publication with hundreds of subscribers.",
+      "category": "science",
+      "author": "Vitalii Nechyporenko"
+    },
+    {
+      "domain": "principlesofbtc.substack.com",
+      "provider": "substack",
+      "name": "Principles of Bitcoin",
+      "description": "Newsletter on Bitcoin Education. Click to read Principles of Bitcoin, by Korok Ray, a Substack publication with thousands of subscribers.",
+      "category": "crypto",
+      "author": "Korok Ray"
+    },
+    {
+      "domain": "project10x.substack.com",
+      "provider": "substack",
+      "name": "The Hustle",
+      "description": "Elite Popular Investor on eToro 🏆 | 1000+ copiers | $6M AUM | Documenting my portfolio and trade ideas | Sharing my \"selling the top\" strategy | Read by the largest crypto funds on the planet 🌏. Click to read The Hustle, by Filip Brnadic, a Substack publication with thousands of subscribers.",
+      "category": "crypto",
+      "author": "Filip Brnadic"
+    },
+    {
+      "domain": "promptadvance.club",
+      "provider": "beehiiv",
+      "name": "Prompt Advance",
+      "description": "Join 10,000+ ChatGPT experts and get our 5 min weekly newsletter on what matters in ChatGPT.",
+      "category": "news",
+      "author": ""
+    },
+    {
+      "domain": "pythoncat.substack.com",
+      "provider": "substack",
+      "name": "Python潮流周刊",
+      "description": "由豌豆花下猫主理，精心筛选国内外的 400+ 信息源，为你挑选最值得分享的文章、教程、开源项目、软件工具、播客和视频、热门话题等内容。愿景：帮助所有读者精进 Python 技术，并增长职业和副业的收入。. Click to read Python潮流周刊, by 豌豆花下猫, a Substack publication with hundreds of subscribers.",
+      "category": "uncategorized",
+      "author": "豌豆花下猫"
+    },
+    {
+      "domain": "pythonweekly.com",
+      "provider": "beehiiv",
+      "name": "Python Weekly",
+      "description": "Get the best hand curated news, articles, new releases, tools and libraries, events etc related to Python.",
+      "category": "news",
+      "author": "Python Weekly"
+    },
+    {
+      "domain": "quadrilateral.substack.com",
+      "provider": "substack",
+      "name": "The Quadrilateral",
+      "description": "A year-round newsletter from one of golf’s last independent voices devoted to all things Grand Slam and the best Cup events. Click to read The Quadrilateral, by Geoff Shackelford, a Substack publication with tens of thousands of subscribers.",
+      "category": "news",
+      "author": "Geoff Shackelford"
+    },
+    {
+      "domain": "radar.oreilly.com",
+      "provider": "substack",
+      "name": "O’Reilly Media",
+      "description": "Now, next, and beyond: Tracking need-to-know trends at the intersection of business and technology",
+      "category": "business",
+      "author": ""
+    },
+    {
+      "domain": "reactnativenewsletter.com",
+      "provider": "mailchimp",
+      "name": "The React Native Newsletter",
+      "description": "A free bi-weekly summary of React Native news, articles, libraries, apps, and more!",
+      "category": "news",
+      "author": ""
+    },
+    {
+      "domain": "read.highgrowthengineer.com",
+      "provider": "substack",
+      "name": "High Growth Engineer",
+      "description": "Grow faster in your software engineering career with actionable tips you can use right away. Click to read High Growth Engineer, by Jordan Cutler, a Substack publication with tens of thousands of subscribers.",
+      "category": "engineering",
+      "author": "Jordan Cutler"
+    },
+    {
+      "domain": "rebeccaplotnick.substack.com",
+      "provider": "substack",
+      "name": "The Paris Diaries",
+      "description": "A newsletter for Francophiles. Click to read The Paris Diaries, by Everyday Parisian, a Substack publication with tens of thousands of subscribers.",
+      "category": "news",
+      "author": "Everyday Parisian"
+    },
+    {
+      "domain": "resilienceroundup.com",
+      "provider": "ghost",
+      "name": "Resilience Roundup",
+      "description": "Resilience Engineering for the world of software systems",
+      "category": "engineering",
+      "author": ""
+    },
+    {
+      "domain": "revman.substack.com",
+      "provider": "substack",
+      "name": "Airline Revenue Economics",
+      "description": "Airline revenue strategy & economic analysis. Everything airlines can do to earn revenue from new products & services. Written & researched by humans, finessed with AI. Click to read Airline Revenue Economics, by Oliver Ranson, a Substack publication with thousands of subscribers.",
+      "category": "ai",
+      "author": "Oliver Ranson"
+    },
+    {
+      "domain": "rheaandnick.substack.com",
+      "provider": "substack",
+      "name": "Twice Over",
+      "description": "noodles and natty wine in asia and beyond. Click to read Twice Over, by Rhea and Nick, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Rhea and Nick"
+    },
+    {
+      "domain": "richardbuckner.substack.com",
+      "provider": "substack",
+      "name": "EXTRACTIONS",
+      "description": "Click to read EXTRACTIONS, by Richard Buckner, a Substack publication.",
+      "category": "uncategorized",
+      "author": "Richard Buckner"
+    },
+    {
+      "domain": "ridewithian.substack.com",
+      "provider": "substack",
+      "name": "Ride with Ian",
+      "description": "Stories from the road, uncomfortable learnings, and my attempt to bike all seven continents. Click to read Ride with Ian, by Ian Andersen, a Substack publication with tens of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Ian Andersen"
+    },
+    {
+      "domain": "roadtoartificia.com",
+      "provider": "beehiiv",
+      "name": "Road to Artificia",
+      "description": "a newsletter about discovering the principles of societies post-AI",
+      "category": "news",
+      "author": "[Road to Artificia]"
+    },
+    {
+      "domain": "robots.thoughtbot.com",
+      "provider": "mailchimp",
+      "name": "thoughtbot",
+      "description": "Articles from thoughtbot about product design, web development, mobile development, and growth.",
+      "category": "marketing",
+      "author": ""
+    },
+    {
+      "domain": "robynoneil.substack.com",
+      "provider": "substack",
+      "name": "ROBYN O'NEIL",
+      "description": "Drawing, Reading, Talking. Click to read ROBYN O'NEIL, a Substack publication with thousands of subscribers.",
+      "category": "books",
+      "author": "ROBYN O'NEIL"
+    },
+    {
+      "domain": "rossbentley.substack.com",
+      "provider": "substack",
+      "name": "DRIVING DIRECTIONS: Ross Bentley's Speed Secrets",
+      "description": "Tips, opinions, stories & whatever else I like to share with you about high-performance & race driving, sim racing, coaching, recent motorsport events & stories from the road. Oh, and the lessons I’ve learned from six decades in & around motorsport. Click to read DRIVING DIRECTIONS: Ross Bentley's S",
+      "category": "uncategorized",
+      "author": "Ross Bentley"
+    },
+    {
+      "domain": "saasbites.substack.com",
+      "provider": "substack",
+      "name": "AI & SaaS Bites",
+      "description": "Stay ahead of the game by getting valuable AI & SaaS news, insights and strategies. Click to read AI & SaaS Bites, a Substack publication with thousands of subscribers.",
+      "category": "ai",
+      "author": "Görkem Çetin"
+    },
+    {
+      "domain": "saltedlife.substack.com",
+      "provider": "substack",
+      "name": "SALTED",
+      "description": "Seasoning for Sailors: Expert offshore sailing guidance to help you become a better, safer sailor. Click to read SALTED, by Nikki Henderson, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Nikki Henderson"
+    },
+    {
+      "domain": "samanthademarkles.substack.com",
+      "provider": "substack",
+      "name": "The River House",
+      "description": "Thoughts, lessons, reflections, stories... written as soon as they come to me, otherwise gone forever. You can also find completely doable yet decadent recipes, and photographs of my children. Click to read The River House, by Sam, a Substack publication with thousands of subscribers.",
+      "category": "food",
+      "author": "Sam"
+    },
+    {
+      "domain": "samanthadionbaker.substack.com",
+      "provider": "substack",
+      "name": "Draw Your World",
+      "description": "I believe everyone is an artist, including you. I share motivation & inspiration to look at the world around you to find the perfect thing to draw to express who you are and the moment you are in. From bestselling author of the Draw Your Day book series. Click to read Draw Your World, by Samantha Di",
+      "category": "music",
+      "author": "Samantha Dion Baker"
+    },
+    {
+      "domain": "sandyallnock.substack.com",
+      "provider": "substack",
+      "name": "Sandy's ArtStack",
+      "description": "Art instructor wielding a paintbrush with one hand and an encouraging word with the other. Click to read Sandy's ArtStack, by Sandy Allnock, a Substack publication with tens of thousands of subscribers.",
+      "category": "culture",
+      "author": "Sandy Allnock"
+    },
+    {
+      "domain": "scandidelights.substack.com",
+      "provider": "substack",
+      "name": "Scandi Delights",
+      "description": "Through this newsletter, I hope to share my observations and discoveries within the Scandinavian bubble. Click to read Scandi Delights, by Antonia, a Substack publication with thousands of subscribers.",
+      "category": "news",
+      "author": "Antonia"
+    },
+    {
+      "domain": "scotterickson.substack.com",
+      "provider": "substack",
+      "name": "Image Pilgrimage w/ Scott Erickson",
+      "description": "Weekly Posts Creating a Visual Vocabulary for the Spiritual Journey. Click to read Image Pilgrimage w/ Scott Erickson, a Substack publication with tens of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Scott Erickson"
+    },
+    {
+      "domain": "sentimentsully.substack.com",
+      "provider": "substack",
+      "name": "Bitcoin Sentiment Weekly",
+      "description": "Tracking Bitcoin market mood, narrative shifts, and cohort sentiment through language data. Click to read Bitcoin Sentiment Weekly, by Michael Sullivan, a Substack publication with hundreds of subscribers.",
+      "category": "crypto",
+      "author": "Michael Sullivan"
+    },
+    {
+      "domain": "sequinlala.substack.com",
+      "provider": "substack",
+      "name": "Sequinlala's Substack",
+      "description": "Needlepoint education and inspiration. Join monthly stitch clinics, get free stitch guides and more! Click to read Sequinlala's Substack, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Sequinlala"
+    },
+    {
+      "domain": "serenityresearch.substack.com",
+      "provider": "substack",
+      "name": "Serenity Research",
+      "description": "Stablecoin investment strategies for money managers who seek stablecoin (cryptocurrency pegged at $1) or delta neutral exposures as alternative investments to complement existing portfolio. Click to read Serenity Research, by Kane, a Substack publication with thousands of subscribers.",
+      "category": "crypto",
+      "author": "Kane"
+    },
+    {
+      "domain": "sevenc.substack.com",
+      "provider": "substack",
+      "name": "Seven c Newsletter",
+      "description": "Sailing the seven c’s of cryptocurrency. Navigating the world and bringing you all the educational treasures found. Aggregating alpha, touching in on trends, and bringing it all straight to you. Click to read Seven c Newsletter, a Substack publication with tens of thousands of subscribers.",
+      "category": "crypto",
+      "author": "Seven c Newsletter"
+    },
+    {
+      "domain": "shagbark.substack.com",
+      "provider": "substack",
+      "name": "Hickman's Hinterlands",
+      "description": "A ledger of obscure travels, backwoods rambles, rough bivouacs, and cackling cartographies. Click to read Hickman's Hinterlands, by A.M. Hickman, a Substack publication with tens of thousands of subscribers.",
+      "category": "travel",
+      "author": "A.M. Hickman"
+    },
+    {
+      "domain": "sheaalexander.substack.com",
+      "provider": "substack",
+      "name": "Amidst the Shavings",
+      "description": "Running a woodworking business, Guided Furniture builds, My life as a furniture maker. Click to read Amidst the Shavings, by Shea Alexander, a Substack publication with thousands of subscribers.",
+      "category": "business",
+      "author": "Shea Alexander"
+    },
+    {
+      "domain": "shortlisted.substack.com",
+      "provider": "substack",
+      "name": "Shortlisted",
+      "description": "a <monthly> food + drink-focused city shortlist by Rebekah Peppler. Click to read Shortlisted, by Rebekah Peppler, a Substack publication with thousands of subscribers.",
+      "category": "food",
+      "author": "Rebekah Peppler"
+    },
+    {
+      "domain": "sich.substack.com",
+      "provider": "substack",
+      "name": "Simon’s Substack",
+      "description": "I am a commodities trader focusing mainly on Precious Metals, helping others navigate markets using Cycles and other charting techniques and analysis. Click to read Simon’s Substack, a Substack publication with thousands of subscribers.",
+      "category": "finance",
+      "author": "Simon"
+    },
+    {
+      "domain": "sidebar.io",
+      "provider": "buttondown",
+      "name": "Sidebar",
+      "description": "The five best design links, every weekday.",
+      "category": "design",
+      "author": ""
+    },
+    {
+      "domain": "sightbringer.substack.com",
+      "provider": "substack",
+      "name": "Signal Core",
+      "description": "Decoding the system. Delivering signal. Forecasts, ignitions, and truth - no noise. Click to read Signal Core, by SightBringer, a Substack publication with tens of thousands of subscribers.",
+      "category": "engineering",
+      "author": "SightBringer"
+    },
+    {
+      "domain": "simplyexplainednewsletter.substack.com",
+      "provider": "substack",
+      "name": "Simply Explained Newsletter",
+      "description": "Your monthly dose of nerdy, easy-to-understand science and tech news. Once a month, no spam! Click to read Simply Explained Newsletter, by Xavier Decuyper, a Substack publication with thousands of subscribers.",
+      "category": "science",
+      "author": "Xavier Decuyper"
+    },
+    {
+      "domain": "sketchaway.substack.com",
+      "provider": "substack",
+      "name": "Sketch Away with Suhita Shirodkar",
+      "description": "Sketching Tips and Online Sketching Sessions with Suhita. Click to read Sketch Away with Suhita Shirodkar, a Substack publication with tens of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Suhita Shirodkar"
+    },
+    {
+      "domain": "smallcraftadvisor.substack.com",
+      "provider": "substack",
+      "name": "Small Craft Advisor",
+      "description": "Sailing, Building and Cruising Small Boats. Click to read Small Craft Advisor, a Substack publication with tens of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Joshua Colvin"
+    },
+    {
+      "domain": "smartervolley.substack.com",
+      "provider": "substack",
+      "name": "Smarter Volley by Joe Trinsey",
+      "description": "Better volleyball through obsessively detailed analysis. Click to read Smarter Volley by Joe Trinsey, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Joe Trinsey"
+    },
+    {
+      "domain": "sneakyart.substack.com",
+      "provider": "substack",
+      "name": "The SneakyArt Post",
+      "description": "Secretly drawn art of the world, delivered to your inbox. Click to read The SneakyArt Post, by Nishant Jain, a Substack publication.",
+      "category": "uncategorized",
+      "author": "Nishant Jain"
+    },
+    {
+      "domain": "softwareleadweekly.com",
+      "provider": "mailchimp",
+      "name": "SoftwareLeadWeekly: A free weekly email for curious humans who want to build bet",
+      "description": "A free weekly email for busy people who care about people, culture, management and leadership. For managers and technical leads who do not want to appear on the next Dilbert issue.",
+      "category": "engineering",
+      "author": "Oren Ellenbogen"
+    },
+    {
+      "domain": "sogole.substack.com",
+      "provider": "substack",
+      "name": "Another Fashion Newsletter",
+      "description": "Fashion & style, in context. Click to read Another Fashion Newsletter, by Sogole Kane, a Substack publication with thousands of subscribers.",
+      "category": "news",
+      "author": "Sogole Kane"
+    },
+    {
+      "domain": "solar-org.ghost.io",
+      "provider": "ghost",
+      "name": "Solar Network",
+      "description": "Explore our blog for the latest insights, innovations, and updates on our brighter blockchain solutions. Discover how our Solar blockchain products are revolutionizing the financial industry with sustainable and efficient technology. Stay informed with expert articles and case studies from our team.",
+      "category": "crypto",
+      "author": ""
+    },
+    {
+      "domain": "somesuchwhatnot.substack.com",
+      "provider": "substack",
+      "name": "Some Such Whatnot",
+      "description": "Dress well, eat well, live well. Click to read Some Such Whatnot, by Jennifer Klee, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Jennifer Klee"
+    },
+    {
+      "domain": "sotheresthisplace.substack.com",
+      "provider": "substack",
+      "name": "So there's this place...",
+      "description": "Insider tips and travel guides to inspire wanderlust and hopefully get you one step closer to booking that trip. Click to read \"So there's this place...\", by Monica Mendal, a Substack publication with tens of thousands of subscribers.",
+      "category": "travel",
+      "author": "Monica Mendal"
+    },
+    {
+      "domain": "sparkleon.substack.com",
+      "provider": "substack",
+      "name": "Sparkle on Substack",
+      "description": "Master Substack, write, build your DREAM business with joy! Global Top 10 Publication. Twice monthly space holding (co-working, workshops). Weekly chats, podcasts. Bespoke membership to help you stay creative, build & grow in business & on Substack! 💫. Click to read Sparkle on Substack, by Claire Ve",
+      "category": "business",
+      "author": "Claire Venus ✨"
+    },
+    {
+      "domain": "stacymuur.substack.com",
+      "provider": "substack",
+      "name": "Stacy in Dataland",
+      "description": "Web3 data at your fingertips: Research, developments, trends, and alpha insights. Smart investment decisions, nerdy content, simple words. Click to read Stacy in Dataland, by Stacy Muur, a Substack publication with thousands of subscribers.",
+      "category": "crypto",
+      "author": "Stacy Muur"
+    },
+    {
+      "domain": "stephenperrenod.substack.com",
+      "provider": "substack",
+      "name": "Money or Debt Newsletter",
+      "description": "Modeling Bitcoin Value with the Power Law and log periodicity. Click to read Money or Debt Newsletter, by Stephen Perrenod, a Substack publication with thousands of subscribers.",
+      "category": "crypto",
+      "author": "Stephen Perrenod"
+    },
+    {
+      "domain": "stevesack.substack.com",
+      "provider": "substack",
+      "name": "The Art of Sack",
+      "description": "The satirical cartoons and oddball personal art of Pulitzer Prize-winning cartoonist Steve Sack. Click to read The Art of Sack, by Steve Sack, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Steve Sack"
+    },
+    {
+      "domain": "strategymaster.substack.com",
+      "provider": "substack",
+      "name": "Strategy Master",
+      "description": "I'll tell you where Bitcoin is going next so you can make money with me. Click to read Strategy Master, a Substack publication with tens of thousands of subscribers.",
+      "category": "crypto",
+      "author": "Strategy Master"
+    },
+    {
+      "domain": "styleparis.substack.com",
+      "provider": "substack",
+      "name": "Stylé",
+      "description": "Your Parisian dose twice per week. What real Parisians are wearing, eating, and quietly obsessing over. Exclusive street-style glimpses and hidden addresses you won’t find anywhere else. Click to read Stylé - The Paris Edit, by Frosso, a Substack publication with thousands of subscribers.",
+      "category": "fashion",
+      "author": "Frosso"
+    },
+    {
+      "domain": "substack.com",
+      "provider": "substack",
+      "name": "Substack",
+      "description": "The app for independent voices",
+      "category": "uncategorized",
+      "author": "Substack"
+    },
+    {
+      "domain": "subversivecrossstitch.substack.com",
+      "provider": "substack",
+      "name": "Subversive Substack",
+      "description": "Welcome to the Subversive Cross Stitch clubhouse. Home for our newsletters and a community of like-minded stitchers just waiting for you--join us! Click to read Subversive Substack, by Subversive Cross Stitch, a Substack publication with tens of thousands of subscribers.",
+      "category": "news",
+      "author": "Subversive Cross Stitch"
+    },
+    {
+      "domain": "superhuman.ai",
+      "provider": "beehiiv",
+      "name": "Superhuman AI",
+      "description": "Keep up with the latest AI news, trends, and tools in just 3 minutes a day. Join 1,500,000+ professionals.",
+      "category": "ai",
+      "author": "Superhuman – Zain Kahn"
+    },
+    {
+      "domain": "supersaiyan1957.substack.com",
+      "provider": "substack",
+      "name": "SuperSaiyan Weekly Report 每周报告",
+      "description": "Click to read SuperSaiyan Weekly Report 每周报告, a Substack publication with hundreds of subscribers.",
+      "category": "uncategorized",
+      "author": "SuperSaiyan Weekly Report 每周报告"
+    },
+    {
+      "domain": "support.substack.com",
+      "provider": "substack",
+      "name": null,
+      "description": null,
+      "category": null,
+      "author": null
+    },
+    {
+      "domain": "surface-and-panel.ghost.io",
+      "provider": "ghost",
+      "name": "Surface & Panel",
+      "description": "The premier magazine for panel-based furniture design & innovation. Bridging global trends, technology & surfaces in the panel industry since 2003. Trusted by 30,000+ readers.",
+      "category": "design",
+      "author": ""
+    },
+    {
+      "domain": "swissramble.substack.com",
+      "provider": "substack",
+      "name": "The Swiss Ramble",
+      "description": "Analysing the business of football, looking at the strategies and finances of football clubs from the major European leagues. Numbers, graphs and words! Click to read The Swiss Ramble, a Substack publication with tens of thousands of subscribers.",
+      "category": "finance",
+      "author": "Swiss Ramble"
+    },
+    {
+      "domain": "sykocrypto.substack.com",
+      "provider": "substack",
+      "name": "Syko Therapy",
+      "description": "Uncover the psychological code of Crypto and master the markets. Using my 7+ years of experience, I provide data-backed, highly in-depth market analysis(BTC, ETH, ALTS etc), on-chain metrics, macro signals & forecasts, that keep 10 steps ahead. Click to read Syko Therapy, a Substack with thousands o",
+      "category": "crypto",
+      "author": "Syko Therapy"
+    },
+    {
+      "domain": "tabbyboothartist.substack.com",
+      "provider": "substack",
+      "name": "Cult of Create ✹ Tabby Booth",
+      "description": "Artist, illustrator & curator Tabby Booth - Living the creative life via weekly art prompts, studio stories & visual inspiration to feed your head. Click to read Cult of Create ✹ Tabby Booth, a Substack publication with thousands of subscribers.",
+      "category": "music",
+      "author": "Tabby Booth"
+    },
+    {
+      "domain": "taguscapital.substack.com",
+      "provider": "substack",
+      "name": "Tagus Capital",
+      "description": "Be on top of the news and trends driving the crypto sector. Click to read Tagus Capital, a Substack publication with tens of thousands of subscribers.",
+      "category": "crypto",
+      "author": "Tagus Capital"
+    },
+    {
+      "domain": "tailwindweekly.com",
+      "provider": "ghost",
+      "name": "Tailwind Weekly",
+      "description": "Get the latest news, articles, videos and resources on Tailwind CSS and frontend development. Used by 2,300+ people to be better web developers.",
+      "category": "engineering",
+      "author": ""
+    },
+    {
+      "domain": "talkingpointstpg.substack.com",
+      "provider": "substack",
+      "name": "Talking Points with TPG",
+      "description": "Rewards decoded. Travel demystified. Real talk from the team at The Points Guy. Click to read Talking Points with TPG, a Substack publication.",
+      "category": "travel",
+      "author": "Talking Points with TPG"
+    },
+    {
+      "domain": "taylorrandal.substack.com",
+      "provider": "substack",
+      "name": "Off Leash",
+      "description": "A monthly newsletter from a sober seamstress, living in the PNW. Click to read Off Leash, by Taylor Randal, a Substack publication with thousands of subscribers.",
+      "category": "news",
+      "author": "Taylor Randal"
+    },
+    {
+      "domain": "techtalksweekly.substack.com",
+      "provider": "substack",
+      "name": "Tech Talks Weekly",
+      "description": "Join 9,600+ Software Engineers & Engineering Leaders who receive a free weekly email with all the recently published podcasts and conference talks. Stop scrolling through messy YouTube subscriptions. Stop FOMO. Easy to unsubscribe. No spam, ever. Click to read Tech Talks Weekly, a Substack publicati",
+      "category": "engineering",
+      "author": "Tech Talks Weekly"
+    },
+    {
+      "domain": "theartbystander.substack.com",
+      "provider": "substack",
+      "name": "The Art Bystander",
+      "description": "The Art Bystander Intelligence Desk decodes the artists, galleries, institutions, collectors, luxury brands, and market signals shaping contemporary art before they become consensus. Click to read The Art Bystander, a Substack publication.",
+      "category": "marketing",
+      "author": "The Art Bystander"
+    },
+    {
+      "domain": "thebloggess.substack.com",
+      "provider": "substack",
+      "name": "Jenny’s Substack",
+      "description": "Join me as I share a drawing a week to rekindle the joy of creating. Includes random musings on inspiration, motivation and how to keep pouring from your creative cup even when it feels like there's a hole in it. Click to read Jenny’s Substack - Let's art together, by Jenny Lawson (thebloggess), a S",
+      "category": "uncategorized",
+      "author": "Jenny Lawson (thebloggess)"
+    },
+    {
+      "domain": "thebrooklyncowboy.substack.com",
+      "provider": "substack",
+      "name": "The Brooklyn Cowboy, Kevin Cox",
+      "description": "The Brooklyn Cowboy, Kevin Cox's Substack, is a handicapping column that offers detailed selections & analysis for New York horse racing throughout the year, as well as selected Graded Stakes races throughout the country! Click to read The Brooklyn Cowboy, Kevin Cox, a Substack publication.",
+      "category": "politics",
+      "author": "The Brooklyn Cowboy, Kevin Cox"
+    },
+    {
+      "domain": "thecatholictraveler.substack.com",
+      "provider": "substack",
+      "name": "The Catholic Traveler",
+      "description": "Updates from Rome and the Vatican. Helping Catholics explore their faith through travel. Click to read The Catholic Traveler, by Mountain Butorac, a Substack publication with tens of thousands of subscribers.",
+      "category": "travel",
+      "author": "Mountain Butorac"
+    },
+    {
+      "domain": "thechippingforecast.substack.com",
+      "provider": "substack",
+      "name": "The Chipping Forecast",
+      "description": "Golf and stuff. Click to read The Chipping Forecast, a Substack with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "The Chipping Forecast"
+    },
+    {
+      "domain": "thecontender.substack.com",
+      "provider": "substack",
+      "name": "The Contender",
+      "description": "Travel / Style / Fishing / Design / Etc. Click to read The Contender, by David Coggins, a Substack publication with tens of thousands of subscribers.",
+      "category": "design",
+      "author": "David Coggins"
+    },
+    {
+      "domain": "theearfultower.substack.com",
+      "provider": "substack",
+      "name": "The Earful Tower",
+      "description": "Paris tips, stories, and ideas from The Earful Tower's Oliver Gee. Click to read The Earful Tower, by The Earful Tower's newsletter, a Substack publication with tens of thousands of subscribers.",
+      "category": "news",
+      "author": "The Earful Tower's newsletter"
+    },
+    {
+      "domain": "thejealouscurator.substack.com",
+      "provider": "substack",
+      "name": "ART DELIVERY from The Jealous Curator",
+      "description": "Contemporary art delivered daily to your inbox from Danielle Krysa, the founder of The Jealous Curator, and best-selling author of several books on art & creativity. Click to read ART DELIVERY from The Jealous Curator, by Danielle Krysa, a Substack publication with tens of thousands of subscribers.",
+      "category": "startups",
+      "author": "Danielle Krysa"
+    },
+    {
+      "domain": "thelefthook.substack.com",
+      "provider": "substack",
+      "name": "The Left Hook with Wajahat Ali",
+      "description": "A political, cultural, and intellectual playground for the rest of us with writer Wajahat Ali. Click to read The Left Hook with Wajahat Ali, a Substack publication with hundreds of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "THE LEFT HOOK with Wajahat Ali"
+    },
+    {
+      "domain": "thelongshot1.substack.com",
+      "provider": "substack",
+      "name": "The Long Shot",
+      "description": "Long range betting on the EFL. Click to read The Long Shot, by NTT20, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "NTT20"
+    },
+    {
+      "domain": "themarketingnewsletter.org",
+      "provider": "substack",
+      "name": "The Marketing Newsletter",
+      "description": "Ideas to help marketers and creators grow faster and work smarter. Click to read The Marketing Newsletter, a Substack publication with tens of thousands of subscribers.",
+      "category": "marketing",
+      "author": "Marketing Newsletter Team"
+    },
+    {
+      "domain": "themarketscompass.substack.com",
+      "provider": "substack",
+      "name": "The Market's Compass Technical View",
+      "description": "Using Technical Analysis to Navigate the Waters of the Global Financial Markets. Click to read The Market's Compass Technical View, a Substack publication with hundreds of subscribers.",
+      "category": "finance",
+      "author": "The Market's Compass"
+    },
+    {
+      "domain": "themetropolitan.substack.com",
+      "provider": "substack",
+      "name": "Mets Fix",
+      "description": "Where Mets fans get their fix. Click to read Mets Fix, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Jeffrey Bellone"
+    },
+    {
+      "domain": "themorningline.substack.com",
+      "provider": "substack",
+      "name": "The Morning Line",
+      "description": "A sports-centric account of all things Cincinnati. Click to read The Morning Line, by Paul Daugherty, a Substack publication with thousands of subscribers.",
+      "category": "sports",
+      "author": "Paul Daugherty"
+    },
+    {
+      "domain": "theneighborhoods.substack.com",
+      "provider": "substack",
+      "name": "The Neighborhoods",
+      "description": "Photographing and uncovering the stories of New York City, one neighborhood per week across all five boroughs. Click to read The Neighborhoods, by Rob Stephenson, a Substack publication with tens of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Rob Stephenson"
+    },
+    {
+      "domain": "theneurondaily.com",
+      "provider": "beehiiv",
+      "name": "The Neuron",
+      "description": "Don't fall behind on AI. Get the AI trends and tools you need to know. Join 700,000+ professionals from top companies like Microsoft, Apple, Salesforce and more. 👇",
+      "category": "ai",
+      "author": "The Neuron"
+    },
+    {
+      "domain": "theopencall.substack.com",
+      "provider": "substack",
+      "name": "The Open Call List",
+      "description": "A weekly list for photographers. Sharing opportunities for exhibitions, grants, awards, publications, residencies, jobs, fellowships, and more. Click to read The Open Call List, by Aidan Avery, a Substack publication with tens of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Aidan Avery"
+    },
+    {
+      "domain": "thepoint.substack.com",
+      "provider": "substack",
+      "name": "The Point",
+      "description": "A smart, thoughtful dispatch on elevated travel with points and miles. For savvy travelers who want to see the world without spending a fortune. A top 40 bestseller in travel 🏆. Click to read The Point, by Rachel Lipson | The Point, a Substack publication.",
+      "category": "travel",
+      "author": "Rachel Lipson | The Point"
+    },
+    {
+      "domain": "theshockofthenow.substack.com",
+      "provider": "substack",
+      "name": "The Shock of the Now",
+      "description": "Weekly Recommended Exhibitions & Artist Opportunities. Click to read The Shock of the Now, by Hector Campbell, a Substack publication with thousands of subscribers.",
+      "category": "music",
+      "author": "Hector Campbell"
+    },
+    {
+      "domain": "theshuffle.substack.com",
+      "provider": "substack",
+      "name": "The Shuffle with Chelsey Pippin Mizzi",
+      "description": "A column & community exploring the intersection of creativity and witchy shit. Free articles & podcast episodes for the curious. Weekly tarot journaling sessions for coven members. Click to read The Shuffle with Chelsey Pippin Mizzi, by Chelsey 🔮 Tarot for Creativity, a Substack publication with tho",
+      "category": "uncategorized",
+      "author": "Chelsey 🔮 Tarot for Creativity"
+    },
+    {
+      "domain": "thetravelfolk.substack.com",
+      "provider": "substack",
+      "name": "Travel Folk",
+      "description": "Travel Guides & Curiosities for Design, Culture, and Food Lovers. Click to read Travel Folk, a Substack publication with thousands of subscribers.",
+      "category": "design",
+      "author": "Travel Folk"
+    },
+    {
+      "domain": "theweeklydrop.com",
+      "provider": "mailchimp",
+      "name": "TheWeeklyDrop",
+      "description": "The best Drupal news and links delivered to your inbox every week",
+      "category": "news",
+      "author": ""
+    },
+    {
+      "domain": "theweeklyinsight.substack.com",
+      "provider": "substack",
+      "name": "The Weekly Insight",
+      "description": "The Weekly Insight is your go-to source for the latest crypto news, market analysis, and Alpha. Delivered weekly, we provide valuable insights on crypto developments, charts, and macroeconomic trends to help you stay ahead. Click to read The Weekly Insight, a Substack publication with thousands of s",
+      "category": "crypto",
+      "author": "The Weekly Insight"
+    },
+    {
+      "domain": "thezvi.substack.com",
+      "provider": "substack",
+      "name": "Don't Worry About the Vase",
+      "description": "A world made of gears. Doing both speed premium short term updates and long term world model building. Currently focused on weekly AI updates. Explorations include AI, policy, rationality, medicine and fertility, education and games. Click to read Don't Worry About the Vase, by Zvi Mowshowitz, a Sub",
+      "category": "ai",
+      "author": "Zvi Mowshowitz"
+    },
+    {
+      "domain": "thisweekinreact.com",
+      "provider": "convertkit",
+      "name": "This Week In React",
+      "description": "Your Docusaurus site did not load properly.",
+      "category": "uncategorized",
+      "author": ""
+    },
+    {
+      "domain": "this-week-in-rust.org",
+      "provider": "mailchimp",
+      "name": "This Week in Rust",
+      "description": "Stay up to date with events, learning resources, and recent developments in the Rust community.",
+      "category": "uncategorized",
+      "author": "TWiR Contributors"
+    },
+    {
+      "domain": "tldrsec.com",
+      "provider": "beehiiv",
+      "name": "tl;dr sec",
+      "description": "The best way to keep up with cybersecurity research. Join >90,000 security professionals getting the best tools, talks, and resources right in their inbox for free.",
+      "category": "science",
+      "author": "Clint at tl;dr sec"
+    },
+    {
+      "domain": "tomasbjartur.substack.com",
+      "provider": "substack",
+      "name": "Tomás Bjartur",
+      "description": "Writer of things. Click to read Tomás Bjartur, a Substack publication with hundreds of subscribers.",
+      "category": "uncategorized",
+      "author": "Tomás Bjartur"
+    },
+    {
+      "domain": "tomkinstimes.substack.com",
+      "provider": "substack",
+      "name": "The Tomkins Times",
+      "description": "Grown-up views & intelligent debate about Liverpool FC – paywalled/free content by Paul Tomkins + associates as The Tomkins Times (TTT) since 2009, relocated to Substack 2022. Click to read The Tomkins Times - Main Hub, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Paul Tomkins"
+    },
+    {
+      "domain": "tomryan.substack.com",
+      "provider": "substack",
+      "name": "Tom Ryan, Author",
+      "description": "Letters from the the Cape Cod National Seashore...and Beyond. Click to read Tom Ryan, Author, a Substack publication with tens of thousands of subscribers.",
+      "category": "books",
+      "author": "Tom Ryan"
+    },
+    {
+      "domain": "tonihammersley.substack.com",
+      "provider": "substack",
+      "name": "Town + Sea",
+      "description": "Chronicles of my life. Lover of books, journaling, traveling, creative living and savoring a good cup of coffee. Click to read Town + Sea, by Toni Hammersley, a Substack publication with thousands of subscribers.",
+      "category": "travel",
+      "author": "Toni Hammersley"
+    },
+    {
+      "domain": "trail-and-kale.ghost.io",
+      "provider": "ghost",
+      "name": "Trail & Kale",
+      "description": "Gear that earns its place, outdoors and at home | Reviews, Roundups, News",
+      "category": "news",
+      "author": ""
+    },
+    {
+      "domain": "travelsofsamwise.substack.com",
+      "provider": "substack",
+      "name": "Travels of Samwise",
+      "description": "Ramblings on Art History and Old Buildings from Delhi-raised Scottish historian. Click to read Travels of Samwise, by Sam Dalrymple, a Substack publication with tens of thousands of subscribers.",
+      "category": "travel",
+      "author": "Sam Dalrymple"
+    },
+    {
+      "domain": "travelwriting.substack.com",
+      "provider": "substack",
+      "name": "Talking Travel Writing",
+      "description": "Demystifying the travel media. Click to read Talking Travel Writing, a Substack publication with thousands of subscribers.",
+      "category": "media",
+      "author": "Talking Travel Writing"
+    },
+    {
+      "domain": "trenchwarfare.substack.com",
+      "provider": "substack",
+      "name": "Trench Warfare",
+      "description": "Studying, appreciating and shining a light on the art, value and importance of offensive and defensive line play. Click to read Trench Warfare, by Brandon Thorn, a Substack publication with tens of thousands of subscribers.",
+      "category": "marketing",
+      "author": "Brandon Thorn"
+    },
+    {
+      "domain": "turingpost.com",
+      "provider": "beehiiv",
+      "name": "Turing Post",
+      "description": "AI research newsletter for 115,000+ professionals. We track LLMs, agents, infrastructure, and the ideas shaping how AI actually works.",
+      "category": "ai",
+      "author": "🔳 Turing Post"
+    },
+    {
+      "domain": "tuttouomini.substack.com",
+      "provider": "substack",
+      "name": "TuttoUomini",
+      "description": "Ogni giorno nella tua email le foto degli uomini più belli. E inoltre: scoop, news, gossip e la versione hot di Tuttouomini (18+)! (Get photos of the most handsome celebrities in your inbox every day. Plus: scoops, news, gossip, and the hottest guys!). Click to read TuttoUomini, a Substack publicati",
+      "category": "news",
+      "author": "TuttoUomini"
+    },
+    {
+      "domain": "typescript-weekly.com",
+      "provider": "mailchimp",
+      "name": "TypeScript Weekly",
+      "description": "The best TypeScript links every week, right in your inbox.",
+      "category": "uncategorized",
+      "author": ""
+    },
+    {
+      "domain": "ulxrare.substack.com",
+      "provider": "substack",
+      "name": "ULXRARE",
+      "description": "Daily MLB, NFL & NBA betting analysis. Matchups, platoon edges, HR spots, ALT sims, odds movement & player props. Founded by a U.S. Army veteran. Teaching bettors how to find value. Click to read ULXRARE, a Substack with tens of thousands of subscribers.",
+      "category": "sports",
+      "author": "ULXRARE"
+    },
+    {
+      "domain": "understandingrome.substack.com",
+      "provider": "substack",
+      "name": "Understanding Rome's Newsletter",
+      "description": "All things Rome. Click to read Understanding Rome's Newsletter, by Agnes Crawford, a Substack publication with thousands of subscribers.",
+      "category": "news",
+      "author": "Agnes Crawford"
+    },
+    {
+      "domain": "unpluggedtraveler.substack.com",
+      "provider": "substack",
+      "name": "The Unplugged Traveler",
+      "description": "Putting the serendipity back in travel, one internet-free trip at a time. Click to read The Unplugged Traveler, by Lisa Abend, a Substack publication with thousands of subscribers.",
+      "category": "travel",
+      "author": "Lisa Abend"
+    },
+    {
+      "domain": "unzip.dev",
+      "provider": "ghost",
+      "name": "Unzip.dev",
+      "description": "Unpacking developer trends one at a time. Join over 3700+ technical founders, indie hackers, and curious devs. No spam, no hidden ads, and a post every few weeks.",
+      "category": "engineering",
+      "author": ""
+    },
+    {
+      "domain": "valwebb.substack.com",
+      "provider": "substack",
+      "name": "Drawing the Natural World",
+      "description": "Sharpen your pencil. Grab a pen. Explore botanicals, wild creatures, and insects as you draw along with me in graphite, ink, or colored pencil. (I hope you also like folklore and history!) Join anytime. Click to read Drawing the Natural World, by Val Webb, a Substack publication with thousands of su",
+      "category": "history",
+      "author": "Val Webb"
+    },
+    {
+      "domain": "viarosa.substack.com",
+      "provider": "substack",
+      "name": "Via Rosa Italy",
+      "description": "Discover Italy through the culture of Food. Via Rosa hosts food-focussed, week-long adventures in Italy and our newsletter shares guides, travel tips and recipes. Click to read Via Rosa Italy, a Substack publication with tens of thousands of subscribers.",
+      "category": "startups",
+      "author": "Via Rosa"
+    },
+    {
+      "domain": "victorcoutard.substack.com",
+      "provider": "substack",
+      "name": "How to get lost",
+      "description": "France is a country that has mastered the art of the detour as an act of resistance. Enjoy exclusive itineraries to meet artisans, chefs, winemakers and producers all over the country. Click to read How to get lost, by Victor coutard, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Victor coutard"
+    },
+    {
+      "domain": "violetclair.substack.com",
+      "provider": "substack",
+      "name": "Violet Clair",
+      "description": "Welcome to my internet diary! Click to read Violet Clair - The Newsletter, a Substack publication with thousands of subscribers.",
+      "category": "news",
+      "author": "Violet Clair"
+    },
+    {
+      "domain": "volumestocks.substack.com",
+      "provider": "substack",
+      "name": "Volume Stocks",
+      "description": "I find clean setups that show Volume Accumulation. Click to read Volume Stocks, a Substack publication with thousands of subscribers.",
+      "category": "finance",
+      "author": "Volume Stocks"
+    },
+    {
+      "domain": "walkingtheworld.substack.com",
+      "provider": "substack",
+      "name": "Chris Arnade Walks the World",
+      "description": "Dispatches and photos from walks around the world. Click to read Chris Arnade Walks the World, a Substack publication with tens of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Chris Arnade"
+    },
+    {
+      "domain": "watercolourworkout.substack.com",
+      "provider": "substack",
+      "name": "Watercolour Workout",
+      "description": "Weekly watercolour lesson to make progress with 10 minutes of practice. Click to read Watercolour Workout, by Patrick Visser, a Substack publication with tens of thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Patrick Visser"
+    },
+    {
+      "domain": "webdesignernews.com",
+      "provider": "substack",
+      "name": "webdesignernews.com",
+      "description": "Browse 90 design skills and use them to give Claude, Codex, Cursor, and other AI coding tools a consistent visual direction for generated UI.",
+      "category": "ai",
+      "author": ""
+    },
+    {
+      "domain": "webrtcweekly.com",
+      "provider": "substack",
+      "name": "WebRTC Weekly",
+      "description": "A weekly & brief newsletter with all the latest news and activities on WebRTC. Click to read WebRTC Weekly, by Tsahi Levent-Levi, a Substack publication with thousands of subscribers.",
+      "category": "news",
+      "author": "Tsahi Levent-Levi"
+    },
+    {
+      "domain": "weeklyengineeringnewsletter.substack.com",
+      "provider": "substack",
+      "name": "Weekly Engineering Newsletter",
+      "description": "curated for you. every sunday. Click to read Weekly Engineering Newsletter, by Burak Kaan Özbek, a Substack publication. Launched 2 years ago.",
+      "category": "engineering",
+      "author": "Burak Kaan Özbek"
+    },
+    {
+      "domain": "weekly.nixos.org",
+      "provider": "mailchimp",
+      "name": "NixOS Weekly",
+      "description": "You are using an outdated browser. Please upgrade your browser to improve your experience.",
+      "category": "uncategorized",
+      "author": "NixOS Weekly Team"
+    },
+    {
+      "domain": "weeklyrust.substack.com",
+      "provider": "substack",
+      "name": "Rust Bytes",
+      "description": "Bi-Weekly Digest for Rustaceans 📨. Click to read Rust Bytes, a Substack publication with thousands of subscribers.",
+      "category": "uncategorized",
+      "author": "Rust Bytes"
+    },
+    {
+      "domain": "weeklyxamarin.com",
+      "provider": "ghost",
+      "name": "Geoffrey Huntley",
+      "description": "It's an uncertain time for our profession, but one thing is certain—things will change. Drafting used to require a room of engineers, but then CAD came along...",
+      "category": "uncategorized",
+      "author": ""
+    },
+    {
+      "domain": "wessiler.substack.com",
+      "provider": "substack",
+      "name": "Wes Siler’s Newsletter",
+      "description": "Your guide to leading a more exciting life outdoors. Click to read Wes Siler’s Newsletter, a Substack publication.",
+      "category": "news",
+      "author": "Wes Siler"
+    },
+    {
+      "domain": "whales-investing.ghost.io",
+      "provider": "ghost",
+      "name": "Whales Investing",
+      "description": "Thoughts, stories and ideas.",
+      "category": "finance",
+      "author": ""
+    },
+    {
+      "domain": "whalesinvesting.substack.com",
+      "provider": "substack",
+      "name": "Whales Investing",
+      "description": "Insights, analysis, and personal experience from the world of investing. Click to read Whales Investing, a Substack publication with hundreds of thousands of subscribers.",
+      "category": "finance",
+      "author": "Whales Investing"
+    },
+    {
+      "domain": "whitneyhaldeman.substack.com",
+      "provider": "substack",
+      "name": "The Heart of Travel: by Whitney Haldeman",
+      "description": "The Heart of Travel, by Blonde Atlas/Atlas Adventures founder: Whitney Haldeman, explores the intersection of luxury and authenticity, uncovering the stories, experiences, and connections that make a journey truly unforgettable. Click to read The Heart of Travel: by Whitney Haldeman, a Substack publ",
+      "category": "startups",
+      "author": "Whitney Haldeman"
+    },
+    {
+      "domain": "whitneymagic.substack.com",
+      "provider": "substack",
+      "name": "Magic of Money",
+      "description": "Just a gal who won't shut up about money, crypto, & freedom while traveling the world. Too Sagittarius to be legal. CEO of Queen of Millions. Mentoring 250+ women across 20+ countries building wealth together. Click to read Magic of Money, by Whitney Woodcock, a Substack publication with thousands o",
+      "category": "crypto",
+      "author": "Whitney Woodcock"
+    },
+    {
+      "domain": "willywoo.substack.com",
+      "provider": "substack",
+      "name": "Bitcoin Vector Lite",
+      "description": "Views into BTC's underlying structure through the lens of investor flows. We identified the high risk top region. Next stop will be identifying the cycle bottom with our models. Delivered WEEKLY. Click to read Bitcoin Vector Lite, by Willy Woo, a Substack publication with tens of thousands of subscr",
+      "category": "crypto",
+      "author": "Willy Woo"
+    },
+    {
+      "domain": "wjamesau.substack.com",
+      "provider": "substack",
+      "name": "Wagner James Au's New World Notes",
+      "description": "Metaverse / XR / virtual world news, opinion, and culture from the author of \"Making a Metaverse That Matters\" (Wiley) and \"The Making of Second Life\" (HarperCollins). Click to read Wagner James Au's New World Notes, a Substack publication. Launched a year ago.",
+      "category": "news",
+      "author": "Wagner James Au"
+    },
+    {
+      "domain": "womenonrailsinternational.substack.com",
+      "provider": "substack",
+      "name": "Women On Rails Newsletter",
+      "description": "Ruby and Rails and web news. Click to read Women On Rails Newsletter - International Version, a Substack publication with hundreds of subscribers.",
+      "category": "news",
+      "author": "Women On Rails"
+    },
+    {
+      "domain": "yacht-racing-life.ghost.io",
+      "provider": "ghost",
+      "name": "Yacht Racing Life",
+      "description": "Yacht Racing Life is an independent subscriber-supported website, newsletter, and podcast, featuring exclusive stories and interviews from across the world of sailboat racing.",
+      "category": "news",
+      "author": ""
+    },
+    {
+      "domain": "yieldfarming.substack.com",
+      "provider": "substack",
+      "name": "DeFi Yield Farming & NFT Substack",
+      "description": "Generating passive income in Decentralized Finance. Click to read DeFi Yield Farming & NFT Substack, a Substack publication with thousands of subscribers.",
+      "category": "crypto",
+      "author": "Scar, Hyena, Shinobi"
+    },
+    {
+      "domain": "yolojournal.substack.com",
+      "provider": "substack",
+      "name": "Club Yolo",
+      "description": "Travel intel, inspiration, conversations, and more. Click to read Club Yolo, a Substack publication with hundreds of thousands of subscribers.",
+      "category": "travel",
+      "author": "Yolanda Edwards"
+    },
+    {
+      "domain": "you-cant-make-this-stuff-up.ghost.io",
+      "provider": "ghost",
+      "name": "What We Learned",
+      "description": "Stories worth sharing from one voice in education.",
+      "category": "uncategorized",
+      "author": ""
+    },
+    {
+      "domain": "zenalyticstrading.substack.com",
+      "provider": "substack",
+      "name": "Zen Trades",
+      "description": "Zen Trades is your ultimate guide to mastering crypto market cycles through observation, strategic planning, and disciplined execution. Click to read Zen Trades, by ThePrivacySmurf, a Substack publication with thousands of subscribers.",
+      "category": "crypto",
+      "author": "ThePrivacySmurf"
+    }
+  ]
+}

@@ -1,0 +1,707 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# Supersede a PR's own in-flight run when it is pushed again. Two independent
+# reasons a push to main is NOT cancellable here, either of which is sufficient:
+#
+#   1. The expression. On a push, `github.event_name` is 'push', so
+#      cancel-in-progress evaluates to false and the run is never cancelled.
+#   2. The group key. `github.ref` is 'refs/pull/<n>/merge' for a pull_request
+#      and 'refs/heads/main' for a push, so PR runs and main runs never share a
+#      group and cannot cancel each other even if (1) were wrong.
+#
+# That matters because the post-merge run on main is the deploy gate — Railway
+# keys on its check suite, so cancelling one leaves main unverified and unshipped.
+# Consecutive pushes to main therefore queue rather than cancel.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PNPM_VERSION: 9.15.4
+  NODE_VERSION: 20
+
+jobs:
+  # Docs-only changes should not buy the whole suite. The saving is taken by
+  # gating each expensive job's STEPS on this output — not by a workflow-level
+  # `paths-ignore`, and not by a job-level `if:`. Both of those remove or skip a
+  # check CONTEXT, and a required context that never reports can block a PR
+  # forever. The design deliberately does not depend on knowing the required-check
+  # list: every job below still runs and still reports its context on every PR. On
+  # a docs-only change they report success having done no work.
+  #
+  # That list was unreadable when this was written (protection 403s on the free
+  # plan). The org is back on `team` as of 2026-09-30, so it has now been read and
+  # the design checked against it. All 11 required contexts report on every run:
+  # `Lint + format check` and `Typecheck` carry no `needs` at all; `API tests`,
+  # `Web tests`, `Search service tests (Python)` and the four `Docker image (…)`
+  # legs gate only on `changes`, and ALL of them — including `E2E (Playwright)`
+  # and `A11y (…)`, which also gate on lint/typecheck — carry
+  # `if: !cancelled()`, so a detector outage cannot make a required context skip
+  # or (for the matrix) vanish. The two browser jobs still skip when
+  # lint/typecheck FAIL, which blocks the PR on those jobs anyway.
+  #
+  # That `if:` is not optional decoration. A skipped required check does NOT
+  # satisfy the requirement under this repo's protection — measured on PR #638,
+  # where a failing detector left E2E and A11y reporting `skipping` and the PR
+  # could not merge. Re-check this list before adding `needs:` to anything here.
+  #
+  # A separate companion workflow keyed on `paths:` was rejected. `paths` and
+  # `paths-ignore` are not complements — a PR touching README.md AND a source
+  # file matches both — so the companion would run alongside this workflow and
+  # emit a SECOND result for every context. Measured: 37% of September's commits
+  # on main were mixed docs+code, so that is the common case, not an edge case.
+  #
+  # Fail-safe in BOTH directions. The script emits `code=true` on any error it
+  # can see, and the step guards test `!= 'false'` rather than `== 'true'`, so an
+  # output that is missing or empty for a reason the script could NOT see still
+  # runs the full suite. Only an explicit `code=false` skips work.
+  changes:
+    name: Detect code changes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: filter
+        # SHAs come in through env rather than inline interpolation. They are
+        # 40-hex values, not free text, but keeping event data out of the script
+        # body is the rule regardless.
+        env:
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -uo pipefail
+          emit() { echo "code=$1" >> "$GITHUB_OUTPUT"; echo "code=$1"; exit 0; }
+
+          # Unknown or unreachable base (new branch, force-push, all-zero SHA):
+          # run everything.
+          case "$BASE_SHA" in
+            ''|0000000000000000000000000000000000000000) emit true ;;
+          esac
+          git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null || emit true
+
+          FILES=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA") || emit true
+          [ -n "$FILES" ] || emit true
+
+          echo "changed files:"; printf '%s\n' "$FILES" | sed 's/^/  /'
+
+          # `grep -v` exits 1 when it filters EVERY line out — which is exactly
+          # the docs-only change this job exists to recognise. An un-overridden
+          # `run:` step runs under `bash -e`, so that status killed the script
+          # here, before `emit false` was ever reached: the ONLY input that can
+          # produce `code=false` failed the job instead of answering. The branch
+          # below was therefore unreachable from the day it was written, and the
+          # "fail-safe in both directions" note above did not cover it, because
+          # this is not an error the script could see.
+          #
+          # Distinguish the two non-zero statuses rather than `|| true`-ing them
+          # together. Exit 1 is the answer (nothing left => docs-only). Exit >1
+          # is a real grep failure, e.g. a bad pattern after someone edits the
+          # regex — and that must fail safe to `true`, because swallowing it
+          # would skip the entire test suite on a broken filter.
+          NONDOC=$(printf '%s\n' "$FILES" | grep -vE '(\.md$)|(^docs/)|(^LICENSE$)') || grep_rc=$?
+          grep_rc=${grep_rc:-0}
+          if [ "$grep_rc" -gt 1 ]; then
+            echo "grep failed (exit $grep_rc) — running everything"
+            emit true
+          fi
+
+          if [ -n "$NONDOC" ]; then
+            echo "non-doc files present:"; printf '%s\n' "$NONDOC" | sed 's/^/  /'
+            emit true
+          fi
+          echo "docs-only change — expensive steps will be skipped"
+          emit false
+
+      # The filter above decides whether the expensive half of CI runs, and for a
+      # week one of its three answers was unreachable with nothing to say so.
+      # This replays the real script (extracted from this file, not restated)
+      # against both answers plus the broken-regex case. It lives in this job
+      # because this job owns the script, and it is seconds of runtime.
+      - name: Filter self-test
+        run: bash scripts/test-detect-changes.sh
+
+  # NOT gated on `changes`: `pnpm format:check` is prettier, and prettier formats
+  # markdown. Skipping this job on a docs-only change would stop testing the one
+  # thing that change can break.
+  lint:
+    name: Lint + format check
+    runs-on: ubuntu-24.04
+    # Caps below are 2x the p95 of 48 successful runs sampled across 09-01..09-08,
+    # floored at 5, and raised where 2x p95 fell under the observed max. They exist
+    # to bound a hang: GitHub's default ceiling is 6h, so one stuck job can bill
+    # 360 machine-minutes. Re-measure before tightening.
+    # lint: p95 4.2, max 8.6 -> 2x p95 (8.5) would have failed a real green run.
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm format:check
+
+  typecheck:
+    name: Typecheck
+    runs-on: ubuntu-24.04
+    # p95 2.8, max 8.4 -> 2x p95 (5.7) would have failed a real green run.
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      # The API's tsconfig covers `src/**` only, so its tests and one-shot
+      # scripts get their own projects. Before these ran here, the test tree
+      # carried ~180 type errors and the hand-written test `Config` was missing
+      # a dozen keys that arrived as `undefined` (F-19).
+      - run: pnpm --filter @nevarro/api typecheck:tests
+      - run: pnpm --filter @nevarro/api typecheck:scripts
+
+  test-api:
+    name: API tests
+    needs: changes
+    # Runs even if `changes` fails, so a detector outage cannot make a REQUIRED
+    # check skip or (for the matrix) vanish. `!cancelled()` rather than
+    # `always()` on purpose: `always()` would also survive the concurrency
+    # cancellation above and defeat the largest saving in this file.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    # p95 13.4, max 14.9 -> 2x p95. Headroom covers a Playwright cache miss,
+    # which adds a browser download this job's own cache step usually avoids.
+    timeout-minutes: 27
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: nevarro
+          POSTGRES_PASSWORD: nevarro
+          POSTGRES_DB: nevarro
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U nevarro -d nevarro"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://nevarro:nevarro@localhost:5432/nevarro
+      REDIS_URL: redis://localhost:6379
+      JWT_SECRET: ci-jwt-secret-at-least-32-characters
+      JWT_EXPIRES_IN: 7d
+      COOKIE_DOMAIN: ''
+      COOKIE_SECURE: 'false'
+      WEB_ORIGIN: http://localhost:5173
+      POSTMARK_INBOUND_SECRET: ci-postmark-secret
+      NODE_ENV: development
+      PORT: '3000'
+    steps:
+      - if: needs.changes.outputs.code != 'false'
+        uses: actions/checkout@v7
+      - if: needs.changes.outputs.code != 'false'
+        uses: pnpm/action-setup@v6
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - if: needs.changes.outputs.code != 'false'
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+      - if: needs.changes.outputs.code != 'false'
+        run: pnpm install --frozen-lockfile
+      - if: needs.changes.outputs.code != 'false'
+        name: Apply Prisma migrations
+        run: pnpm db:migrate
+      # The solver's layout rules — hidden-by-css honeypots, frame descent, the
+      # MC4WP dwell, progressive disclosure — can only be evaluated by a real
+      # rendering engine. jsdom has no box model, so those rules would pass
+      # vacuously and report a safety they do not have. Skipping them in CI
+      # would leave them verified only on a laptop, which is the same trap one
+      # level up, so the API job installs a browser.
+      - if: needs.changes.outputs.code != 'false'
+        name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('apps/api/package.json') }}
+      - name: Install Playwright browsers
+        if: needs.changes.outputs.code != 'false' && (steps.playwright-cache.outputs.cache-hit != 'true')
+        run: pnpm --filter @nevarro/api exec playwright install --with-deps chromium
+      - name: Install Playwright OS deps (cache hit)
+        if: needs.changes.outputs.code != 'false' && (steps.playwright-cache.outputs.cache-hit == 'true')
+        run: pnpm --filter @nevarro/api exec playwright install-deps chromium
+      - if: needs.changes.outputs.code != 'false'
+        name: Run API tests
+        run: pnpm --filter @nevarro/api test
+
+  test-web:
+    name: Web tests
+    needs: changes
+    # Runs even if `changes` fails, so a detector outage cannot make a REQUIRED
+    # check skip or (for the matrix) vanish. `!cancelled()` rather than
+    # `always()` on purpose: `always()` would also survive the concurrency
+    # cancellation above and defeat the largest saving in this file.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    # p95 5.1, max 6.4 -> 2x p95.
+    timeout-minutes: 11
+    steps:
+      - if: needs.changes.outputs.code != 'false'
+        uses: actions/checkout@v7
+      - if: needs.changes.outputs.code != 'false'
+        uses: pnpm/action-setup@v6
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - if: needs.changes.outputs.code != 'false'
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+      - if: needs.changes.outputs.code != 'false'
+        run: pnpm install --frozen-lockfile
+      - if: needs.changes.outputs.code != 'false'
+        run: pnpm --filter @nevarro/web test
+
+  e2e-web:
+    name: E2E (Playwright)
+    # Gated on the two cheap jobs (lint ~1.6 min, typecheck ~1.4 min median) so a
+    # PR that cannot lint or compile does not also buy ~35 machine-minutes of
+    # browsers and container builds. Skipping on a lint/typecheck FAILURE is safe
+    # and introduces no new blocking condition: the PR is already red on those
+    # jobs, and pushing a fix re-runs everything.
+    needs: [changes, lint, typecheck]
+    # But skipping on a `changes` failure is NOT safe, and that is what this
+    # guard is for. `E2E (Playwright)` is a REQUIRED context, and a skipped
+    # required check does not satisfy the requirement here — it blocks. Observed
+    # on PR #638 before the detector bug was fixed: `Detect code changes` failed
+    # and `gh pr checks` reported `skipping` for this job and for A11y, with the
+    # PR unmergeable. Measured behaviour from this repo's protection config, not
+    # inferred from GitHub in general.
+    #
+    # `!cancelled()` rather than `always()`, matching the other gated jobs:
+    # `always()` would also survive the concurrency cancellation at the top of
+    # this file and defeat the largest saving in it.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    # p95 10.5, max 12.1 -> 2x p95. The widest spread in the file (4.5..12.1):
+    # a browser-hang here is exactly what an unbounded job would bill 6h for.
+    timeout-minutes: 21
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: nevarro
+          POSTGRES_PASSWORD: nevarro
+          POSTGRES_DB: nevarro
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U nevarro -d nevarro"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://nevarro:nevarro@localhost:5432/nevarro
+      REDIS_URL: redis://localhost:6379
+      JWT_SECRET: ci-jwt-secret-at-least-32-characters
+      JWT_EXPIRES_IN: 7d
+      COOKIE_DOMAIN: ''
+      COOKIE_SECURE: 'false'
+      WEB_ORIGIN: http://localhost:5173
+      POSTMARK_INBOUND_SECRET: ci-postmark-secret
+      NODE_ENV: development
+      PORT: '3000'
+    steps:
+      - if: needs.changes.outputs.code != 'false'
+        uses: actions/checkout@v7
+      - if: needs.changes.outputs.code != 'false'
+        uses: pnpm/action-setup@v6
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - if: needs.changes.outputs.code != 'false'
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+      - if: needs.changes.outputs.code != 'false'
+        run: pnpm install --frozen-lockfile
+      - if: needs.changes.outputs.code != 'false'
+        name: Apply Prisma migrations
+        run: pnpm db:migrate
+      - if: needs.changes.outputs.code != 'false'
+        name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('apps/web/package.json') }}
+      - name: Install Playwright browsers
+        if: needs.changes.outputs.code != 'false' && (steps.playwright-cache.outputs.cache-hit != 'true')
+        run: pnpm --filter @nevarro/web exec playwright install --with-deps chromium
+      - name: Install Playwright OS deps (cache hit)
+        if: needs.changes.outputs.code != 'false' && (steps.playwright-cache.outputs.cache-hit == 'true')
+        run: pnpm --filter @nevarro/web exec playwright install-deps chromium
+      - if: needs.changes.outputs.code != 'false'
+        name: Run Playwright tests
+        run: pnpm --filter @nevarro/web test:e2e
+      - if: needs.changes.outputs.code != 'false'
+        name: Authed-route axe (logged-in surface)
+        run: pnpm --filter @nevarro/web test:a11y:authed
+      - name: Upload Playwright report
+        if: needs.changes.outputs.code != 'false' && (failure())
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: apps/web/playwright-report/
+          retention-days: 7
+
+  a11y-web:
+    name: A11y (axe + Lighthouse, public routes)
+    needs: [changes, lint, typecheck]
+    # Same reasoning as `e2e-web` above: this is a REQUIRED context, a skipped
+    # required check blocks rather than passes here (observed on PR #638), and a
+    # `changes` failure must therefore not be able to skip it. `!cancelled()`,
+    # not `always()`, so superseded-run cancellation still works.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    # Was 13 (2x p95 of 6.1, observed max 8.0, sampled 09-01..09-08). That cap
+    # KILLED this job on the backlog merge at 14m01s, mid-Lighthouse, and the
+    # measured breakdown says the sample was the lucky case rather than the code
+    # having got slower:
+    #
+    #   Install Playwright OS deps (cache hit)   6.3 min   <- 45% of the budget
+    #   axe (public routes)                      3.7 min
+    #   Lighthouse a11y gate                     2.6 min   (truncated, unfinished)
+    #   everything else                         ~1.3 min
+    #
+    # The dominant term is an apt install whose speed tracks the runner's mirror,
+    # not anything in this repo — note it is the CACHE-HIT branch, so the browser
+    # download was already avoided. A cap fitted to a fast apt run is fitted to
+    # luck. 25 clears a slow one plus a Lighthouse run that actually completes,
+    # and still bounds a runaway ~14x below GitHub's 6h default.
+    #
+    # Re-measure from a COMPLETED run before tightening: the only figure above
+    # that is a real duration rather than a floor is the one for a step that
+    # finished, and Lighthouse never did.
+    timeout-minutes: 25
+    # Web-only: the public routes render without the API or a session, so no
+    # Postgres/Redis here. Visual regression is intentionally NOT run in CI —
+    # its baselines are chromium-darwin and would mismatch on Linux.
+    steps:
+      - if: needs.changes.outputs.code != 'false'
+        uses: actions/checkout@v7
+      - if: needs.changes.outputs.code != 'false'
+        uses: pnpm/action-setup@v6
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - if: needs.changes.outputs.code != 'false'
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+      - if: needs.changes.outputs.code != 'false'
+        run: pnpm install --frozen-lockfile
+      - if: needs.changes.outputs.code != 'false'
+        name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('apps/web/package.json') }}
+      - name: Install Playwright browsers
+        if: needs.changes.outputs.code != 'false' && (steps.playwright-cache.outputs.cache-hit != 'true')
+        run: pnpm --filter @nevarro/web exec playwright install --with-deps chromium
+      - name: Install Playwright OS deps (cache hit)
+        if: needs.changes.outputs.code != 'false' && (steps.playwright-cache.outputs.cache-hit == 'true')
+        run: pnpm --filter @nevarro/web exec playwright install-deps chromium
+      - if: needs.changes.outputs.code != 'false'
+        name: axe (zero serious/critical on public routes)
+        run: pnpm --filter @nevarro/web test:a11y
+      - if: needs.changes.outputs.code != 'false'
+        name: Build web (for Lighthouse preview server)
+        run: pnpm --filter @nevarro/web build
+        env:
+          # CI smoke build served by `vite preview` on this runner — local
+          # origins are correct here. Real deploys bake public origins in via
+          # Dockerfile build args (vite.config.ts fails the build without them).
+          VITE_API_URL: http://localhost:3000
+          VITE_SEARCH_URL: http://localhost:8090
+      - if: needs.changes.outputs.code != 'false'
+        name: Pre-rendered output is real
+        # Structural check over dist/, independent of the pre-renderer's own
+        # inputs: real <title>, real description, a non-empty root div, exactly
+        # one canonical, and index.html still an empty shell. The pre-renderer
+        # validates against its own table, so it would pass just as happily if a
+        # route were dropped from that table — this looks at what landed.
+        run: node apps/web/scripts/assert-prerendered.mjs apps/web/dist
+
+      - if: needs.changes.outputs.code != 'false'
+        name: Internal link graph (no orphans, <= 3 clicks from /)
+        # Reads the EMITTED HTML, not the route table. The table says what
+        # exists; only the markup says what is actually linked — and a page can
+        # be generated, listed in the sitemap and linked from nowhere while every
+        # table-reading check calls that fine. That is exactly what it caught:
+        # every directory page was an orphan until the chrome linked them.
+        run: node apps/web/scripts/assert-link-graph.mjs apps/web/dist
+
+      - if: needs.changes.outputs.code != 'false'
+        name: Lighthouse a11y gate (>= 0.98)
+        # lhci starts `vite preview`, which reloads vite.config.ts in production
+        # mode — same origins the build step bakes in are required here too.
+        env:
+          VITE_API_URL: http://localhost:3000
+          VITE_SEARCH_URL: http://localhost:8090
+        run: pnpm --filter @nevarro/web test:lighthouse
+
+      - if: needs.changes.outputs.code != 'false'
+        name: Production bundle must not contain the dev auth bypass
+        # Deliberately its own throwaway build with the dev-bypass flag turned
+        # ON: a correct build strips the bypass whether or not the flag is set,
+        # so leaving it unset would make this check pass trivially. The script
+        # looks for the bypass's control flow in any spelling, not just two old
+        # demo credentials, and its self-test plants each pattern into a copy of
+        # the bundle first — so a green step proves the check can fail (F-21).
+        env:
+          VITE_API_URL: http://localhost:3000
+          VITE_SEARCH_URL: http://localhost:8090
+          VITE_DEV_NO_AUTH: 'true'
+        run: |
+          pnpm --filter @nevarro/web exec vite build --outDir dist-secrets-check
+          bash scripts/check-web-bundle.sh --self-test apps/web/dist-secrets-check
+          bash scripts/check-web-bundle.sh apps/web/dist-secrets-check
+          rm -rf apps/web/dist-secrets-check
+
+  test-search:
+    name: Search service tests (Python)
+    needs: changes
+    # Runs even if `changes` fails, so a detector outage cannot make a REQUIRED
+    # check skip or (for the matrix) vanish. `!cancelled()` rather than
+    # `always()` on purpose: `always()` would also survive the concurrency
+    # cancellation above and defeat the largest saving in this file.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    # p95 0.8, max 0.8 -> 2x p95 is 1.6, floored to the 5-minute minimum.
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: services/search
+    steps:
+      - if: needs.changes.outputs.code != 'false'
+        uses: actions/checkout@v7
+      - if: needs.changes.outputs.code != 'false'
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: services/search/requirements-dev.txt
+      - if: needs.changes.outputs.code != 'false'
+        run: pip install -r requirements-dev.txt
+      # Type gate. Two stores shipped production AttributeErrors by calling
+      # `conn.cursor()` on a connection that only has `run(fn)`; the two that
+      # carried a type annotation were both correct. Config + rationale in
+      # services/search/mypy.ini.
+      - if: needs.changes.outputs.code != 'false'
+        run: mypy
+      - if: needs.changes.outputs.code != 'false'
+        run: pytest -q
+
+  # The Cloudflare email worker. Like services/search it is deployed on its own
+  # (to Cloudflare, not Railway) and keeps its own dependency tree, so it sits
+  # outside the pnpm workspace and gets its own job rather than riding the
+  # recursive scripts.
+  test-email-worker:
+    name: Email worker tests (Cloudflare)
+    needs: changes
+    # Runs even if `changes` fails, so a detector outage cannot make a REQUIRED
+    # check skip or (for the matrix) vanish. `!cancelled()` rather than
+    # `always()` on purpose: `always()` would also survive the concurrency
+    # cancellation above and defeat the largest saving in this file.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    # p95 1.7, max 3.1 -> 2x p95 is 3.4, floored to the 5-minute minimum.
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: services/email-worker
+    steps:
+      - if: needs.changes.outputs.code != 'false'
+        uses: actions/checkout@v7
+      - if: needs.changes.outputs.code != 'false'
+        uses: actions/setup-node@v6
+        with:
+          # NOT the repo-wide NODE_VERSION (20): wrangler 4 refuses to start on
+          # anything below Node 22 ("Wrangler requires at least Node.js v22").
+          # The tests alone would pass on 20 — vitest-pool-workers drives workerd
+          # without going through that guard — so pinning 20 here would give a
+          # green suite next to a deploy command that cannot run at all.
+          node-version: 22
+          cache: npm
+          cache-dependency-path: services/email-worker/package-lock.json
+      - if: needs.changes.outputs.code != 'false'
+        run: npm ci
+      - if: needs.changes.outputs.code != 'false'
+        run: npm run typecheck
+      - if: needs.changes.outputs.code != 'false'
+        run: npm test
+      # Bundle the worker for real. Everything above passes on source that
+      # wrangler cannot actually build; this is the step that proves it ships.
+      # No credentials needed — --dry-run exits before authenticating.
+      - if: needs.changes.outputs.code != 'false'
+        run: npx wrangler deploy --dry-run
+
+  # Nothing in this pipeline built a container image, so the deploy gate went
+  # green on code that had never been proven to containerise. A broken COPY, a
+  # lockfile drift, a Playwright install regression or a missing workspace
+  # manifest was discovered on Railway — after CI had already opened the gate.
+  #
+  # Nothing is pushed. For three of the four images the point is only that
+  # `docker build` succeeds; `web` additionally gets loaded and RUN, because it
+  # is the one image whose behaviour lives in a config file (the Caddyfile) that
+  # no other job in this pipeline executes. `vite preview` serves the SPA with
+  # sirv and its own fallback rules, so a green Lighthouse run says nothing
+  # about whether an unknown path is a 404 or whether the 404 keeps its CSP.
+  docker:
+    # Named per image so each is a stable branch-protection context.
+    # Without an explicit name the matrix generates
+    # "Docker images build (api, apps/api/Dockerfile, .)", which changes
+    # the moment a path does — silently dropping a required check.
+    name: Docker image (${{ matrix.name }})
+    # Deliberately NOT gated on lint/typecheck, unlike e2e-web and a11y-web.
+    #
+    # Observed on PR #631: when a MATRIX job is skipped, GitHub reports the
+    # UNEXPANDED job name — a single context literally called
+    # "Docker image (${{ matrix.name }})" — instead of the four expanded ones.
+    # So gating this job on lint/typecheck makes the four stable contexts
+    # disappear on exactly the commonest failure (a lint error), which is the
+    # hazard the comment below exists to prevent.
+    #
+    # `needs: changes` is kept, because the step guards read its output and a
+    # trivial detector job failing is rare. The cost of not gating on
+    # lint/typecheck is ~7 machine-min on a lint-failing PR — cheap next to
+    # four required checks that do not report.
+    needs: changes
+    # Runs even if `changes` fails, so a detector outage cannot make a REQUIRED
+    # check skip or (for the matrix) vanish. `!cancelled()` rather than
+    # `always()` on purpose: `always()` would also survive the concurrency
+    # cancellation above and defeat the largest saving in this file.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    # One cap covers all four legs, so it is sized from the worst (worker:
+    # p95 3.6, max 4.0) and then given deliberate headroom rather than the
+    # 2x p95 the other jobs use. Reason: every sampled run had a warm
+    # `type=gha` cache scope, and the 0.3 -> 4.0 spread IS that cache. A cold
+    # scope — new branch, or after GHA's 7-day eviction — rebuilds every layer
+    # and is not represented in the sample, so 2x p95 (7.2) would be a cap
+    # fitted to the best case. 20 still bounds the runaway 18x below the 6h
+    # default. Tighten only against measurements from a cold-cache run.
+    timeout-minutes: 20
+    strategy:
+      # One red image should not hide the state of the other three.
+      fail-fast: false
+      matrix:
+        include:
+          - name: api
+            dockerfile: apps/api/Dockerfile
+            context: .
+          - name: worker
+            dockerfile: apps/api/Dockerfile.worker
+            context: .
+          - name: web
+            dockerfile: apps/web/Dockerfile
+            context: .
+          - name: search
+            dockerfile: services/search/Dockerfile
+            context: services/search
+    steps:
+      - if: needs.changes.outputs.code != 'false'
+        uses: actions/checkout@v7
+      - if: needs.changes.outputs.code != 'false'
+        uses: docker/setup-buildx-action@v3
+      - if: needs.changes.outputs.code != 'false'
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.dockerfile }}
+          push: false
+          # `web` is loaded into the local daemon so the next step can RUN it.
+          # The other three are build-only: loading an image costs a full
+          # export/import and nothing here would execute them.
+          load: ${{ matrix.name == 'web' }}
+          tags: nevarro-${{ matrix.name }}:ci
+          cache-from: type=gha,scope=${{ matrix.name }}
+          # `mode=min`, not `mode=max`. This was `max` — exporting every
+          # intermediate layer of every stage, for four images — and on
+          # 2026-10-11 that had produced **411 `buildkit-blob-*` entries holding
+          # 6.22 GB of the 9.85 GB in use against GitHub's 10 GB per-repo cap**.
+          # Pinned at the cap, the cache evicts constantly: every single entry,
+          # including the pnpm store and the Playwright browsers, had been
+          # written within the preceding 48 hours. So `max` was not buying cache
+          # reuse — it was starving the two caches that actually shorten CI.
+          #
+          # `min` exports only the layers of the final stage, which is the one
+          # `cache-from` can reuse here anyway (these are `push: false` builds;
+          # nothing pulls an intermediate stage). If a cold build later measures
+          # slower *and* total usage sits well under 10 GB, raising this back is
+          # reasonable — but measure `actions/cache/usage` first, because the
+          # failure mode of `max` is invisible in a green run.
+          cache-to: type=gha,scope=${{ matrix.name }},mode=min
+          # Passed to every image; only `web` declares these ARGs and the rest
+          # just log an unused-build-arg warning. Deliberately not made
+          # conditional: a `${{ ... && '...' || '' }}` expression folds the two
+          # values onto one line, and build-args must be newline-separated, so
+          # the "tidier" version silently passes one malformed argument.
+          #
+          # Production-shaped on purpose, so the REQUIRED_IN_PROD guard in
+          # apps/web/vite.config.ts is actually exercised — the only other
+          # `vite build` in this pipeline runs against localhost, which is
+          # exactly what that guard exists to reject.
+          build-args: |
+            VITE_API_URL=https://api.nevarroapp.com
+            VITE_SEARCH_URL=https://search.nevarroapp.com
+
+      # The routing contract, over the wire, against the real Caddyfile. Asserts
+      # on status lines and headers — a browser would run the JavaScript that
+      # makes a 200 look like a 404 page, which is the failure being guarded.
+      # Same script a human runs locally, so there is one copy of the oracle.
+      - name: Routing contract (real Caddyfile, real dist)
+        if: needs.changes.outputs.code != 'false' && (matrix.name == 'web')
+        run: bash scripts/verify-web-routing.sh nevarro-web:ci

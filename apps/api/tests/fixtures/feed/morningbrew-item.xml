@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/rss">
+    <channel>
+        <title>
+            Morning Brew
+        </title>
+        <link>
+            https://www.morningbrew.com
+        </link>
+        <description>
+            Morning Brew delivers quick and insightful updates about the business world every day of the week from Wall St. to Silicon Valley.
+        </description>
+        <language>
+            en-US
+        </language>
+        <image>
+            <title>
+                Morning Brew
+            </title>
+            <url>
+                https://morningbrew.com/rss-icon.png
+            </url>
+            <link>
+                https://www.morningbrew.com
+            </link>
+        </image>
+        <pubDate>
+            Thu, 20 Aug 2026 15:57:23 +0000
+        </pubDate>
+        <lastBuildDate>
+            Thu, 20 Aug 2026 15:57:23 +0000
+        </lastBuildDate>
+        <docs>
+            https://validator.w3.org/feed/docs/rss2.html
+        </docs>
+        <copyright>
+            Copyright 2026 Morning Brew Inc. All Rights Reserved.
+        </copyright>
+        <atom:link href="https://www.morningbrew.com/feed.xml" rel="self"/>
+        <item>
+            <title>
+                <![CDATA[Garage Beer and Liquid Death encourage people to “pee on computers”]]>
+            </title>
+            <link>
+                https://www.morningbrew.com/stories/garage-beer-and-liquid-death-pee-on-computers?utm_source=&amp;utm_medium=syndication&amp;utm_campaign=feed
+            </link>
+            <description>
+                <![CDATA[It’s a rare bipartisan issue that Americans largely agree on—something brands are hoping to cash in on.]]>
+            </description>
+            <pubDate>
+                Thu, 20 Aug 2026 05:14:00 +0000
+            </pubDate>
+            <guid>
+                https://www.morningbrew.com/stories/garage-beer-and-liquid-death-pee-on-computers
+            </guid>
+            <dc:creator>
+                Matty Merritt
+            </dc:creator>
+            <category>
+                Morning Brew
+            </category>
+            <category>
+                Data Centers
+            </category>
+            <content:encoded>
+                <![CDATA[<figure><img src="https://morningbrew.com/cdn-cgi/image/width=1600,height=900,quality=80,format=jpeg/https://storage.morningbrew.com/image/2026-08-19/image-2836fa628d9e43aa28476f25cd032e76d55a2a01-1500x1000-jpg/MBD_LiquidDeathKelce_SM_08192026.jpg" alt="Screenshot from the ad showing Liquid Death&apos;s mascot Murder Man, which has a cartoonishly muscular human body, but a Liquid Death can for a head, next to Jason Kelce, a muscular light-skinned man with a full beard wearing a t-shirt, surrounded by a crowd of people holding different vessels full of pee." /><figcaption>Screenshot via @liquiddeath2793/YouTube</figcaption></figure><section><p>The data suggest you probably aren’t a fan of data centers, but would you pee on one? A new viral ad from drinkmakers Liquid Death and Garage Beer cheekily <a href="https://www.marketingdive.com/news/liquid-death-and-garage-beer-take-on-ai-data-centers-with-pee/827879/">encouraged</a> people to pee into a jar and send it to the AI data center of their choice to replace the nearly 5 million gallons of water a day it reportedly takes to cool a large data center.</p><p>Jason Kelce, who co-owns the beer company with his brother Travis, singing “Let’s pee on computers together and save humanity” as he leads a group through a field (you can watch it <a href="https://www.youtube.com/watch?v=r9OhekhlZ9Y&amp;amp;t=89s">here</a>) is a pretty standard commercial for both beverage brands with a history of <a href="https://www.founderbrew.com/stories/liquid-death-founder-turn-water-into-funniest-brand">outrageous marketing stunts</a>. But the issue at the heart of the ad is a serious one:</p><ul><li>Americans hate data centers: 71% of people in a recent Gallup poll said they opposed new AI data centers in their area—with about half of all respondents saying they were “strongly” against it.</li><li>It’s a rare <a href="https://www.npr.org/2026/08/17/nx-s1-5930494/cities-are-adopting-new-data-center-standards-as-public-opposition-grows">bipartisan</a> issue that Americans largely agree on—something the brands are hoping to cash in on.</li></ul><p><strong>But there’s marketing on the other side, too.</strong> Companies like Meta and OpenAI are scrambling to <a href="https://www.wsj.com/tech/inside-big-techs-frantic-race-to-quell-the-growing-backlash-to-ai-2a717339?st=75A5A2&amp;amp;reflink=desktopwebshare_permalink">combat</a> anti-AI data center sentiment across the country by holding taco-bar-filled open houses, launching billion-dollar community grants, and promising to create jobs for locals.—<em>MM</em></p></section><p></p><p>Become smarter in just 5 minutes. <a href="https://www.morningbrew.com/subscribe?utm_source=&amp;utm_medium=syndication&amp;utm_campaign=feed">Subscribe to Morning Brew today.</a></p>]]>
+            </content:encoded>
+        </item>
+</channel>
+</rss>
+

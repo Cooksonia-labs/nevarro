@@ -1,0 +1,1281 @@
+{
+  "screenedAt": "2026-09-01T22:34:32.772Z",
+  "method": "One honest GET per rung-3 candidate. robots.txt honoured, rate limited, nothing submitted. Corrects CANDIDATE assignment only — verifies nothing.",
+  "counts": {
+    "FORM_FOUND": 92,
+    "CHALLENGE": 8,
+    "STILL_RUNG3": 63,
+    "FETCH_FAILED": 6
+  },
+  "rows": [
+    {
+      "domain": "pragmaticengineer.com",
+      "signupUrl": "https://newsletter.pragmaticengineer.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 96460,
+      "formMethod": "post"
+    },
+    {
+      "domain": "morningbrew.com",
+      "signupUrl": "https://www.morningbrew.com/",
+      "verdict": "CHALLENGE",
+      "status": 403,
+      "bytes": 5631
+    },
+    {
+      "domain": "bloomberg.com",
+      "signupUrl": "https://www.bloomberg.com/account/newsletters/money-stuff",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 300637
+    },
+    {
+      "domain": "thehustle.co",
+      "signupUrl": "https://thehustle.co/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 281783,
+      "formMethod": "get"
+    },
+    {
+      "domain": "notboring.co",
+      "signupUrl": "https://www.notboring.co/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 96466,
+      "formMethod": "post"
+    },
+    {
+      "domain": "axios.com",
+      "signupUrl": "https://www.axios.com/newsletters/axios-pro-rata",
+      "verdict": "CHALLENGE",
+      "status": 403,
+      "bytes": 5717
+    },
+    {
+      "domain": "defector.com",
+      "signupUrl": "https://defector.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 1050687,
+      "formMethod": "get"
+    },
+    {
+      "domain": "bigtechnology.com",
+      "signupUrl": "https://www.bigtechnology.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 98913,
+      "formMethod": "post"
+    },
+    {
+      "domain": "nodeweekly.com",
+      "signupUrl": "https://nodeweekly.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 10930,
+      "formMethod": "get"
+    },
+    {
+      "domain": "tldr.tech",
+      "signupUrl": "https://tldr.tech/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 465033,
+      "formMethod": "get"
+    },
+    {
+      "domain": "javascriptweekly.com",
+      "signupUrl": "https://javascriptweekly.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 11112,
+      "formMethod": "get"
+    },
+    {
+      "domain": "reactnewsletter.com",
+      "signupUrl": "https://reactnewsletter.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 5166,
+      "formMethod": "get"
+    },
+    {
+      "domain": "astralcodexten.com",
+      "signupUrl": "https://www.astralcodexten.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 371464,
+      "formMethod": "post"
+    },
+    {
+      "domain": "thebrowser.com",
+      "signupUrl": "https://thebrowser.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 34091,
+      "formMethod": "get"
+    },
+    {
+      "domain": "sidebar.io",
+      "signupUrl": "https://sidebar.io/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 138688
+    },
+    {
+      "domain": "whyisthisinteresting.substack.com",
+      "signupUrl": "https://whyisthisinteresting.substack.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 88742,
+      "formMethod": "post"
+    },
+    {
+      "domain": "importai.net",
+      "signupUrl": "https://importai.substack.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 85708,
+      "formMethod": "post"
+    },
+    {
+      "domain": "deeplearning.ai",
+      "signupUrl": "https://www.deeplearning.ai/the-batch/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 186467
+    },
+    {
+      "domain": "yourstory.com",
+      "signupUrl": "https://yourstory.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 1448897
+    },
+    {
+      "domain": "moneycontrol.com",
+      "signupUrl": "https://www.moneycontrol.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 403,
+      "bytes": 372
+    },
+    {
+      "domain": "themorningcontext.com",
+      "signupUrl": "https://themorningcontext.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 1206989
+    },
+    {
+      "domain": "filtercoffee.substack.com",
+      "signupUrl": "https://filtercoffee.substack.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 74785,
+      "formMethod": "post"
+    },
+    {
+      "domain": "cogitospace.com",
+      "signupUrl": "https://thesignal.cogitospace.com/",
+      "verdict": "FETCH_FAILED",
+      "detail": "hostname did not resolve"
+    },
+    {
+      "domain": "medianama.com",
+      "signupUrl": "https://www.medianama.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 107104
+    },
+    {
+      "domain": "moneysavingexpert.com",
+      "signupUrl": "https://www.moneysavingexpert.com/",
+      "verdict": "CHALLENGE",
+      "status": 403,
+      "bytes": 5629
+    },
+    {
+      "domain": "finimize.com",
+      "signupUrl": "https://finimize.substack.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 87876,
+      "formMethod": "post"
+    },
+    {
+      "domain": "techinasia.com",
+      "signupUrl": "https://www.techinasia.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 403,
+      "bytes": 118
+    },
+    {
+      "domain": "exponentialview.co",
+      "signupUrl": "https://www.exponentialview.co/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 119048,
+      "formMethod": "post"
+    },
+    {
+      "domain": "londoncentric.media",
+      "signupUrl": "https://www.londoncentric.media/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 115950,
+      "formMethod": "post"
+    },
+    {
+      "domain": "kr-asia.com",
+      "signupUrl": "https://kr-asia.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 0
+    },
+    {
+      "domain": "theknowledge.io",
+      "signupUrl": "https://www.theknowledge.io/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 127359,
+      "formMethod": "get"
+    },
+    {
+      "domain": "sifted.eu",
+      "signupUrl": "https://sifted.eu/",
+      "verdict": "CHALLENGE",
+      "status": 403,
+      "bytes": 5571
+    },
+    {
+      "domain": "betakit.com",
+      "signupUrl": "https://betakit.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 186184
+    },
+    {
+      "domain": "thedailyaus.com.au",
+      "signupUrl": "https://www.thedailyaus.com.au/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 249141,
+      "formMethod": "get"
+    },
+    {
+      "domain": "tech.eu",
+      "signupUrl": "https://tech.eu/subscribe-to-newsletter/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 50944,
+      "formMethod": "get"
+    },
+    {
+      "domain": "capitalbrief.com",
+      "signupUrl": "https://www.capitalbrief.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 238998,
+      "formMethod": "get"
+    },
+    {
+      "domain": "techcabal.com",
+      "signupUrl": "https://techcabal.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 413227,
+      "formMethod": "get"
+    },
+    {
+      "domain": "thecontinent.org",
+      "signupUrl": "https://continent.substack.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 92277,
+      "formMethod": "post"
+    },
+    {
+      "domain": "stears.co",
+      "signupUrl": "https://www.stears.co/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 171582,
+      "formMethod": "get"
+    },
+    {
+      "domain": "therundown.ai",
+      "signupUrl": "https://www.therundown.ai/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 1601374,
+      "formMethod": "get"
+    },
+    {
+      "domain": "menabytes.com",
+      "signupUrl": "https://www.menabytes.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 86647
+    },
+    {
+      "domain": "wamda.com",
+      "signupUrl": "https://www.wamda.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 72041,
+      "formMethod": "get"
+    },
+    {
+      "domain": "pandaily.com",
+      "signupUrl": "https://pandaily.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 166711
+    },
+    {
+      "domain": "tldr.tech/ai",
+      "signupUrl": "https://tldr.tech/ai",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 33809,
+      "formMethod": "get"
+    },
+    {
+      "domain": "oneusefulthing.org",
+      "signupUrl": "https://www.oneusefulthing.org/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 86695,
+      "formMethod": "post"
+    },
+    {
+      "domain": "latent.space",
+      "signupUrl": "https://www.latent.space/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 108760,
+      "formMethod": "post"
+    },
+    {
+      "domain": "milkroad.com",
+      "signupUrl": "https://www.milkroad.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 277381
+    },
+    {
+      "domain": "thedefiant.io",
+      "signupUrl": "https://thedefiant.io/",
+      "verdict": "STILL_RUNG3",
+      "status": 403,
+      "bytes": 5841
+    },
+    {
+      "domain": "heatmap.news",
+      "signupUrl": "https://heatmap.news/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 237707,
+      "formMethod": "get"
+    },
+    {
+      "domain": "volts.wtf",
+      "signupUrl": "https://www.volts.wtf/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 93760,
+      "formMethod": "post"
+    },
+    {
+      "domain": "join1440.com",
+      "signupUrl": "https://join1440.com/",
+      "verdict": "CHALLENGE",
+      "status": 403,
+      "bytes": 5616
+    },
+    {
+      "domain": "thepourover.org",
+      "signupUrl": "https://www.thepourover.org/",
+      "verdict": "CHALLENGE",
+      "status": 403,
+      "bytes": 5598
+    },
+    {
+      "domain": "readtangle.com",
+      "signupUrl": "https://www.readtangle.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 299377,
+      "formMethod": "get"
+    },
+    {
+      "domain": "semafor.com",
+      "signupUrl": "https://www.semafor.com/newsletters",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 127952,
+      "formMethod": "get"
+    },
+    {
+      "domain": "marketingexamples.com",
+      "signupUrl": "https://marketingexamples.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 601726
+    },
+    {
+      "domain": "demandcurve.com",
+      "signupUrl": "https://www.demandcurve.com/newsletter",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 31320,
+      "formMethod": "get"
+    },
+    {
+      "domain": "blog.bytebytego.com",
+      "signupUrl": "https://blog.bytebytego.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 95534,
+      "formMethod": "post"
+    },
+    {
+      "domain": "refactoring.fm",
+      "signupUrl": "https://refactoring.fm/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 113025,
+      "formMethod": "post"
+    },
+    {
+      "domain": "bytes.dev",
+      "signupUrl": "https://bytes.dev/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 14866
+    },
+    {
+      "domain": "producthunt.com",
+      "signupUrl": "https://www.producthunt.com/newsletters",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 367694,
+      "formMethod": "get"
+    },
+    {
+      "domain": "honest-broker.com",
+      "signupUrl": "https://www.honest-broker.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 97291,
+      "formMethod": "post"
+    },
+    {
+      "domain": "austinkleon.com",
+      "signupUrl": "https://austinkleon.substack.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 87760,
+      "formMethod": "post"
+    },
+    {
+      "domain": "vittles.substack.com",
+      "signupUrl": "https://www.vittlesmagazine.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 146593,
+      "formMethod": "post"
+    },
+    {
+      "domain": "heated.world",
+      "signupUrl": "https://heated.world/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 93838,
+      "formMethod": "post"
+    },
+    {
+      "domain": "examine.com",
+      "signupUrl": "https://examine.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 429,
+      "bytes": 29410
+    },
+    {
+      "domain": "theathletic.com",
+      "signupUrl": "https://www.nytimes.com/athletic/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 576563
+    },
+    {
+      "domain": "aftermath.site",
+      "signupUrl": "https://aftermath.site/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 212845,
+      "formMethod": "get"
+    },
+    {
+      "domain": "netinterest.co",
+      "signupUrl": "https://www.netinterest.co/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 96413,
+      "formMethod": "post"
+    },
+    {
+      "domain": "chartr.co",
+      "signupUrl": "https://www.chartr.co/",
+      "verdict": "FETCH_FAILED",
+      "detail": "fetch failed"
+    },
+    {
+      "domain": "chinatalk.media",
+      "signupUrl": "https://www.chinatalk.media/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 125991,
+      "formMethod": "post"
+    },
+    {
+      "domain": "thedailyupside.com",
+      "signupUrl": "https://www.thedailyupside.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 250319,
+      "formMethod": "get"
+    },
+    {
+      "domain": "technode.com",
+      "signupUrl": "https://technode.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 241166,
+      "formMethod": "post"
+    },
+    {
+      "domain": "interconnected.blog",
+      "signupUrl": "https://interconnected.blog/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 65107
+    },
+    {
+      "domain": "tokyodev.com",
+      "signupUrl": "https://www.tokyodev.com/",
+      "verdict": "CHALLENGE",
+      "status": 403,
+      "bytes": 5599
+    },
+    {
+      "domain": "japanoptimist.substack.com",
+      "signupUrl": "https://japanoptimist.substack.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 75432,
+      "formMethod": "post"
+    },
+    {
+      "domain": "koreatechtoday.com",
+      "signupUrl": "https://www.koreatechtoday.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 201591
+    },
+    {
+      "domain": "vietcetera.com",
+      "signupUrl": "https://vietcetera.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 197887
+    },
+    {
+      "domain": "condia.com",
+      "signupUrl": "https://www.condia.com/",
+      "verdict": "FETCH_FAILED",
+      "detail": "fetch failed"
+    },
+    {
+      "domain": "futurestartup.com",
+      "signupUrl": "https://futurestartup.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 117832,
+      "formMethod": "get"
+    },
+    {
+      "domain": "disrupt-africa.com",
+      "signupUrl": "https://disrupt-africa.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 110968
+    },
+    {
+      "domain": "theflip.africa",
+      "signupUrl": "https://theflip.africa/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 58424,
+      "formMethod": "get"
+    },
+    {
+      "domain": "dailymaverick.co.za",
+      "signupUrl": "https://www.dailymaverick.co.za/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 326613,
+      "formMethod": "get"
+    },
+    {
+      "domain": "europeancorrespondent.com",
+      "signupUrl": "https://www.europeancorrespondent.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 334847
+    },
+    {
+      "domain": "finanz-szene.de",
+      "signupUrl": "https://www.finanz-szene.de/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 136499
+    },
+    {
+      "domain": "sumapositiva.com",
+      "signupUrl": "https://sumapositiva.com/",
+      "verdict": "FETCH_FAILED",
+      "detail": "hostname did not resolve"
+    },
+    {
+      "domain": "snowball.xyz",
+      "signupUrl": "https://www.snowball.xyz/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 1266579
+    },
+    {
+      "domain": "nordic9.com",
+      "signupUrl": "https://nordic9.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 53543
+    },
+    {
+      "domain": "contxto.com",
+      "signupUrl": "https://contxto.substack.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 77584,
+      "formMethod": "post"
+    },
+    {
+      "domain": "startupeable.com",
+      "signupUrl": "https://startupeable.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 325208,
+      "formMethod": "post"
+    },
+    {
+      "domain": "orbitalindex.com",
+      "signupUrl": "https://orbitalindex.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 112505
+    },
+    {
+      "domain": "lucidityinsights.com",
+      "signupUrl": "https://www.lucidityinsights.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 46040,
+      "formMethod": "get"
+    },
+    {
+      "domain": "nautil.us",
+      "signupUrl": "https://nautil.us/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 577210,
+      "formMethod": "get"
+    },
+    {
+      "domain": "experimental-history.com",
+      "signupUrl": "https://www.experimental-history.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 95576,
+      "formMethod": "post"
+    },
+    {
+      "domain": "erictopol.substack.com",
+      "signupUrl": "https://erictopol.substack.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 90956,
+      "formMethod": "post"
+    },
+    {
+      "domain": "ageofinvention.xyz",
+      "signupUrl": "https://www.ageofinvention.xyz/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 83197,
+      "formMethod": "post"
+    },
+    {
+      "domain": "nowiknow.com",
+      "signupUrl": "https://nowiknow.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 25491
+    },
+    {
+      "domain": "lithub.com",
+      "signupUrl": "https://lithub.com/newsletter/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 99454
+    },
+    {
+      "domain": "countercraft.substack.com",
+      "signupUrl": "https://countercraft.substack.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 89730,
+      "formMethod": "post"
+    },
+    {
+      "domain": "trapital.co",
+      "signupUrl": "https://trapital.co/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 468040,
+      "formMethod": "post"
+    },
+    {
+      "domain": "waterandmusic.com",
+      "signupUrl": "https://www.waterandmusic.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 19700
+    },
+    {
+      "domain": "theankler.com",
+      "signupUrl": "https://theankler.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 424561,
+      "formMethod": "get"
+    },
+    {
+      "domain": "businessoffashion.com",
+      "signupUrl": "https://www.businessoffashion.com/",
+      "verdict": "CHALLENGE",
+      "status": 403,
+      "bytes": 5718
+    },
+    {
+      "domain": "snaxshot.com",
+      "signupUrl": "https://www.snaxshot.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 94125,
+      "formMethod": "post"
+    },
+    {
+      "domain": "profit.pakistantoday.com.pk",
+      "signupUrl": "https://profit.pakistantoday.com.pk/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 189623,
+      "formMethod": "get"
+    },
+    {
+      "domain": "magasin.substack.com",
+      "signupUrl": "https://magasin.substack.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 429,
+      "bytes": 17
+    },
+    {
+      "domain": "thepointsguy.com",
+      "signupUrl": "https://thepointsguy.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 610630,
+      "formMethod": "get"
+    },
+    {
+      "domain": "fs.blog",
+      "signupUrl": "https://fs.blog/newsletter/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 86157
+    },
+    {
+      "domain": "going.com",
+      "signupUrl": "https://www.going.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 144537
+    },
+    {
+      "domain": "jamesclear.com",
+      "signupUrl": "https://jamesclear.com/3-2-1",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 194615
+    },
+    {
+      "domain": "canarymedia.com",
+      "signupUrl": "https://www.canarymedia.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 616056
+    },
+    {
+      "domain": "thebulwark.com",
+      "signupUrl": "https://www.thebulwark.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 227864,
+      "formMethod": "post"
+    },
+    {
+      "domain": "popular.info",
+      "signupUrl": "https://popular.info/",
+      "verdict": "STILL_RUNG3",
+      "status": 429,
+      "bytes": 17
+    },
+    {
+      "domain": "blockworks.co",
+      "signupUrl": "https://blockworks.co/newsletter",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 168710,
+      "formMethod": "get"
+    },
+    {
+      "domain": "tim.blog",
+      "signupUrl": "https://go.tim.blog/5-bullet-friday-1/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 24594
+    },
+    {
+      "domain": "frontendfoc.us",
+      "signupUrl": "https://frontendfoc.us/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 11177,
+      "formMethod": "get"
+    },
+    {
+      "domain": "dataengineeringweekly.com",
+      "signupUrl": "https://www.dataengineeringweekly.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 89940,
+      "formMethod": "post"
+    },
+    {
+      "domain": "parentdata.org",
+      "signupUrl": "https://www.parentdata.org/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 391145,
+      "formMethod": "post"
+    },
+    {
+      "domain": "todayintabs.com",
+      "signupUrl": "https://www.todayintabs.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 956178,
+      "formMethod": "post"
+    },
+    {
+      "domain": "afterschool.dev",
+      "signupUrl": "https://www.afterschool.dev/",
+      "verdict": "FETCH_FAILED",
+      "detail": "hostname did not resolve"
+    },
+    {
+      "domain": "lastweekin.ai",
+      "signupUrl": "https://lastweekin.ai/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 94389,
+      "formMethod": "post"
+    },
+    {
+      "domain": "thesequence.substack.com",
+      "signupUrl": "https://thesequence.substack.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 429,
+      "bytes": 17
+    },
+    {
+      "domain": "magazine.sebastianraschka.com",
+      "signupUrl": "https://magazine.sebastianraschka.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 92494,
+      "formMethod": "post"
+    },
+    {
+      "domain": "cbinsights.com",
+      "signupUrl": "https://www.cbinsights.com/newsletter",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 358935
+    },
+    {
+      "domain": "interconnects.ai",
+      "signupUrl": "https://interconnects.ai/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 108420,
+      "formMethod": "post"
+    },
+    {
+      "domain": "aisnakeoil.com",
+      "signupUrl": "https://aisnakeoil.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 429,
+      "bytes": 17
+    },
+    {
+      "domain": "deeplearningweekly.com",
+      "signupUrl": "https://deeplearningweekly.com/",
+      "verdict": "FETCH_FAILED",
+      "detail": "hostname did not resolve"
+    },
+    {
+      "domain": "thegradient.pub",
+      "signupUrl": "https://thegradient.pub/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 117908
+    },
+    {
+      "domain": "eye-on.ai",
+      "signupUrl": "https://eye-on.ai/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 189701
+    },
+    {
+      "domain": "gradientflow.com",
+      "signupUrl": "https://gradientflow.substack.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 429,
+      "bytes": 17
+    },
+    {
+      "domain": "aitoolreport.com",
+      "signupUrl": "https://www.theaireport.ai/subscribe",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 30369,
+      "formMethod": "get"
+    },
+    {
+      "domain": "ai-supremacy.com",
+      "signupUrl": "https://ai-supremacy.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 114
+    },
+    {
+      "domain": "theresanaiforthat.com",
+      "signupUrl": "https://theresanaiforthat.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 0
+    },
+    {
+      "domain": "towardsdatascience.com",
+      "signupUrl": "https://towardsdatascience.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 119352
+    },
+    {
+      "domain": "futuretools.io",
+      "signupUrl": "https://futuretools.io/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 443610,
+      "formMethod": "get"
+    },
+    {
+      "domain": "machinelearningmastery.com",
+      "signupUrl": "https://machinelearningmastery.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 380401
+    },
+    {
+      "domain": "datascienceweekly.org",
+      "signupUrl": "https://datascienceweekly.substack.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 82662,
+      "formMethod": "post"
+    },
+    {
+      "domain": "huyenchip.com",
+      "signupUrl": "https://chiphuyen.substack.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 73939,
+      "formMethod": "post"
+    },
+    {
+      "domain": "golangweekly.com",
+      "signupUrl": "https://golangweekly.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 11134,
+      "formMethod": "get"
+    },
+    {
+      "domain": "rubyweekly.com",
+      "signupUrl": "https://rubyweekly.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 10916,
+      "formMethod": "get"
+    },
+    {
+      "domain": "quastor.org",
+      "signupUrl": "https://quastor.org/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 68758
+    },
+    {
+      "domain": "postgresweekly.com",
+      "signupUrl": "https://postgresweekly.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 11437,
+      "formMethod": "get"
+    },
+    {
+      "domain": "dbweekly.com",
+      "signupUrl": "https://dbweekly.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 10982
+    },
+    {
+      "domain": "stackoverflow.blog/newsletter",
+      "signupUrl": "https://stackoverflow.blog/newsletter/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 88423,
+      "formMethod": "get"
+    },
+    {
+      "domain": "androidweekly.net",
+      "signupUrl": "https://androidweekly.net/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 66970
+    },
+    {
+      "domain": "levelup.gitconnected.com",
+      "signupUrl": "https://levelup.gitconnected.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 403,
+      "bytes": 5373
+    },
+    {
+      "domain": "architecturenotes.co",
+      "signupUrl": "https://architecturenotes.co/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 99538,
+      "formMethod": "post"
+    },
+    {
+      "domain": "webtoolsweekly.com",
+      "signupUrl": "https://webtoolsweekly.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 9833
+    },
+    {
+      "domain": "tldr.tech/webdev",
+      "signupUrl": "https://tldr.tech/webdev/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 30885,
+      "formMethod": "get"
+    },
+    {
+      "domain": "ofdollarsanddata.com",
+      "signupUrl": "https://ofdollarsanddata.com/newsletter/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 77805
+    },
+    {
+      "domain": "pomp.substack.com",
+      "signupUrl": "https://pomp.substack.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 90539,
+      "formMethod": "post"
+    },
+    {
+      "domain": "gritcap.io",
+      "signupUrl": "https://gritcap.io/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 354486,
+      "formMethod": "post"
+    },
+    {
+      "domain": "bankless.com",
+      "signupUrl": "https://bankless.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 110861,
+      "formMethod": "get"
+    },
+    {
+      "domain": "saastr.com",
+      "signupUrl": "https://www.saastr.com/subscribe/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 551488
+    },
+    {
+      "domain": "review.firstround.com",
+      "signupUrl": "https://review.firstround.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 235463,
+      "formMethod": "get"
+    },
+    {
+      "domain": "lynalden.com",
+      "signupUrl": "https://lynalden.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 50609,
+      "formMethod": "post"
+    },
+    {
+      "domain": "theprofile.substack.com",
+      "signupUrl": "https://theprofile.substack.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 103352,
+      "formMethod": "post"
+    },
+    {
+      "domain": "workweek.com",
+      "signupUrl": "https://workweek.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 20958
+    },
+    {
+      "domain": "trungphan.substack.com",
+      "signupUrl": "https://trungphan.substack.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 429,
+      "bytes": 17
+    },
+    {
+      "domain": "andrewchen.com",
+      "signupUrl": "https://andrewchen.substack.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 429,
+      "bytes": 17
+    },
+    {
+      "domain": "creatorscience.com",
+      "signupUrl": "https://creatorscience.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 116506
+    },
+    {
+      "domain": "theskimm.com",
+      "signupUrl": "https://theskimm.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 0
+    },
+    {
+      "domain": "nextdraft.com",
+      "signupUrl": "https://managingeditor.substack.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 81269,
+      "formMethod": "post"
+    },
+    {
+      "domain": "numlock.com",
+      "signupUrl": "https://numlock.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 429,
+      "bytes": 17
+    },
+    {
+      "domain": "wheresyoured.at",
+      "signupUrl": "https://wheresyoured.at/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 54230,
+      "formMethod": "get"
+    },
+    {
+      "domain": "spec.fm",
+      "signupUrl": "https://spec.fm/",
+      "verdict": "STILL_RUNG3",
+      "status": 200,
+      "bytes": 61701
+    },
+    {
+      "domain": "heathercoxrichardson.substack.com",
+      "signupUrl": "https://heathercoxrichardson.substack.com/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 90645,
+      "formMethod": "post"
+    },
+    {
+      "domain": "noahpinion.blog",
+      "signupUrl": "https://noahpinion.blog/",
+      "verdict": "FORM_FOUND",
+      "status": 200,
+      "bytes": 85945,
+      "formMethod": "post"
+    },
+    {
+      "domain": "thefp.com",
+      "signupUrl": "https://thefp.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 429,
+      "bytes": 17
+    },
+    {
+      "domain": "huddleup.substack.com",
+      "signupUrl": "https://huddleup.substack.com/",
+      "verdict": "STILL_RUNG3",
+      "status": 429,
+      "bytes": 17
+    }
+  ]
+}

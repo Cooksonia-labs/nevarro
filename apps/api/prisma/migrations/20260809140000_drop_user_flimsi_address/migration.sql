@@ -1,0 +1,13 @@
+-- The delivery address now lives on `account_addresses`, and every reader has
+-- moved: the API through `services/accounts/`, and the Python search service
+-- through `get_user_inbound_address`.
+--
+-- Deliberately the last step of the sequence rather than part of the migration
+-- that created the tables. `services/search` is deployed separately and reads
+-- this column with raw SQL that no typechecker sees, so the column had to
+-- outlive the code change that stopped using it.
+--
+-- The values are not lost: the backfill in `20260809120000_add_accounts`
+-- copied every one into `account_addresses`, where they remain reserved
+-- forever so an address is never re-issued.
+ALTER TABLE "users" DROP COLUMN "flimsi_address";

@@ -1,0 +1,1441 @@
+{
+  "assignedAt": "2026-09-01T22:35:47.473Z",
+  "total": 237,
+  "method": "Derived from committed page inspection plus measured live-sample outcomes. No submissions. Candidate rungs only — a recipe is real when a probe subscription produces mail.",
+  "caveats": [
+    "Substack is rung 3 on evidence: 5 of 5 returned 403 to an honest HTTP client at rung 2, and a 6th was accepted by a real browser.",
+    "Rung 3 assignments for SPA/no-form/403 rows are candidates. A browser may still fail, in which case the row becomes rung 4 — which is a handoff, not a dead end.",
+    "Rung 2 candidates are \"a postable form exists\", not \"a POST is accepted\". The live sample measured 4 acceptances in 9 attempts."
+  ],
+  "distribution": {
+    "1": 2,
+    "2": 50,
+    "3": 158,
+    "4": 18,
+    "5": 9
+  },
+  "rows": [
+    {
+      "domain": "stratechery.com",
+      "rung": 5,
+      "why": "paid publication",
+      "paid": true
+    },
+    {
+      "domain": "platformer.news",
+      "rung": 1,
+      "why": "derivable platform endpoint",
+      "paid": false
+    },
+    {
+      "domain": "pragmaticengineer.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "lennysnewsletter.com",
+      "rung": 5,
+      "why": "paid publication",
+      "paid": true
+    },
+    {
+      "domain": "bloomberg.com",
+      "rung": 3,
+      "why": "browser may render it (HTTP_403)",
+      "paid": false
+    },
+    {
+      "domain": "morningbrew.com",
+      "rung": 4,
+      "why": "challenge on load (pre-screened)",
+      "paid": false
+    },
+    {
+      "domain": "thehustle.co",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "notboring.co",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "theinformation.com",
+      "rung": 5,
+      "why": "paid publication",
+      "paid": true
+    },
+    {
+      "domain": "axios.com",
+      "rung": 4,
+      "why": "challenge on load (pre-screened)",
+      "paid": false
+    },
+    {
+      "domain": "bigtechnology.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "defector.com",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "tldr.tech",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "hackernewsletter.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "nodeweekly.com",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "reactnewsletter.com",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "css-weekly.com",
+      "rung": 4,
+      "why": "captcha in the signup form",
+      "paid": false
+    },
+    {
+      "domain": "javascriptweekly.com",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "ben-evans.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "garbageday.email",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "astralcodexten.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "thebrowser.com",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "marginalrevolution.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "bitsaboutmoney.com",
+      "rung": 1,
+      "why": "derivable platform endpoint",
+      "paid": false
+    },
+    {
+      "domain": "thediff.co",
+      "rung": 5,
+      "why": "paid publication",
+      "paid": true
+    },
+    {
+      "domain": "densediscovery.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "sidebar.io",
+      "rung": 3,
+      "why": "browser may render it (SPA_NO_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "whyisthisinteresting.substack.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "importai.net",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "deeplearning.ai",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "finshots.in",
+      "rung": 4,
+      "why": "reader finishes it (HTTP_404)",
+      "paid": false
+    },
+    {
+      "domain": "the-ken.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "inc42.com",
+      "rung": 4,
+      "why": "reader finishes it (HTTP_404)",
+      "paid": false
+    },
+    {
+      "domain": "themorningcontext.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "yourstory.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "medianama.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "entrackr.com",
+      "rung": 4,
+      "why": "captcha in the signup form",
+      "paid": false
+    },
+    {
+      "domain": "moneycontrol.com",
+      "rung": 3,
+      "why": "browser may render it (HTTP_403)",
+      "paid": false
+    },
+    {
+      "domain": "filtercoffee.substack.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "cogitospace.com",
+      "rung": 3,
+      "why": "browser may render it (FETCH_FAILED)",
+      "paid": false
+    },
+    {
+      "domain": "techinasia.com",
+      "rung": 3,
+      "why": "browser may render it (HTTP_403)",
+      "paid": false
+    },
+    {
+      "domain": "kr-asia.com",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "momentum.asia",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "moneysavingexpert.com",
+      "rung": 4,
+      "why": "challenge on load (pre-screened)",
+      "paid": false
+    },
+    {
+      "domain": "finimize.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "exponentialview.co",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "theknowledge.io",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "londoncentric.media",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "sifted.eu",
+      "rung": 4,
+      "why": "challenge on load (pre-screened)",
+      "paid": false
+    },
+    {
+      "domain": "tech.eu",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "politico.eu",
+      "rung": 4,
+      "why": "reader finishes it (HTTP_404)",
+      "paid": false
+    },
+    {
+      "domain": "readthepeak.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "betakit.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "thedailyaus.com.au",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "capitalbrief.com",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "techcabal.com",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "stears.co",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "thecontinent.org",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "latamlist.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "cenital.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "wamda.com",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "menabytes.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "pandaily.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "therundown.ai",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "bensbites.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "tldr.tech/ai",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "oneusefulthing.org",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "latent.space",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "milkroad.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "thedefiant.io",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "heatmap.news",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "volts.wtf",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "quantamagazine.org",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "join1440.com",
+      "rung": 4,
+      "why": "challenge on load (pre-screened)",
+      "paid": false
+    },
+    {
+      "domain": "thepourover.org",
+      "rung": 4,
+      "why": "challenge on load (pre-screened)",
+      "paid": false
+    },
+    {
+      "domain": "readtangle.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "semafor.com",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "marketingexamples.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "themarketingmillennials.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "demandcurve.com",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "blog.bytebytego.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "refactoring.fm",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "bytes.dev",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "console.dev",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "pointer.io",
+      "rung": 4,
+      "why": "captcha in the signup form",
+      "paid": false
+    },
+    {
+      "domain": "uxdesignweekly.com",
+      "rung": 4,
+      "why": "captcha in the signup form",
+      "paid": false
+    },
+    {
+      "domain": "producthunt.com",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "themarginalian.org",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "honest-broker.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "austinkleon.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "vittles.substack.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "heated.world",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "examine.com",
+      "rung": 3,
+      "why": "browser may render it (HTTP_403)",
+      "paid": false
+    },
+    {
+      "domain": "theathletic.com",
+      "rung": 3,
+      "why": "browser may render it (SPA_NO_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "aftermath.site",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "generalist.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "netinterest.co",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "chartr.co",
+      "rung": 3,
+      "why": "browser may render it (FETCH_FAILED)",
+      "paid": false
+    },
+    {
+      "domain": "thedailyupside.com",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "chinatalk.media",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "interconnected.blog",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "technode.com",
+      "rung": 2,
+      "why": "postable form confirmed by pre-screen",
+      "paid": false
+    },
+    {
+      "domain": "tokyodev.com",
+      "rung": 4,
+      "why": "challenge on load (pre-screened)",
+      "paid": false
+    },
+    {
+      "domain": "japanoptimist.substack.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "koreatechtoday.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "techcollectivesea.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "vietcetera.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "profit.pakistantoday.com.pk",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "futurestartup.com",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "condia.com",
+      "rung": 3,
+      "why": "browser may render it (FETCH_FAILED)",
+      "paid": false
+    },
+    {
+      "domain": "disrupt-africa.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "theflip.africa",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "dailymaverick.co.za",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "europeancorrespondent.com",
+      "rung": 3,
+      "why": "browser may render it (SPA_NO_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "finanz-szene.de",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "snowball.xyz",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "sumapositiva.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "nordic9.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "contxto.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "startupeable.com",
+      "rung": 2,
+      "why": "postable form confirmed by pre-screen",
+      "paid": false
+    },
+    {
+      "domain": "lucidityinsights.com",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "payloadspace.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "orbitalindex.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "nautil.us",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "experimental-history.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "erictopol.substack.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "peterattiamd.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "nowiknow.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "ageofinvention.xyz",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "lithub.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "countercraft.substack.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "trapital.co",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "waterandmusic.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "theankler.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "naavik.co",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "deconstructoroffun.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "snaxshot.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "businessoffashion.com",
+      "rung": 4,
+      "why": "challenge on load (pre-screened)",
+      "paid": false
+    },
+    {
+      "domain": "magasin.substack.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "thepointsguy.com",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "going.com",
+      "rung": 3,
+      "why": "browser may render it (SPA_NO_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "resiclubanalytics.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "fs.blog",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "jamesclear.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "dezeen.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "canarymedia.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "thebulwark.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "popular.info",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "theneurondaily.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "superhuman.ai",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "blockworks.co",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "execsum.co",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "tim.blog",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "cbinsights.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "frontendfoc.us",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "devopsweekly.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "dataengineeringweekly.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "parentdata.org",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "todayintabs.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "afterschool.dev",
+      "rung": 3,
+      "why": "browser may render it (FETCH_FAILED)",
+      "paid": false
+    },
+    {
+      "domain": "lastweekin.ai",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "thesequence.substack.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "magazine.sebastianraschka.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "interconnects.ai",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "aisnakeoil.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "thegradient.pub",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "the-decoder.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "eye-on.ai",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "deeplearningweekly.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "gradientflow.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "aitoolreport.com",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "mindstream.news",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "futuretools.io",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "theresanaiforthat.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "semianalysis.com",
+      "rung": 5,
+      "why": "paid publication",
+      "paid": true
+    },
+    {
+      "domain": "ai-supremacy.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "aidailybrief.beehiiv.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "danielmiessler.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "aiweekly.co",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "towardsdatascience.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "datascienceweekly.org",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "machinelearningmastery.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "huyenchip.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "quastor.org",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "softwareleadweekly.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "lastweekinaws.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "rubyweekly.com",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "pythonweekly.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "pycoders.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "golangweekly.com",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "postgresweekly.com",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "dbweekly.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "iosdevweekly.com",
+      "rung": 4,
+      "why": "captcha in the signup form",
+      "paid": false
+    },
+    {
+      "domain": "androidweekly.net",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "kotlinweekly.net",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "this-week-in-rust.org",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "sreweekly.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "changelog.com",
+      "rung": 4,
+      "why": "reader finishes it (ROBOTS_DISALLOWED)",
+      "paid": false
+    },
+    {
+      "domain": "stackoverflow.blog/newsletter",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "levelup.gitconnected.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "architecturenotes.co",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "newsletter.pragmaticengineer.com",
+      "rung": 5,
+      "why": "paid publication",
+      "paid": true
+    },
+    {
+      "domain": "webtoolsweekly.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "tldr.tech/webdev",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "devopsish.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "ofdollarsanddata.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "awealthofcommonsense.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "doomberg.substack.com",
+      "rung": 5,
+      "why": "paid publication",
+      "paid": true
+    },
+    {
+      "domain": "pomp.substack.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "gritcap.io",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "bankless.com",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "thekobeissiletter.com",
+      "rung": 4,
+      "why": "captcha in the signup form",
+      "paid": false
+    },
+    {
+      "domain": "lynalden.com",
+      "rung": 2,
+      "why": "postable form confirmed by pre-screen",
+      "paid": false
+    },
+    {
+      "domain": "saastr.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "review.firstround.com",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "every.to",
+      "rung": 5,
+      "why": "paid publication",
+      "paid": true
+    },
+    {
+      "domain": "theprofile.substack.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "sahilbloom.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "stackedmarketer.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "workweek.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "trungphan.substack.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "andrewchen.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "creatorscience.com",
+      "rung": 3,
+      "why": "browser may render it (NO_EMAIL_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "theskimm.com",
+      "rung": 3,
+      "why": "form needs a click, not a POST",
+      "paid": false
+    },
+    {
+      "domain": "nextdraft.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "numlock.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "punchbowl.news",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "wheresyoured.at",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "tedium.co",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "spec.fm",
+      "rung": 3,
+      "why": "browser may render it (SPA_NO_FORM)",
+      "paid": false
+    },
+    {
+      "domain": "weekinethereum.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "heathercoxrichardson.substack.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "slowboring.com",
+      "rung": 5,
+      "why": "paid publication",
+      "paid": true
+    },
+    {
+      "domain": "noahpinion.blog",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "thefp.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    },
+    {
+      "domain": "nesslabs.com",
+      "rung": 2,
+      "why": "postable form in served HTML",
+      "paid": false
+    },
+    {
+      "domain": "huddleup.substack.com",
+      "rung": 3,
+      "why": "platform 403s an HTTP client (measured)",
+      "paid": false
+    }
+  ]
+}

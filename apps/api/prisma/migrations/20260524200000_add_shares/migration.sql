@@ -1,0 +1,14 @@
+-- Social sharing: public share links for newsletter issues.
+--
+-- NO-OP (intentionally). The `shares` table — together with its unique token
+-- index, token index, and both foreign keys — is already created in
+-- 20260517174242_initial_schema, which was edited to include `shares` after
+-- this migration had been authored. Re-creating the table here made
+-- `prisma migrate deploy` / `reset` fail from scratch with
+--   ERROR: relation "shares" already exists
+-- and left fresh databases (CI, new clones) unmigratable.
+--
+-- This file is kept rather than deleted so its row in `_prisma_migrations`
+-- stays valid for any database that already recorded it as applied; it simply
+-- does nothing now. The canonical `shares` definition lives in the initial
+-- migration and matches prisma/schema.prisma.

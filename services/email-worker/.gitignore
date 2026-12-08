@@ -1,0 +1,9 @@
+# Worker-specific ignores. Everything generic (node_modules, logs, coverage,
+# editor cruft) is already covered by the repo root .gitignore.
+
+# Local wrangler state (miniflare storage, build cache)
+.wrangler/
+
+# Local secrets for `wrangler dev`. The .example is committed; the real one is not.
+.dev.vars*
+!.dev.vars.example

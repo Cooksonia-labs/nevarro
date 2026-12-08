@@ -1,0 +1,75 @@
+# Nevarro — https://nevarroapp.com
+#
+# Public marketing pages are crawlable. Everything behind auth, every
+# token-scoped share link, and the internal fixture routes are not.
+#
+# History, because an audit re-reported the fixed version of this: before this
+# file existed the origin returned index.html for /robots.txt, and Cloudflare's
+# Managed robots.txt stuck its own block in front of that HTML. Serving a real
+# file here is what fixed it.
+#
+# This comment used to also say the managed block is still PREPENDED, so expect
+# two `User-agent: *` groups in the response. Re-probed 2026-10-10: it is not.
+# `curl https://nevarroapp.com/robots.txt` returns exactly these bytes and
+# nothing else, so the zone's managed robots.txt is off (or no longer prepends).
+# Left as a note rather than deleted because if it is ever switched back on, the
+# merge rule is the thing to know: per RFC 9309 crawlers merge groups sharing a
+# user-agent, so a prepended block does not shadow the rules below.
+
+User-agent: *
+Allow: /
+
+# Authenticated app. These render an auth skeleton to anyone not signed in,
+# so there is nothing here worth indexing even if a crawler reached them.
+Disallow: /home
+Disallow: /inbox
+Disallow: /issue/
+Disallow: /recommendations
+Disallow: /stats
+Disallow: /subscriptions
+Disallow: /stacks/
+Disallow: /creator/
+Disallow: /settings
+Disallow: /onboarding
+Disallow: /dashboard
+Disallow: /admin/
+
+# Share links are scoped by an unguessable token and point at someone's
+# private reading material. Unguessable is not the same as unindexed.
+Disallow: /s/
+Disallow: /stack/
+
+# Password reset carries a single-use token in the URL.
+Disallow: /forgot-password
+Disallow: /reset-password
+
+# Internal component and fixture routes (/dev/components, /dev/*-fixtures).
+# These now also return a real 404 in production, but say it here too: robots
+# is what stops a crawler asking in the first place.
+Disallow: /dev/
+
+# Public, but client-rendered — so a crawler that does not execute JavaScript
+# gets the empty SPA shell, titled "Nevarro", at both of these. Two blank pages
+# with the same title is precisely the duplicate content the pre-rendering work
+# removed everywhere else, so do not invite crawlers to them.
+#
+#   /landing   renders the same component as `/` and canonicalises to `/`. It is
+#              an alias, not a second page — pre-rendering it would put two
+#              byte-identical documents on two URLs.
+#   /waitlist  calls no usePageMeta at all, so it has no title, description or
+#              canonical of its own to bake. Giving it one is a copy decision;
+#              until someone makes it, it is not a page worth indexing.
+Disallow: /landing
+Disallow: /waitlist
+
+# The publisher opt-out form. Reachable from every publication page, which is
+# where a publisher needs it — but its useful state is a query parameter naming
+# one of the catalogue's publications, so crawling it would produce one
+# near-identical URL per publication, each a form with nothing to read.
+# (Deliberately not a count: this file is hand-maintained and the catalogue
+# has already grown 237 -> 575 once, leaving the old figure behind elsewhere.)
+Disallow: /publishers/request
+
+# Generated at build time from PRERENDER_ROUTES (src/lib/public-meta.ts), so
+# every URL in it is a page the same build pre-rendered and verified.
+Sitemap: https://nevarroapp.com/sitemap.xml

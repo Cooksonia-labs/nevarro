@@ -1,0 +1,214 @@
+@import './styles/fonts.css';
+@import './styles/prose.css';
+@import './styles/reader-themes.css';
+@import './styles/reader.css';
+@import './styles/print.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Tokens are the source of truth — see packages/ui/src/tokens.ts.
+     CSS variables are mirrored here so dark mode toggles via `class`
+     without rebuilding Tailwind utilities. */
+  :root {
+    /* The no-JS default: follow the OS. `lib/theme.ts` narrows this to the
+       resolved value once it runs, but written this way the scrollbar and
+       canvas still match the reader's system setting if the script never
+       executes — rather than being pinned light. */
+    color-scheme: light dark;
+
+    --n-50: #f8fafc;
+    --n-100: #f1f5f9;
+    --n-150: #eaeff5;
+    --n-200: #e2e8f0;
+    --n-300: #cbd5e1;
+    --n-400: #94a3b8;
+    --n-500: #64748b;
+    --n-600: #475569;
+    --n-700: #334155;
+    --n-800: #1e293b;
+    --n-900: #111e30;
+    --n-950: #0b1220;
+    --accent: #0052d9;
+    --spend: #b0741f;
+    --success: #0c7e57;
+    --danger: #dc2626;
+
+    /* AA-safe muted text. Aliases n-600 (7:1+ on the page in both themes);
+       n-500 fails AA for normal text. */
+    --text-muted: var(--n-600);
+
+    /* Vivid brand colors (Nevarro folded-paper mark) — logo mark only,
+       same in both modes. */
+    --brand-blue: #0061ff;
+    --brand-blue-deep: #0052d9;
+    --brand-navy: #0a2540;
+    --brand-ice: #bfd9ff;
+
+    /* Apple "materials" — translucent surfaces for chrome (top bars, sheets,
+       popovers, toasts). Applied via the .material / .material-strong
+       utilities; opaque fallback where backdrop-filter is unsupported. */
+    --material: color-mix(in srgb, var(--n-50) 72%, transparent);
+    --material-strong: color-mix(in srgb, var(--n-50) 88%, transparent);
+    --material-border: color-mix(in srgb, var(--n-950) 9%, transparent);
+
+    /* Chart aliases — accent blue + success green lead, spend orange for money. */
+    --chart-fg: var(--n-900);
+    --chart-muted: var(--n-500);
+    --chart-grid: var(--n-200);
+    --chart-tooltip-bg: var(--n-50);
+    --chart-tooltip-fg: var(--n-900);
+    --chart-paid: var(--spend);
+    --chart-free: var(--accent);
+    --chart-accent: var(--accent);
+    --chart-series-1: var(--accent);
+    --chart-series-2: var(--success);
+    --chart-series-3: var(--spend);
+    --chart-series-4: var(--n-500);
+    --chart-series-5: var(--n-300);
+  }
+
+  html.dark {
+    --n-50: #0b1220;
+    --n-100: #101a2a;
+    --n-150: #16202f;
+    --n-200: #1e293b;
+    --n-300: #334155;
+    --n-400: #475569;
+    --n-500: #64748b;
+    --n-600: #94a3b8;
+    --n-700: #cbd5e1;
+    --n-800: #e2e8f0;
+    --n-900: #f1f5f9;
+    --n-950: #f8fafc;
+    --accent: #6ea8ff;
+    --spend: #e5a646;
+    --success: #34c794;
+    --danger: #f87171;
+
+    /* Materials are darker + a touch more opaque in dark mode. */
+    --material: color-mix(in srgb, var(--n-100) 58%, transparent);
+    --material-strong: color-mix(in srgb, var(--n-100) 80%, transparent);
+    --material-border: color-mix(in srgb, #ffffff 10%, transparent);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background: var(--n-50);
+    color: var(--n-900);
+    @apply antialiased;
+    /* Apple-grade text rendering: crisper glyph edges for SF / Inter. */
+    text-rendering: optimizeLegibility;
+    font-synthesis-weight: none;
+  }
+
+  /* Accent-tinted text selection (Apple uses a soft system-color wash). */
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Global keyboard focus floor (Task 4.14 step 2). Every interactive
+     element gets a visible, on-brand accent ring when focused *via the
+     keyboard* — so nothing is ever silently unreachable. `:focus-visible`
+     keeps the ring off mouse clicks; the `:where()` wrapper holds
+     specificity at 0 so any component that sets its own `focus:ring` /
+     `focus:outline-none` still wins (no double outlines). The accent
+     clears AA non-text contrast in both themes — see contrast.ts. */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* iOS tactile press: buttons dip slightly when pressed. Subtle, fast, and
+     only when motion is allowed. `:where()` keeps specificity at 0 so any
+     component can override. Disabled controls don't react. */
+  @media (prefers-reduced-motion: no-preference) {
+    :where(button, [role='button']) {
+      transition: transform 120ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    :where(button, [role='button']):not(:disabled):not([aria-disabled='true']):active {
+      transform: scale(0.97);
+    }
+  }
+}
+
+@layer components {
+  /* Apple frosted-glass material: translucent fill + blurred, saturated
+     backdrop. `.material` for chrome (bars/sidebars), `.material-strong`
+     for floating surfaces (sheets/popovers/toasts) that need more legibility.
+     Where backdrop-filter is unsupported, fall back to an opaque surface so
+     text contrast (and the AA gates) never depend on the blur. */
+  .material {
+    background-color: var(--material);
+  }
+  .material-strong {
+    background-color: var(--material-strong);
+  }
+  .material,
+  .material-strong {
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .material,
+    .material-strong {
+      background-color: var(--n-50);
+    }
+  }
+}
+
+/* Pixel easter egg: a faint CRT scanline wash over the whole page while the
+   mode is on (the attribute is set by components/delight/PixelEgg). Pure CSS
+   and completely static — one composited layer, nothing per-frame — so the
+   marks' canvases stay the only thing doing work. Kept very low contrast: it
+   should register as a texture, not something you have to read through.
+
+   Screen only. Printing a scanline overlay onto an issue would be a real bug,
+   not a joke. */
+@media screen {
+  html[data-pixel-mode] body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgb(10 37 64 / 0.045) 0px,
+      rgb(10 37 64 / 0.045) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+
+  /* The line has to invert with the theme. Navy at 4.5% moves the light page
+     by ~10/255 per channel, but the dark page is already darker than the line
+     — it lands at ~1/255, which is nothing. An ice-blue line at the same
+     strength restores the same visible step against the dark ground. */
+  html.dark[data-pixel-mode] body::after {
+    background: repeating-linear-gradient(
+      to bottom,
+      rgb(191 217 255 / 0.05) 0px,
+      rgb(191 217 255 / 0.05) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+}
+
+html[data-reduce-effects] body::after {
+  content: none;
+}

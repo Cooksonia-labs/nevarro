@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest==9.0.3
+httpx==0.28.1
+# Type gate for app/ — see mypy.ini for why it exists and what it is scoped to.
+mypy==2.3.1

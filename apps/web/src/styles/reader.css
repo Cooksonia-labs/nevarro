@@ -1,0 +1,46 @@
+/*
+ * Reader-page image handling.
+ *
+ * `reader-img-wrap` is the inline span the enhancer wraps around each
+ * <img>. It supplies the blur-up placeholder via background-color and
+ * fades to transparent as the image finishes loading.
+ *
+ * `reader-hero` marks the first body image. It breaks out of the
+ * article max-width on wide viewports.
+ */
+
+.reader-img-wrap {
+  position: relative;
+  display: block;
+  background: var(--n-150, #e5e7eb);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: background-color 220ms ease-out;
+}
+
+.reader-img-wrap img {
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.reader-img-wrap img.reader-img-loaded {
+  opacity: 1;
+}
+
+.reader-img-wrap:has(img.reader-img-loaded) {
+  background: transparent;
+}
+
+.reader-hero {
+  margin-left: calc(-1 * max(0px, (100% - 100ch) / 2));
+}
+
+@media (min-width: 900px) {
+  .reader-img-wrap:has(.reader-hero) {
+    margin-left: -3rem;
+    margin-right: -3rem;
+  }
+}

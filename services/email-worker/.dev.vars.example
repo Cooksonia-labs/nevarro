@@ -1,0 +1,8 @@
+# Local development secrets. Copy to `.dev.vars` (gitignored) and fill in.
+#
+# Must match the secret the API checks on the Cloudflare inbound adapter.
+# In production this is set with: wrangler secret put INBOUND_TOKEN
+INBOUND_TOKEN=local-dev-inbound-token
+
+# Point local runs at a local API instead of production.
+NEVARRO_API_BASE=http://127.0.0.1:3000

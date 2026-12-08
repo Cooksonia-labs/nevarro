@@ -1,0 +1,97 @@
+{
+  "name": "nevarro",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "start:local": "bash scripts/dev-start.sh",
+    "dev": "pnpm -r --parallel --filter \"./apps/*\" run dev",
+    "dev:api": "pnpm --filter @nevarro/api run dev",
+    "dev:web": "pnpm --filter @nevarro/web run dev",
+    "dev:search": "cd services/search && .venv/bin/uvicorn app.main:app --reload --port 8090",
+    "build": "pnpm -r run build",
+    "lint": "pnpm -r run lint && pnpm lint:services",
+    "lint:services": "eslint services/email-worker --max-warnings 0 --no-warn-ignored",
+    "lint:fix": "pnpm -r run lint:fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "pnpm -r run test",
+    "typecheck": "pnpm -r run typecheck",
+    "db:migrate": "pnpm --filter @nevarro/api run db:migrate",
+    "db:migrate:dev": "pnpm --filter @nevarro/api run db:migrate:dev",
+    "db:generate": "pnpm --filter @nevarro/api run db:generate",
+    "db:studio": "pnpm --filter @nevarro/api run db:studio",
+    "db:seed": "pnpm --filter @nevarro/api run db:seed"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": [
+      "eslint --fix --max-warnings 0 --no-warn-ignored",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml,css}": [
+      "prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@lhci/cli": "^0.15.1",
+    "eslint": "^9",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.6.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.0.5",
+    "prettier": "^3.8.3",
+    "sharp": "^0.35.5",
+    "typescript-eslint": "^8.59.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "dompurify": "^3.4.13",
+      "linkify-it": "5.0.2",
+      "js-yaml@3": "^3.15.2",
+      "js-yaml@4": "^4.3.2",
+      "ip-address": "^10.3.1",
+      "deepmerge-ts": "^8.0.2",
+      "tmp": "^0.2.7",
+      "undici@6": "^6.28.1",
+      "undici@7": "^7.29.1",
+      "@babel/core": "^7.29.6",
+      "nodemailer": "^9.0.1",
+      "uuid": "^11.1.1",
+      "@xmldom/xmldom@0.7": "^0.8.15",
+      "@xmldom/xmldom@0.8": "^0.8.15",
+      "@xmldom/xmldom@0.9": "^0.9.12",
+      "body-parser": "^1.20.6",
+      "brace-expansion@1": "^1.1.18",
+      "brace-expansion@2": "^2.1.4",
+      "brace-expansion@5": "^5.0.9",
+      "browserslist": "^4.28.7",
+      "decode-uri-component": "^0.5.0",
+      "esbuild@0.28": "^0.28.1",
+      "fast-uri": "^3.1.6",
+      "find-my-way": "^9.7.0",
+      "postcss": "^8.5.26",
+      "postcss-selector-parser": "^6.1.3",
+      "qs": "^6.16.0",
+      "rollup@2": "^2.80.0",
+      "shell-quote": "^1.9.0",
+      "tar": "^7.5.21",
+      "ws@6": "^6.2.4",
+      "ws@7": "^7.5.11",
+      "ws@8": "^8.21.0"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Clarke-inc/nevarro.git"
+  },
+  "homepage": "https://nevarroapp.com"
+}

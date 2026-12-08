@@ -1,0 +1,30 @@
+{
+  "name": "@nevarro/ui",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./typography": "./src/typography.ts"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "lucide-react": "^1",
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "lucide-react": "^1.16.0",
+    "react": "^19.2.6",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "framer-motion": "^12.40.0"
+  }
+}

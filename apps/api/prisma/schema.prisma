@@ -1,0 +1,1930 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [citext, vector]
+}
+
+enum OAuthProvider {
+  GOOGLE
+  MICROSOFT
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  PAUSED
+  UNSUBSCRIBED
+}
+
+/// How far along a subscription is in *being set up* — orthogonal to
+/// `SubscriptionStatus`, which is about *delivery*, and to `UnsubState`, which
+/// is about tearing one down.
+///
+/// Keeping these separate is load-bearing: `SubscriptionStatus` is read as
+/// delivery state in dozens of places (`fanOutNewEdition`'s
+/// `where: { status: 'ACTIVE' }`, the inbox listing, recs, cost views, the taste
+/// model), so folding PENDING/FAILED into it would silently change every one of
+/// those queries. Defaults to ACTIVE so existing rows need no backfill.
+enum ProvisionState {
+  PENDING
+  VERIFICATION_REQUIRED
+  ACTIVE
+  FAILED
+  CANCELLED
+}
+
+/// Where a subscription actually is under one-click subscribe. Internal — the
+/// reader sees a three-value projection of this (`toReaderState`), never the
+/// value itself. `ProvisionState` above is now a *derived* projection of this
+/// column (`toProvisionState`) kept for existing consumers; the two cannot
+/// disagree because only one of them is decided.
+///
+/// The full contract, including which transitions are legal and why, lives in
+/// `src/services/subscriptions/subscribe-state.ts`.
+enum SubscribeState {
+  REQUESTED
+  RESOLVING
+  SUBMITTING
+  AWAITING_CONFIRMATION
+  CONFIRMING
+  VERIFYING
+  ACTIVE
+  RUNG_DOWN
+  NEEDS_HUMAN
+  LAPSED
+  CANCELLED
+}
+
+/// *How* editions reach a subscription, as opposed to `ProvisionState`, which is
+/// whether they reach it at all. Deliberately not folded into that enum: an
+/// `RSS_ONLY` state would force every consumer to handle a value that says
+/// nothing about health, and ACTIVE would still mean two things.
+///
+/// The distinction is load-bearing because the two sources are not equivalent.
+/// Measured across an 80-of-245 sample of the seed catalog on 2026-08-20:
+/// Substack and Ghost feeds carry full text (median ~22 KB/item), while `custom`
+/// publishers — 63% of the catalog — median ~2.9 KB, an excerpt. A reader on an
+/// `RSS` subscription to a thin publisher is getting materially less than the
+/// email would carry, and until this column existed nothing recorded that.
+enum DeliverySource {
+  /// The publisher's public feed. Seeded by `newsletter-seed-service`.
+  RSS
+  /// The publisher's own signup confirmed us, so editions arrive as email.
+  PUBLISHER
+  /// Nothing is being delivered, or the subscription predates this column.
+  UNKNOWN
+}
+
+/// Lifecycle of an edition's AI insight. `SKIPPED` is distinct from `FAILED` on
+/// purpose: skipped means we chose not to spend a generation (too short, past
+/// the daily cap), failed means we spent one and couldn't use the result.
+enum InsightStatus {
+  PENDING
+  READY
+  FAILED
+  SKIPPED
+}
+
+/// Whether a catalogued source is known-good to subscribe to. `UNVERIFIED` is
+/// the honest default for anything we learned about from the discovery catalog
+/// but haven't yet delivered an edition for.
+enum SourceStatus {
+  ACTIVE
+  UNVERIFIED
+  BLOCKED
+}
+
+/// Measured richness of a publication's feed. A closed set on purpose: this is
+/// an outcome of *our* measurement, not a fact about the world, so it does not
+/// grow when a new platform appears. UNKNOWN means "not probed", which is
+/// different from NONE ("probed, and there is no feed") — conflating them is how
+/// an unprobed publication gets written off.
+enum FeedState {
+  UNKNOWN
+  NONE
+  THIN
+  FULL
+}
+
+/// How `NewsletterSource.platform` was learned. CATALOG is a guess copied from
+/// seed data; FINGERPRINT is evidence from the live site. A guess must never be
+/// silently promoted to a fact, because the whole build order downstream keys
+/// off which platform a publication really runs.
+enum PlatformSource {
+  UNKNOWN
+  CATALOG
+  FINGERPRINT
+  MANUAL
+}
+
+/// What we can actually do for a reader who subscribes to this publication.
+/// Four values, closed, describing our service — not the world's platforms.
+///
+///   SERVED_BY_FEED   a full-text feed already delivers; no signup needed
+///   SERVED_BY_SIGNUP a recipe exists and works; mail arrives at the alias
+///   NEEDS_RECIPE     the feed is thin or absent and no recipe can serve it —
+///                    the reader gets nothing useful. This is the backlog.
+///   MANUAL           a human must finish it (CAPTCHA, paywall, publisher auth).
+///                    Distinct from NEEDS_RECIPE: no amount of engineering
+///                    removes it, so it must not sit in the build queue.
+enum ServiceState {
+  SERVED_BY_FEED
+  SERVED_BY_SIGNUP
+  NEEDS_RECIPE
+  /// A reader finishes this one themselves: we open the publisher's page with
+  /// their alias ready and they tick a box. Ten seconds, not a dead end.
+  ///
+  /// Replaces the old meaning of MANUAL, which read "no amount of engineering
+  /// removes it". That framing was wrong: a CAPTCHA is a request for a human,
+  /// and rung 4 provides one.
+  ASSISTED
+  /// Assisted, and the publication costs money. The price is stated up front and
+  /// the reader pays the publisher directly — Nevarro never touches payment.
+  ASSISTED_PAID
+  /// Retained so existing rows keep parsing. Migrated to ASSISTED; nothing
+  /// writes it any more.
+  MANUAL
+}
+
+/// Three-tier unsubscribe engine state machine (RFC 8058 -> mailto -> Playwright).
+enum UnsubState {
+  NONE
+  PENDING
+  EMAIL_SENT
+  BROWSER_ATTEMPTED
+  UNSUBSCRIBED
+  MANUAL_REQUIRED
+}
+
+enum UserIssueEventType {
+  OPENED
+  READ
+  SAVED
+  SNOOZED
+  ARCHIVED
+  SHARED
+  UNSUBSCRIBED
+}
+
+enum PushPlatform {
+  IOS
+  ANDROID
+}
+
+enum RecommendationSignal {
+  UP
+  DOWN
+}
+
+enum RecommenderVariant {
+  CONTROL
+  CF_HEAVY
+  CONTENT_HEAVY
+}
+
+enum AlternativeOutcome {
+  SWAPPED
+  UNSUBSCRIBED
+  DISMISSED
+}
+
+enum NewsletterIssueKind {
+  NEWSLETTER
+  WEB_CLIP
+  SHARED
+}
+
+/// How much of the edition we actually hold — the difference between "this is
+/// the whole thing" and "this is a headline and a link".
+///
+/// This exists because the two were indistinguishable in the data. A feed item's
+/// body is whatever `newsletter-feed.ts` `bodyFrom()` found first among
+/// `content:encoded` / `content` / `description` / `summary`, so for a
+/// publication that syndicates excerpts the *excerpt is the stored edition*, with
+/// the full text left at `sourceUrl` and never fetched. A two-sentence stub and a
+/// genuinely short post were the same row shape, so every surface rendered both
+/// as "1 min read" — a real number computed over a body that was never the
+/// article. Readers opened a card promising a read and got a caption.
+///
+/// The read path branches on this: only FEED_FULL and HYDRATED may advertise a
+/// read time. See `home-format.ts` `issueLengthLabel`.
+enum IssueBodyState {
+  /// The feed carried a full-length body. Nothing to fetch.
+  FEED_FULL
+  /// Thin body, hydration not yet resolved. Claim nothing about length yet.
+  PENDING
+  /// We fetched `sourceUrl` and extracted the article. The body is the article.
+  HYDRATED
+  /// We tried and could not do better — paywall, JS-only page, or a publication
+  /// that genuinely only publishes links. Not an error: surface it as a link.
+  EXCERPT_ONLY
+}
+
+enum EmailEventType {
+  DELIVERY
+  BOUNCE
+  SPAM_COMPLAINT
+  OPEN
+  CLICK
+  SUBSCRIPTION_CHANGE
+}
+
+enum EmailSuppressionReason {
+  HARD_BOUNCE
+  SPAM_COMPLAINT
+  UNSUBSCRIBE
+  MANUAL
+}
+
+enum UserPlan {
+  FREE
+  PAID
+  GROUP
+}
+
+/// The kind of product feedback a user submits from the in-app Feedback dialog.
+enum FeedbackCategory {
+  IDEA
+  BUG
+  OTHER
+}
+
+/// How far a piece of product feedback has travelled, as shown back to the user
+/// in Settings → Feedback. Distinct from `ProductFeedback.handled`, which stays
+/// the admin's private "I've triaged this" flag — status is what the user sees,
+/// so moving it is a deliberate act of answering someone.
+enum FeedbackStatus {
+  RECEIVED
+  PLANNED
+  SHIPPED
+  DECLINED
+}
+
+model User {
+  id                 String             @id @default(cuid())
+  email              String             @unique @db.Citext
+  passwordHash       String?
+  googleId           String?            @unique @map("google_id")
+  appleId            String?            @unique @map("apple_id")
+  displayName        String?            @map("display_name")
+  /// Optional unique handle the user picks after registering. Case-insensitive
+  /// (Citext) so uniqueness ignores case. Email remains the login identifier.
+  username           String?            @unique @db.Citext
+  /// Small profile picture stored as a data URL (client resizes before upload).
+  avatarUrl          String?            @map("avatar_url")
+  onboardingStep     Int                @default(0) @map("onboarding_step")
+  isAdmin            Boolean            @default(false) @map("is_admin")
+  recommenderVariant RecommenderVariant @default(CONTROL) @map("recommender_variant")
+  timezone           String             @default("UTC")
+  /// Topics the user picked at onboarding (lowercase category slugs, e.g.
+  /// "tech", "finance"). Seeds recommendation relevance before any reading
+  /// signal exists — see `recommendations/hybrid-ranker.ts` `contentScoreFor`.
+  interests          String[]           @default([])
+  /// UI language captured from the marketing site at signup ("en" | "fr").
+  /// The app itself is EN-only today; this is ready for when app i18n lands.
+  locale             String             @default("en")
+  plan               UserPlan           @default(FREE) @map("plan")
+  /// Sessions issued before this instant are rejected.
+  ///
+  /// JWTs here are bare `{userId}` with no `jti` and there is no session table,
+  /// so a password reset previously left every existing token valid — a stolen
+  /// session survived the very action taken to stop it. Set on password reset
+  /// and by "Sign out everywhere"; the auth plugin compares it against the
+  /// token's `iat`.
+  ///
+  /// Deliberately all-or-nothing: no per-device revocation, which would need a
+  /// session table and a DB lookup on every authenticated request.
+  tokensValidAfter   DateTime?          @map("tokens_valid_after")
+
+  /// The same watermark, scoped to browser-extension tokens only (F-30b).
+  ///
+  /// `POST /auth/extension` mints a 90-day bearer that had no revocation path
+  /// short of a password reset. Those tokens carry `kind: "extension"`, and a
+  /// reader disconnects every extension install from Settings by moving this
+  /// forward, without signing their web and mobile sessions out.
+  extensionTokensValidAfter DateTime? @map("extension_tokens_valid_after")
+
+  /// Shareable referral code. Auto-generated per account; friends sign up via
+  /// `/signup?ref=<code>`. Unique so a code maps back to exactly one referrer.
+  referralCode String    @unique @default(cuid()) @map("referral_code")
+  /// The `id` of the user who referred this account (set once, at signup), or
+  /// null for organic signups.
+  referredBy   String?   @map("referred_by")
+  /// Referral credit window: while this is in the future the account counts as
+  /// PAID even on the FREE tier (see `core/effective-plan.ts`). An explicitly
+  /// set `plan` always wins regardless of this date.
+  paidUntil    DateTime? @map("paid_until")
+
+  /// The one Stack the reader pinned to the top of Home, or null for none.
+  ///
+  /// A column on `users` rather than a flag on `stacks` because pinning is the
+  /// *reader's* choice about their own Home, not a property of the collection —
+  /// a saved stack someone else curated can be pinned too, and a boolean on the
+  /// stack would broadcast one reader's pin to every other reader of it. Being
+  /// a single nullable FK also makes "at most one pinned stack" a schema
+  /// guarantee instead of something the service has to keep true.
+  ///
+  /// `SetNull`, not `Cascade`: deleting a stack (or losing access to it) must
+  /// clear the pin, never the account.
+  pinnedStackId String? @map("pinned_stack_id")
+
+  /// When Ask last *attempted* to distil durable facts from this reader's
+  /// conversations — success, empty result, or failure alike. It is the
+  /// cooldown that bounds how often the extractor runs.
+  ///
+  /// A column rather than `max(AskMemory.updatedAt)` because most conversations
+  /// contain nothing durable and so write no row at all. A derived cooldown
+  /// would never advance for those readers, and they would be re-distilled on
+  /// the same turns of every conversation, forever.
+  askMemoryDistilledAt DateTime? @map("ask_memory_distilled_at")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  account                  Account?
+  signupAttribution        SignupAttribution?
+  oauthConnections         OAuthConnection[]
+  subscriptions            Subscription[]
+  issueEvents              UserIssueEvent[]
+  sharesCreated            Share[]
+  pushTokens               PushToken[]
+  webPushSubscriptions     WebPushSubscription[]
+  notificationPreference   UserNotificationPreference?
+  editorialPicksCreated    EditorialPick[]             @relation("EditorialPickCreatedBy")
+  recommendationFeedback   RecommendationFeedback[]
+  interactionVector        UserInteractionVector?
+  alternativeSwapEvents    AlternativeSwapEvent[]
+  recommendationDismissals RecommendationDismissal[]
+  digestPreference         UserDigestPreference?
+  inboxPickFeedback        InboxPickFeedback[]
+  passwordResetTokens      PasswordResetToken[]
+  savings                  UserSaving[]
+  sharedEditionsSent       NewsletterIssue[]           @relation("SharedEditionSharedBy")
+  /// Editions the publisher addressed to this reader personally, via their
+  /// per-source alias. Nobody else may read them — see `NewsletterIssue`.
+  personalizedEditions     NewsletterIssue[]           @relation("PersonalizedEditionRecipient")
+  productFeedback          ProductFeedback[]
+  newsletterRequests       NewsletterRequest[]
+  askConversations         AskConversation[]
+  askMemories              AskMemory[]
+  highlights               Highlight[]
+  stacks                   Stack[]
+  stackSaves               StackSave[]
+  libraryItems             LibraryItem[]
+  pinnedStack              Stack?                      @relation("UserPinnedStack", fields: [pinnedStackId], references: [id], onDelete: SetNull)
+
+  /// Postgres does not index a foreign key column automatically, and the
+  /// `SetNull` above has to find every pinner when a stack is deleted.
+  @@index([pinnedStackId])
+  @@map("users")
+}
+
+enum AccountStatus {
+  ACTIVE
+  /// The lever for abuse handling. What it actually does depends on
+  /// `INGEST_MODE`, and the difference is easy to miss:
+  ///
+  /// - `forwarding`: inbound mail addressed to this account is refused
+  ///   outright (`email-ingestion-worker.js`, inside `if (!masterMode)`).
+  /// - `master` — **the default** — routing is by sender, not by recipient
+  ///   address, so a suspended account keeps receiving editions through the
+  ///   subscriptions it already has. It loses only the envelope
+  ///   auto-subscribe and per-account tier attribution.
+  ///
+  /// So on a default deployment this does not stop mail reaching the reader.
+  /// Closing that gap is a product decision, not a comment fix — see
+  /// `followups/account-entity-loose-ends.md`.
+  SUSPENDED
+  CLOSED
+}
+
+/// A reader identity that owns a private inbound mailbox.
+///
+/// 1:1 with `User` today, but modelled separately on purpose: the delivery
+/// address, its rotation history, and its status are their own concern, and
+/// folding them into `User` is what left the address unrotatable, unrevocable
+/// and unowned in the first place. Auth knows about users; ingestion knows
+/// about accounts, and needs none of the identity columns next door.
+model Account {
+  id         String        @id @default(cuid())
+  userId     String        @unique @map("user_id")
+  /// Opaque external identifier. Safe to log or quote in a support ticket —
+  /// unlike `id`, nothing foreign-keys to it, so exposing one leaks no graph.
+  publicId   String        @unique @map("public_id")
+  status     AccountStatus @default(ACTIVE)
+  rotatedAt  DateTime?     @map("rotated_at")
+  disabledAt DateTime?     @map("disabled_at")
+  createdAt  DateTime      @default(now()) @map("created_at")
+  updatedAt  DateTime      @updatedAt @map("updated_at")
+  deletedAt  DateTime?     @map("deleted_at")
+
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  addresses AccountAddress[]
+
+  @@map("accounts")
+}
+
+/// Every inbound address this system has ever minted. Permanent.
+///
+/// Two jobs, in order of importance:
+///
+///  1. RESERVATION. An address is never re-issued to a different account — not
+///     after it is retired, and not after the owning account is deleted. That
+///     is why `accountId` is nullable with `SetNull` rather than cascading:
+///     `DELETE /auth/me` hard-deletes the user, and a cascade here would drop
+///     the row and free the address to be minted again for a stranger, while a
+///     publisher is still mailing it. The tombstone that survives is a random
+///     token with no personal data attached.
+///
+///  2. GRACE WINDOW. Rotation mints a new primary and retires the old one,
+///     which keeps routing until `graceUntil`. Without the window a rotation
+///     instantly breaks delivery from every publisher holding the old address —
+///     for a newsletter reader, silently losing every subscription at once.
+///
+/// The address lives here and *only* here — a copy on `Account` would be a
+/// second source of truth for the same string. Minting must check collisions
+/// against this table, not against live accounts, or the reservation is
+/// decoration.
+///
+/// `@db.Citext` because mail is matched case-insensitively; that belongs in the
+/// unique index rather than at every call site.
+model AccountAddress {
+  id         String    @id @default(cuid())
+  /// Null once the owning account is gone: the row lives on as a reservation.
+  accountId  String?   @map("account_id")
+  address    String    @unique @db.Citext
+  isPrimary  Boolean   @default(false) @map("is_primary")
+  /// When this address stopped being primary. Null for the current one.
+  retiredAt  DateTime? @map("retired_at")
+  /// A retired address keeps routing until this instant, then stops resolving.
+  graceUntil DateTime? @map("grace_until")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  account Account? @relation(fields: [accountId], references: [id], onDelete: SetNull)
+
+  @@index([accountId])
+  @@map("account_addresses")
+}
+
+/// Single-use, expiring password-reset tokens. Only the SHA-256 hash of the
+/// token is stored — the raw token lives only in the emailed link, so a DB
+/// leak can't reset passwords. Rows are deleted on use and whenever a fresh
+/// reset is requested, so at most one active token exists per user.
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String    @map("user_id")
+  /// SHA-256 hex digest of the raw token. Unique for O(1) lookup on redeem.
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_reset_tokens")
+}
+
+model OAuthConnection {
+  id                    String        @id @default(cuid())
+  userId                String        @map("user_id")
+  provider              OAuthProvider
+  encryptedAccessToken  String        @map("encrypted_access_token")
+  encryptedRefreshToken String        @map("encrypted_refresh_token")
+  scopes                String[]
+  expiresAt             DateTime      @map("expires_at")
+  createdAt             DateTime      @default(now()) @map("created_at")
+  updatedAt             DateTime      @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, provider])
+  @@map("oauth_connections")
+}
+
+model NewsletterSender {
+  id             String                      @id @default(cuid())
+  fromEmail      String                      @unique @map("from_email")
+  fromName       String                      @map("from_name")
+  domain         String
+  category       String?
+  costCents      Int?                        @map("cost_cents")
+  frequency      String?
+  avgReadSeconds Int?                        @map("avg_read_seconds")
+  lastSeenAt     DateTime?                   @map("last_seen_at")
+  issueCount     Int                         @default(0) @map("issue_count")
+  embedding      Unsupported("vector(512)")?
+  createdAt      DateTime                    @default(now()) @map("created_at")
+  updatedAt      DateTime                    @updatedAt @map("updated_at")
+
+  subscriptions        Subscription[]
+  newsletterIssues     NewsletterIssue[]
+  editorialPicks       EditorialPick[]
+  feedbackReceived     RecommendationFeedback[]
+  alternativeSwapsFrom AlternativeSwapEvent[]    @relation("AlternativeSwapFrom")
+  alternativeSwapsTo   AlternativeSwapEvent[]    @relation("AlternativeSwapTo")
+  dismissals           RecommendationDismissal[]
+  masterSubscription   MasterSubscription?
+  stackItems           StackItem[]
+  source               NewsletterSource?
+
+  @@index([domain])
+  @@index([category])
+  @@map("newsletter_senders")
+}
+
+/// A *publication* the user can subscribe to — as opposed to `NewsletterSender`,
+/// which is a single sending identity (one publication routinely has several:
+/// `news@x.com`, `noreply@mail.x.com`, plus the synthetic discovery address).
+///
+/// Keyed on `domain`, the same stable key `StackItem` and the discovery catalog
+/// use, so a source, a stack item and a catalog hit line up without a
+/// translation table. This is the Postgres materialization of what a user
+/// actually subscribed to — **not** a second catalog. Discovery search still
+/// lives in the Python service; nothing here competes with it.
+model NewsletterSource {
+  id                String         @id @default(cuid())
+  domain            String         @unique
+  name              String
+  description       String?
+  category          String?
+  website           String?
+  signupUrl         String?        @map("signup_url")
+  /// The feed URL that actually parsed. Persisted so the 6h refresh worker stops
+  /// re-deriving candidates every run — and so a publication whose feed isn't at
+  /// one of the conventional paths can still be polled.
+  rssUrl            String?        @map("rss_url")
+  /// Provider with a public no-auth subscribe path: substack | ghost | beehiiv | …
+  ///
+  /// Deliberately a STRING, not an enum. A publication the crawler finds
+  /// tomorrow, on a platform nobody has seen, must be storable without a
+  /// migration. The rule for this whole record: enums describe *our* service
+  /// vocabulary (closed, and it does not grow when the world adds a platform);
+  /// strings describe *the world* (open).
+  platform          String?
+  /// How `platform` was learned. A catalog guess and a real fingerprint are not
+  /// the same claim, and treating them alike is how a guess becomes fact.
+  platformSource    PlatformSource @default(UNKNOWN) @map("platform_source")
+  /// What the fingerprint saw. Free-form so a new detector needs no migration.
+  platformEvidence  Json?          @map("platform_evidence")
+  platformCheckedAt DateTime?      @map("platform_checked_at")
+  /// True when the platform exposes a subscribe endpoint we can call directly.
+  apiAvailable      Boolean        @default(false) @map("api_available")
+  /// The publication charges money for a subscription.
+  ///
+  /// A property of the publication, not of one reader's tap. The only paid
+  /// signal before this was `Subscription.costCentsOverride`, which is written
+  /// once at create and only when a reader picked a plan in the price portal —
+  /// so a tap from anywhere else, or a paid publication whose catalog entry has
+  /// an empty `plans` array, read as free and went down the automated path.
+  ///
+  /// It has to be publication-level because the decision it drives — never
+  /// submit this publisher's form — is the same for every reader.
+  paid              Boolean        @default(false)
+  status            SourceStatus   @default(UNVERIFIED)
+
+  /// ── Measured feed capability ──────────────────────────────────────────────
+  /// `feedCheckedAt` is the measured-at for all four of these.
+  feedState         FeedState @default(UNKNOWN) @map("feed_state")
+  feedMedianReadSec Int?      @map("feed_median_read_sec")
+  feedItemCount     Int?      @map("feed_item_count")
+  /// Why there is no feed, when there isn't: ABSENT_404 | BLOCKED_403 |
+  /// SOFT_404_HTML | TIMEOUT_DNS | OTHER_<code>. A STRING — these are
+  /// observations of the world and the list grows without warning. Measured
+  /// 2026-08-31: of 84 target publications, 38 ABSENT_404, 16 SOFT_404_HTML,
+  /// 15 BLOCKED_403, 8 TIMEOUT_DNS, 7 other.
+  feedFailureReason String?   @map("feed_failure_reason")
+  feedCheckedAt     DateTime? @map("feed_checked_at")
+
+  /// ── Signup recipe health, per publication ─────────────────────────────────
+  /// Health lives here as well as on the recipe because a platform recipe can
+  /// work for one publication and not another — a custom domain, a disabled
+  /// list, a publisher who turned the endpoint off. Recipe-level health answers
+  /// "is this integration broken"; these answer "can we serve this publication".
+  signupLastSuccessAt       DateTime? @map("signup_last_success_at")
+  signupLastFailureAt       DateTime? @map("signup_last_failure_at")
+  signupConsecutiveFailures Int       @default(0) @map("signup_consecutive_failures")
+  /// The engine's verdict, verbatim, not mapped into our vocabulary — so a new
+  /// outcome from a new engine is readable before any code understands it.
+  signupLastOutcome         String?   @map("signup_last_outcome")
+
+  /// ── Derived service state ─────────────────────────────────────────────────
+  /// Stored so "what can we not serve" is one indexed query rather than a scan
+  /// with a join. It cannot drift from the live decision because both come from
+  /// the same pure `deriveServiceState()` — this column is that function's
+  /// output persisted, never a second opinion.
+  serviceState   ServiceState @default(NEEDS_RECIPE) @map("service_state")
+  serviceStateAt DateTime?    @map("service_state_at")
+
+  /// When the capability probe last ran, and under which heuristics. A probe
+  /// version bump invalidates older rows wholesale rather than silently mixing
+  /// measurements taken under different rules.
+  probedAt     DateTime? @map("probed_at")
+  probeVersion Int?      @map("probe_version")
+  /// Canonical sender. 1:1 by construction — the discovery sender address is
+  /// derived from the domain (`feed+<slug>@discovered.flimsi.local`).
+  senderId     String?   @unique @map("sender_id")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  sender        NewsletterSender? @relation(fields: [senderId], references: [id], onDelete: SetNull)
+  subscriptions Subscription[]
+
+  @@index([category])
+  @@index([status])
+  /// "What can we not serve, most popular first" is the question this record
+  /// exists to answer; without this it is a full scan of the catalog.
+  @@index([serviceState])
+  /// Backs "every publication on platform X", which is how a new recipe finds
+  /// the rows it just became able to serve.
+  @@index([platform])
+  @@map("newsletter_sources")
+}
+
+/// How to subscribe an address to a publication, expressed as DATA rather than
+/// code.
+///
+/// The constraint this exists to satisfy: a publication the crawler finds
+/// tomorrow, on a platform nobody has seen, must become servable with no code
+/// change. Today adding one means editing a zod enum in `schemas/sources.ts`, a
+/// dict in `services/search/app/signup.py`, and a Set in `provisioning-policy.ts`
+/// — three places, and missing any one fails differently. With this table it is
+/// one INSERT.
+///
+/// Scope: exactly one of `platform` or `domain` is set. Platform recipes are the
+/// leverage — one row serves every publication on that platform. Domain recipes
+/// are the escape hatch for a bespoke site, and a domain recipe wins over the
+/// platform one for the same publication.
+model SignupRecipe {
+  id       String  @id @default(cuid())
+  /// Matches `NewsletterSource.platform`. A string, for the reason above.
+  platform String? @unique
+  /// Matches `NewsletterSource.domain`, for a one-off recipe.
+  domain   String? @unique
+
+  /// Which interpreter runs `steps`, e.g. "http/1". Versioned and a STRING so a
+  /// new execution style ships as a new engine without rewriting existing rows,
+  /// and so an old row keeps running under the engine it was written for.
+  engine String
+  /// The recipe itself. Declarative; `{domain}` and `{email}` are substituted.
+  /// Substack today is one step:
+  ///   [{ "method":"POST", "url":"https://{domain}/api/v1/free",
+  ///      "encoding":"form",
+  ///      "body":{"email":"{email}","first_url":"https://{domain}"},
+  ///      "successWhen":"2xx" }]
+  steps  Json
+
+  /// No automation can finish this one — CAPTCHA, paywall, or publisher-side
+  /// auth. Drives `ServiceState.MANUAL` without any platform name appearing in
+  /// code. beehiiv is the live example: it has a public form and a CAPTCHA in
+  /// front of it, so it is not a second Substack.
+  requiresHuman Boolean @default(false) @map("requires_human")
+  /// The publisher mails a confirmation link rather than subscribing outright.
+  /// Replaces `DOUBLE_OPT_IN_PLATFORMS` in provisioning-policy.ts — a property
+  /// of the recipe, not a hardcoded Set of platform names.
+  doubleOptIn   Boolean @default(false) @map("double_opt_in")
+
+  /// Which ladder step produced this recipe: 1 platform API, 2 server-side form
+  /// POST, 3 real browser, 4 assisted (a reader ticks a box), 5 assisted + paid.
+  /// Stored rather than inferred so "what did we actually use" survives a change
+  /// to how the ladder is ordered.
+  rung Int @default(2)
+
+  /// A recipe is a guess until something arrived.
+  ///
+  /// `verifiedAt` is set only when a probe subscription produced real mail. An
+  /// unverified recipe must never report success to a reader — it falls back to
+  /// the honest VERIFICATION_REQUIRED handoff. This is the single most important
+  /// field here: without it, a generic extractor turns one silent-failure bug
+  /// into one per publication.
+  verifiedAt          DateTime? @map("verified_at")
+  verificationOutcome String?   @map("verification_outcome")
+
+  /// How this recipe recognises success — landing-URL pattern and/or visible
+  /// text. Data, not code, so a publisher changing their thank-you page is a row
+  /// update rather than a deploy.
+  successSignal Json? @map("success_signal")
+
+  /// Integration-level health: "is this recipe broken", as opposed to the
+  /// per-publication counters on NewsletterSource ("can we serve this one").
+  /// A recipe failing across many publications is an outage; failing on one is
+  /// that publisher.
+  lastSuccessAt       DateTime? @map("last_success_at")
+  lastFailureAt       DateTime? @map("last_failure_at")
+  consecutiveFailures Int       @default(0) @map("consecutive_failures")
+  /// Off switch that does not require deleting the recipe or shipping code.
+  enabled             Boolean   @default(true)
+  notes               String?
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("signup_recipes")
+}
+
+/// Records that the single master ingest address is subscribed to a sender, and
+/// with which sentinel name (so the shared global body can be personalized on
+/// serve). One row per sender at most.
+model MasterSubscription {
+  id                String   @id @default(cuid())
+  senderId          String   @unique @map("sender_id")
+  sentinelFirstName String   @map("sentinel_first_name")
+  sentinelLastName  String?  @map("sentinel_last_name")
+  status            String   @default("ACTIVE")
+  subscribedAt      DateTime @default(now()) @map("subscribed_at")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  sender NewsletterSender @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@map("master_subscriptions")
+}
+
+/// A user's request that Nevarro carry a newsletter it doesn't yet ingest.
+/// A lightweight onboarding queue — an operator subscribes the master address
+/// and flips `handled` (manual first; automated later).
+model NewsletterRequest {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  query     String
+  note      String?
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([handled, createdAt])
+  @@map("newsletter_requests")
+}
+
+model Subscription {
+  id                     String             @id @default(cuid())
+  userId                 String             @map("user_id")
+  senderId               String             @map("sender_id")
+  status                 SubscriptionStatus @default(ACTIVE)
+  folder                 String?
+  tags                   String[]
+  lastIssueAt            DateTime?          @map("last_issue_at")
+  listUnsubscribeHttp    String?            @map("list_unsubscribe_http")
+  listUnsubscribeMailto  String?            @map("list_unsubscribe_mailto")
+  listUnsubscribePost    Boolean            @default(false) @map("list_unsubscribe_post")
+  unsubState             UnsubState         @default(NONE) @map("unsub_state")
+  unsubUpdatedAt         DateTime?          @map("unsub_updated_at")
+  costCentsOverride      Int?               @map("cost_cents_override")
+  /// The catalogued publication this subscription came from, when it was created
+  /// through the source registry. Nullable because subscriptions also arrive via
+  /// inbound ingestion, where only the sending identity is known.
+  sourceId               String?            @map("source_id")
+  provisionState         ProvisionState     @default(ACTIVE) @map("provision_state")
+  /// Human-readable "why it's in this state" — shown in the status modal.
+  provisionDetail        String?            @map("provision_detail")
+  provisionUpdatedAt     DateTime?          @map("provision_updated_at")
+  /// How editions actually reach this subscription. `decideProvisioning` has
+  /// always computed this (as `via`) and the manager discarded it, so every
+  /// subscription created before this column lost its provenance permanently —
+  /// it cannot be reconstructed after the fact, which is why the column landed
+  /// before any UI that reads it.
+  deliverySource         DeliverySource     @default(UNKNOWN) @map("delivery_source")
+  /// True when `deliverySource` was *assumed* by the backfill rather than
+  /// observed at provisioning time. A row that says `RSS` because nothing else
+  /// was possible at the time is weaker evidence than one the manager watched
+  /// happen, and collapsing the two would launder a guess into a fact.
+  deliverySourceInferred Boolean            @default(false) @map("delivery_source_inferred")
+  /// Per-source plus-addressed ingest alias
+  /// (`u-XXXXXXXX+<source-slug>@in.nevarroapp.com`), used to sign up with the
+  /// publisher so inbound mail is attributable to *this* subscription.
+  ///
+  /// This is the user's hidden identity: it MUST NEVER be serialized to any
+  /// client, their own included. Every read of this model uses an explicit
+  /// `select`, and `tests/subscription-email-privacy.test.ts` asserts the
+  /// address never appears in any endpoint's response body.
+  ingestAddress          String?            @unique @map("ingest_address")
+  /// The one-click state machine's position. `provisionState` above is derived
+  /// from this; never write the two independently — go through
+  /// `applyTransition` in `subscribe-state-store.ts`, which writes both plus the
+  /// event row in a single transaction.
+  subscribeState         SubscribeState     @default(REQUESTED) @map("subscribe_state")
+  /// When `subscribeState` last moved. The sweeper's only input for "has this
+  /// been sitting in a non-terminal state too long" — a null here means the row
+  /// predates the machine and has never been through it.
+  subscribeStateAt       DateTime?          @map("subscribe_state_at")
+  /// Consecutive trips through RUNG_DOWN without reaching a forward state.
+  ///
+  /// Bounds re-derivation. The sweeper re-enqueues a RUNG_DOWN row, so without
+  /// a counter a permanently broken publication is retried every two minutes
+  /// for ever — a hot loop against somebody else's server that looks like
+  /// nothing in particular in a log. Reset by any forward transition, so it
+  /// measures a current run of failures rather than lifetime unhappiness.
+  subscribeFailures      Int                @default(0) @map("subscribe_failures")
+  createdAt              DateTime           @default(now()) @map("created_at")
+  updatedAt              DateTime           @updatedAt @map("updated_at")
+
+  user   User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sender NewsletterSender  @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  source NewsletterSource? @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+
+  events SubscriptionEvent[]
+
+  @@unique([userId, senderId])
+  @@index([sourceId])
+  @@index([provisionState])
+  /// The sweeper scans for non-terminal rows ordered by how long they have sat.
+  @@index([subscribeState, subscribeStateAt])
+  @@index([deliverySource])
+  /// Serves the novelty-damping subquery in `cfCandidatesForUser` (an equality
+  /// on sender_id then on status, answerable index-only) and the sender join in
+  /// `popularSenders`. The @@unique above leads on user_id, so it cannot.
+  /// Composite rather than a partial index on `status = 'ACTIVE'`: Prisma
+  /// cannot express a partial index, so it would live only in migration SQL and
+  /// `migrate dev` would then generate a DROP for it.
+  @@index([senderId, status])
+  @@map("subscriptions")
+}
+
+/// Every move `subscribeState` has ever made, with the reason it made it.
+///
+/// Append-only. It exists to answer one question the column alone cannot —
+/// "how did this subscription get here" — and that question is asked precisely
+/// when something has gone wrong, i.e. when the current value is the least
+/// informative thing about the row. A `reason` is required at the type level
+/// (`transition()` refuses a blank one), because an audit row that cannot
+/// explain itself is worse than no row: it looks like evidence.
+///
+/// Not truncated by the sweeper. The volume is bounded by attempts per
+/// subscription, and the whole point is the long tail.
+model SubscriptionEvent {
+  id             String          @id @default(cuid())
+  subscriptionId String          @map("subscription_id")
+  /// Null only for the row a subscription is born with; every later event has
+  /// a predecessor.
+  fromState      SubscribeState? @map("from_state")
+  toState        SubscribeState  @map("to_state")
+  /// Free text, written by whatever made the move. Never rendered to a reader.
+  reason         String
+  /// Which rung produced this move, when a signup attempt did. Null otherwise.
+  rung           Int?
+  at             DateTime        @default(now())
+
+  subscription Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+
+  @@index([subscriptionId, at])
+  @@map("subscription_events")
+}
+
+model NewsletterIssue {
+  id                String              @id @default(cuid())
+  senderId          String              @map("sender_id")
+  kind              NewsletterIssueKind @default(NEWSLETTER)
+  subject           String
+  snippet           String?
+  contentHash       String?             @unique @map("content_hash")
+  htmlStorageKey    String              @map("html_storage_key")
+  rawStorageKey     String?             @map("raw_storage_key")
+  sourceUrl         String?             @map("source_url")
+  author            String?
+  publishedAt       DateTime?           @map("published_at")
+  readTimeSeconds   Int?                @map("read_time_seconds")
+  /// See `IssueBodyState`. Governs whether any surface may claim a read time.
+  ///
+  /// Defaults to FEED_FULL because that is right for the paths that produce a
+  /// whole body by construction (inbound email, web clips, the welcome seed).
+  /// The RSS path sets it explicitly per item. The migration that adds this
+  /// column backfills existing thin rows to PENDING rather than accepting the
+  /// default — defaulting them would assert every current stub is complete,
+  /// which is the exact false claim this column exists to stop.
+  bodyState         IssueBodyState      @default(FEED_FULL) @map("body_state")
+  hydratedAt        DateTime?           @map("hydrated_at")
+  /// Why hydration ended where it did: `not-readerable`, `no-extract`,
+  /// `too-short`, `no-improvement`, `blocked-<status>`, `fetch-failed`,
+  /// `oversize`, `not-html`.
+  ///
+  /// A column rather than a log line, deliberately. This app never configured
+  /// its logger, so `info()` output is discarded and "the logs say nothing"
+  /// would be evidence of nothing. A column can be counted.
+  hydrationReason   String?             @map("hydration_reason")
+  receivedAt        DateTime            @map("received_at")
+  /// For kind=SHARED: who shared this edition (null once that account is
+  /// deleted — the recipient keeps their copy) and their optional note.
+  sharedByUserId    String?             @map("shared_by_user_id")
+  sharedNote        String?             @map("shared_note")
+  /// For kind=SHARED delivered in-app: the share link this copy came from.
+  ///
+  /// Revoking a share has to retract the copies it put into other readers'
+  /// inboxes, not only its public URL — otherwise "pull it back" covers the
+  /// link and leaves the edition sitting in the wrong person's inbox (F-7).
+  /// SetNull, not Cascade, when the share row itself goes (the sharer deleted
+  /// their account): that is not a revocation, and the recipient keeps a copy.
+  viaShareId        String?             @map("via_share_id")
+  /// Who this edition was delivered *to*, when it belongs to exactly one reader.
+  ///
+  /// NULL is the ordinary case and means "carried by Nevarro for everyone": a
+  /// master-address delivery or an RSS-seeded edition, where one row genuinely
+  /// is the same publisher content for every subscriber. That is the whole
+  /// premise of `INGEST_MODE=master` and nothing about it changes here.
+  ///
+  /// **Four writers set it, and this column alone cannot tell you which.** A
+  /// raw `delivered_to_user_id IS NOT NULL` count therefore answers no question
+  /// worth asking — it sums a publisher delivery, a welcome issue, a web clip
+  /// and a direct share into one number. Discriminate with `kind` plus the
+  /// sender's domain:
+  ///
+  /// - `services/onboarding-service.ts:161` — welcome issue, one per user.
+  ///   `kind = NEWSLETTER`, sender `team+<userId>@welcome.flimsi.local`.
+  /// - `services/clips-service.ts:125` — web clip.
+  ///   `kind = WEB_CLIP`, sender `web-clips+<userId>@web-clips.flimsi.local`.
+  /// - `services/share-direct.ts:166` — direct share to a recipient.
+  ///   `kind = SHARED`, synthetic sender.
+  /// - `workers/email-ingestion-worker.js:462` — the per-source alias path.
+  ///   `kind = NEWSLETTER`, sender is a **real publisher domain**.
+  ///
+  /// Only the last means a publisher delivered an edition. The predicate for it
+  /// is `kind = NEWSLETTER AND sender.fromEmail NOT LIKE '%.flimsi.local'`.
+  /// `Subscription.deliverySource = PUBLISHER` corroborates it but is a column
+  /// of `subscriptions`, **not of this row** — reaching it costs a join, and
+  /// writing it beside `kind` as though it sat here produces a query that does
+  /// not compile.
+  ///
+  /// The per-source alias path is the one that carries risk. When a reader signs
+  /// up with their own `u-XXXX+slug@` address, the publisher mails a copy
+  /// addressed to *them* — carrying their name, their referral code, and their
+  /// unique `List-Unsubscribe` / manage-preferences link. For many ESPs
+  /// possession of that link is authority to change their subscription with the
+  /// publisher, so this is not only disclosure. Personalized copies also have
+  /// distinct content hashes, so they never dedupe: both persist.
+  ///
+  /// Authorization for an edition is otherwise "do you hold a Subscription to
+  /// its sender", which is a *self-service* boundary — anyone may subscribe to
+  /// any sender by id. This column is what stops that boundary from handing one
+  /// reader's personalized copy to another. Every read path must therefore
+  /// filter `{ OR: [{ deliveredToUserId: null }, { deliveredToUserId: userId }] }`
+  /// **inside the query** — see `services/issues-service.ts`. Recorded as F-1 in
+  /// SECURITY-REVIEW.md.
+  deliveredToUserId String?             @map("delivered_to_user_id")
+  /// A publisher variant the reader did not ask for — stored, never shown.
+  ///
+  /// Set at ingest by `services/email/muted-variants.ts` when the message matches
+  /// a rule scoped to its own sending domain. Suppression, not deletion: the row
+  /// and its stored HTML are written in full, and the three read seams (inbox in
+  /// `issues-service.ts`, the Typesense `discoverable` field, and the digest in
+  /// `digest-service.ts`) exclude it. A mistaken rule is one UPDATE away from
+  /// being undone, where a delete would have destroyed mail we cannot re-fetch.
+  ///
+  /// No index. The flag is only ever an extra predicate on queries already
+  /// scoped by sender and ordered by `receivedAt`, and muted editions are a small
+  /// minority of the table — a standalone boolean index would not be chosen.
+  mutedVariant      Boolean             @default(false) @map("muted_variant")
+  createdAt         DateTime            @default(now()) @map("created_at")
+  updatedAt         DateTime            @updatedAt @map("updated_at")
+
+  sender            NewsletterSender    @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  stackItems        StackItem[]
+  sharedBy          User?               @relation("SharedEditionSharedBy", fields: [sharedByUserId], references: [id], onDelete: SetNull)
+  deliveredTo       User?               @relation("PersonalizedEditionRecipient", fields: [deliveredToUserId], references: [id], onDelete: SetNull)
+  events            UserIssueEvent[]
+  shares            Share[]             @relation("ShareIssue")
+  viaShare          Share?              @relation("ShareDeliveredCopies", fields: [viaShareId], references: [id], onDelete: SetNull)
+  inboxPickFeedback InboxPickFeedback[]
+  highlights        Highlight[]
+  libraryItems      LibraryItem[]
+  insight           IssueInsight?
+
+  @@index([receivedAt])
+  @@index([receivedAt(sort: Desc), id(sort: Desc)], map: "newsletter_issues_received_at_id_desc_idx")
+  @@index([kind, receivedAt(sort: Desc)])
+  @@index([deliveredToUserId])
+  @@index([viaShareId])
+  /// Composite, not a bare `[bodyState]`. The only query that reads this column
+  /// as a predicate is the hydration drain ("oldest unresolved first"), and a
+  /// single-column index on a four-value enum is one the planner would usually
+  /// decline anyway. Ordered by `receivedAt` it covers the drain outright.
+  @@index([bodyState, receivedAt])
+  @@map("newsletter_issues")
+}
+
+/// One AI insight per **edition**, not per reader.
+///
+/// Under the default master ingest mode a `NewsletterIssue` is literally one
+/// global row shared by every subscriber, so a per-user insight would multiply
+/// cost by subscriber count over byte-identical input. Importance genuinely is
+/// reader-relative — but per-user ranking already exists
+/// (`services/taste/score-inbox.ts`), so the feed blends this global score with
+/// existing affinity rather than paying for a second generation.
+model IssueInsight {
+  id              String        @id @default(cuid())
+  issueId         String        @unique @map("issue_id")
+  status          InsightStatus @default(PENDING)
+  /// A short "what happened" line — the news, not the newsletter.
+  headline        String?
+  summary         String        @default("")
+  keyPoints       String[]      @default([]) @map("key_points")
+  entities        String[]      @default([])
+  actionItems     String[]      @default([]) @map("action_items")
+  category        String?
+  /// 0..10 on the wire (the product contract). Typesense wants 0..1 — divide.
+  importanceScore Int?          @map("importance_score")
+  model           String?
+  /// Bump when the prompt changes, so `WHERE prompt_version < N` finds stale rows.
+  promptVersion   Int           @default(1) @map("prompt_version")
+  /// sha256 of the exact input, so an unchanged edition never regenerates.
+  inputHash       String?       @map("input_hash")
+  attempts        Int           @default(0)
+  detail          String?
+  generatedAt     DateTime?     @map("generated_at")
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+
+  issue NewsletterIssue @relation(fields: [issueId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([importanceScore(sort: Desc)])
+  @@map("issue_insights")
+}
+
+model UserIssueEvent {
+  id             String             @id @default(cuid())
+  userId         String             @map("user_id")
+  issueId        String             @map("issue_id")
+  eventType      UserIssueEventType @map("event_type")
+  readingSeconds Int?               @map("reading_seconds")
+  occurredAt     DateTime           @map("occurred_at")
+  createdAt      DateTime           @default(now()) @map("created_at")
+  updatedAt      DateTime           @updatedAt @map("updated_at")
+
+  user  User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  issue NewsletterIssue @relation(fields: [issueId], references: [id], onDelete: Cascade)
+
+  @@index([occurredAt])
+  @@index([userId, occurredAt])
+  @@map("user_issue_events")
+}
+
+model Share {
+  id          String   @id @default(cuid())
+  issueId     String   @map("issue_id")
+  createdById String   @map("created_by_id")
+  token       String   @unique
+  expiresAt   DateTime @map("expires_at")
+  viewCount   Int      @default(0) @map("view_count")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  /// Set when the sharer kills the link. Nullable rather than a boolean so the
+  /// row records *when* revocation happened — a shared link is a capability
+  /// handed to someone else, and "when did I pull it back" is the question you
+  /// ask afterwards. Revoked rows are kept, never deleted: the token must stay
+  /// claimed so it can never be reissued, and the audit trail is the point.
+  revokedAt DateTime? @map("revoked_at")
+
+  issue     NewsletterIssue @relation("ShareIssue", fields: [issueId], references: [id], onDelete: Cascade)
+  createdBy User            @relation(fields: [createdById], references: [id], onDelete: Cascade)
+
+  /// In-app copies delivered from this link; deleted when it is revoked.
+  deliveredCopies NewsletterIssue[] @relation("ShareDeliveredCopies")
+
+  @@index([token])
+  /// Backs the owner's "what have I shared" list, newest first.
+  @@index([createdById, createdAt])
+  @@map("shares")
+}
+
+/// How widely a Stack can be seen. PRIVATE is owner-only; UNLISTED/PUBLIC are
+/// reachable by share `token` (the public browse surface arrives in a later
+/// phase — until then only PRIVATE is ever set from the UI).
+enum StackVisibility {
+  PRIVATE
+  UNLISTED
+  PUBLIC
+}
+
+/// A user-curated, ordered list of newsletters — "My AI newsletter stack",
+/// "Best investing newsletters". Personal curation today; shareable/social in
+/// later phases. `token` is minted at creation so a stack can be shared without
+/// a schema change; `itemCount`/`saveCount`/`viewCount` are denormalized for
+/// cheap grid cards and (later) social proof.
+model Stack {
+  id          String          @id @default(cuid())
+  ownerId     String          @map("owner_id")
+  title       String
+  description String?
+  coverEmoji  String?         @map("cover_emoji")
+  visibility  StackVisibility @default(PRIVATE)
+  token       String          @unique
+  itemCount   Int             @default(0) @map("item_count")
+  saveCount   Int             @default(0) @map("save_count")
+  viewCount   Int             @default(0) @map("view_count")
+  createdAt   DateTime        @default(now()) @map("created_at")
+  updatedAt   DateTime        @updatedAt @map("updated_at")
+
+  owner    User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  items    StackItem[]
+  saves    StackSave[]
+  reviews  StackReview[]
+  pinnedBy User[]        @relation("UserPinnedStack")
+
+  @@index([ownerId])
+  @@index([token])
+  @@index([visibility, saveCount])
+  @@map("stacks")
+}
+
+/// A cached, LLM-generated "what's happening" review of one Stack over one 7-day
+/// window — the trending topics its newsletters covered, a one-line narrative,
+/// and the editions both were grounded on.
+///
+/// `(stackId, windowStart)` is unique and does double duty: it's the cache key
+/// (first view of a new week generates, every later view is free) *and* the trend
+/// baseline (the previous window's row is what lets a topic read as "rising"
+/// rather than merely "present"). Owner-only — never served on a share token,
+/// because the grounding includes the owner's own subscribed editions.
+model StackReview {
+  id String @id @default(cuid())
+
+  stackId String @map("stack_id")
+
+  /// Inclusive start of the 7-day window, bucketed to a UTC Monday midnight.
+  windowStart DateTime @map("window_start")
+
+  /// `ReviewTopic[]` — label, trend, and the source indices behind each chip.
+  /// Counts are recomputed server-side from those indices, never trusted from
+  /// the model.
+  topics Json
+
+  /// The one-line summary tying the topics together.
+  narrative String
+
+  /// `ReviewCitation[]` — the editions the narrative cites, in source order.
+  citations Json
+
+  /// How many editions fed the generation. 0 means "nothing to review".
+  editionCount Int @default(0) @map("edition_count")
+
+  generatedAt DateTime @default(now()) @map("generated_at")
+
+  stack Stack @relation(fields: [stackId], references: [id], onDelete: Cascade)
+
+  @@unique([stackId, windowStart])
+  @@index([stackId])
+  @@map("stack_reviews")
+}
+
+/// A user saving/following a public stack — the social signal behind the
+/// Explore ranking and the "Saved stacks" shelf. One row per (user, stack).
+model StackSave {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  stackId   String   @map("stack_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stack Stack @relation(fields: [stackId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, stackId])
+  @@index([stackId])
+  @@map("stack_saves")
+}
+
+/// One newsletter inside a Stack. Keyed by `domain` (the stable entity-catalog
+/// key that bridges the relational sender + the discovery catalog), with the
+/// display fields denormalized so a card renders without a join and a public
+/// viewer needs no catalog access. `senderId` links to a real `NewsletterSender`
+/// when one already exists, so "Subscribe to all" can one-click it; otherwise
+/// the subscribe path materializes a sender from `domain`.
+/// What a stack row stands for. A stack was newsletters only; an EDITION row
+/// pins one specific read, so "the three pieces that explain this" is now
+/// expressible alongside "the publications I follow on it".
+enum StackItemKind {
+  NEWSLETTER
+  EDITION
+}
+
+model StackItem {
+  id          String        @id @default(cuid())
+  stackId     String        @map("stack_id")
+  kind        StackItemKind @default(NEWSLETTER)
+  domain      String
+  name        String
+  description String?
+  signupUrl   String?       @map("signup_url")
+  platform    String?
+  category    String?
+  senderId    String?       @map("sender_id")
+  /// The pinned edition, for `kind = EDITION`. `SetNull` rather than Cascade:
+  /// `title` and `url` are denormalized, so a row whose issue is gone still
+  /// reads correctly and still links out — it just stops opening in the reader.
+  issueId     String?       @map("issue_id")
+  /// The edition's subject. Denormalized because a shared stack is read by
+  /// people who cannot see the issue row at all.
+  title       String?
+  /// The publisher's canonical URL for the edition, when there is one. This is
+  /// what a public viewer gets — never a link into our stored copy, which stays
+  /// gated by the ordinary subscription rule.
+  url         String?
+  note        String?
+  position    Int           @default(0)
+  createdAt   DateTime      @default(now()) @map("created_at")
+
+  /// Row identity within a stack: the domain for a NEWSLETTER, `issue:<id>` for
+  /// an EDITION. It replaces the old `@@unique([stackId, domain])`, which could
+  /// not survive editions — several editions of one publication share a domain,
+  /// so that constraint would reject the second one.
+  itemKey String @map("item_key")
+
+  stack  Stack             @relation(fields: [stackId], references: [id], onDelete: Cascade)
+  sender NewsletterSender? @relation(fields: [senderId], references: [id], onDelete: SetNull)
+  issue  NewsletterIssue?  @relation(fields: [issueId], references: [id], onDelete: SetNull)
+
+  @@unique([stackId, itemKey])
+  @@index([stackId])
+  @@index([issueId])
+  @@map("stack_items")
+}
+
+model RecommendationDismissal {
+  id          String   @id @default(cuid())
+  userId      String   @map("user_id")
+  senderId    String   @map("sender_id")
+  dismissedAt DateTime @default(now()) @map("dismissed_at")
+
+  user   User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sender NewsletterSender @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, senderId])
+  @@map("recommendation_dismissals")
+}
+
+/// How the daily digest chooses its moment. See `UserDigestPreference.dailyMode`.
+enum DigestDailyMode {
+  /// The reader's chosen `sendHour`/`sendMinute` slot.
+  FIXED
+  /// As soon as the day's expected editions have arrived, or at the deadline.
+  WHEN_READY
+}
+
+model UserDigestPreference {
+  id                     String    @id @default(cuid())
+  userId                 String    @unique @map("user_id")
+  enabled                Boolean   @default(true)
+  sendHour               Int       @default(8) @map("send_hour")
+  sendMinute             Int       @default(0) @map("send_minute")
+  timezone               String    @default("UTC")
+  daysOfWeek             Int[]     @default([1, 2, 3, 4, 5]) @map("days_of_week")
+  topFiveOnly            Boolean   @default(true) @map("top_five_only")
+  includeReadingTime     Boolean   @default(true) @map("include_reading_time")
+  includeRecommendations Boolean   @default(true) @map("include_recommendations")
+  /// When the last digest was actually queued for this user. The idempotency
+  /// key for the send job: a digest is due when the most recent scheduled slot
+  /// is later than this. Without it a worker restart, a redeploy, or simply the
+  /// cron firing twice inside the same minute would send the same digest again.
+  lastSentAt             DateTime? @map("last_sent_at")
+
+  /// How the *daily* digest picks its moment.
+  ///
+  /// `FIXED` is the original behaviour: the `sendHour`/`sendMinute` slot above.
+  /// `WHEN_READY` fires as soon as the day's expected editions have landed, or
+  /// at the deadline below, whichever comes first.
+  ///
+  /// **Defaults to FIXED, and existing rows stay FIXED.** A reader who chose
+  /// "08:00, my time" chose it; moving them to a different moment because the
+  /// feature exists is changing the delivery time of live mail without being
+  /// asked. Flipping the default is a product decision, not a migration detail.
+  dailyMode DigestDailyMode @default(FIXED) @map("daily_mode")
+
+  /// The `WHEN_READY` backstop — fires whether or not the day's mail arrived.
+  ///
+  /// Deliberately **separate columns** rather than reusing
+  /// `sendHour`/`sendMinute`. Those three are projected into the weekly
+  /// saved-issues schedule by `savedWeeklySchedule`, so writing a deadline into
+  /// them would silently move the weekly email as well — the exact coupling the
+  /// comment on `savedWeeklyEnabled` warns about. The weekly keeps reading
+  /// `sendHour`/`sendMinute`/`timezone` and is unaffected by anything here.
+  ///
+  /// `timezone` *is* shared, and that is intended: one clock to reason about,
+  /// one class of timezone bug. It is read, never written, by the daily path.
+  dailyDeadlineHour   Int @default(22) @map("daily_deadline_hour")
+  dailyDeadlineMinute Int @default(30) @map("daily_deadline_minute")
+
+  /// The weekly "what you saved" email — a **separate send** from the daily
+  /// digest above, carrying only the editions the reader saved in the last
+  /// seven days.
+  ///
+  /// It lives on this row rather than in its own table because it is the same
+  /// kind of thing (an outbound scheduled email the reader controls) and it
+  /// deliberately reuses `sendHour`/`sendMinute`/`timezone` — a reader who set
+  /// "08:00, my time" once should not have to set it again, and one clock to
+  /// reason about means one class of timezone bug instead of two.
+  ///
+  /// Off by default: an email nobody asked for is spam, and a reader who has
+  /// never saved anything would get an empty one.
+  savedWeeklyEnabled    Boolean   @default(false) @map("saved_weekly_enabled")
+  /// Day of week (0 = Sunday) the saved-issues email goes out.
+  savedWeeklyDay        Int       @default(0) @map("saved_weekly_day")
+  /// Independent idempotency watermark. Sharing `lastSentAt` with the daily
+  /// digest would make whichever email sent first suppress the other.
+  savedWeeklyLastSentAt DateTime? @map("saved_weekly_last_sent_at")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_digest_preferences")
+}
+
+model PushToken {
+  id        String       @id @default(cuid())
+  userId    String       @map("user_id")
+  token     String       @unique
+  platform  PushPlatform
+  createdAt DateTime     @default(now()) @map("created_at")
+  updatedAt DateTime     @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("push_tokens")
+}
+
+model UserNotificationPreference {
+  id                String   @id @default(cuid())
+  userId            String   @unique @map("user_id")
+  notifyOnNewIssues Boolean  @default(false) @map("notify_on_new_issues")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_notification_preferences")
+}
+
+/// A browser Web Push subscription (one per browser/profile per user). Stores the
+/// push-service endpoint and the client public keys returned by
+/// `pushManager.subscribe`. Sends are VAPID-authenticated; `p256dh`/`auth` are
+/// kept for future encrypted payloads (current sends are payload-less "tickles").
+model WebPushSubscription {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("web_push_subscriptions")
+}
+
+model RawInboundEmail {
+  id               String    @id @default(cuid())
+  receivedAt       DateTime  @map("received_at")
+  rawPayload       Json      @map("raw_payload")
+  processedAt      DateTime? @map("processed_at")
+  classification   String?
+  detectionScore   Int?      @map("detection_score")
+  detectionSignals Json?     @map("detection_signals")
+  /// Which inbound provider delivered this: postmark | mailgun | ses | cloudflare.
+  provider         String?
+  /// The SMTP envelope recipient (RCPT TO). Unlike the `To:` header — which
+  /// ESPs rewrite and list mail sets to the list — this is who the message was
+  /// actually delivered to, and therefore the only reliable routing key.
+  deliveredTo      String?   @map("delivered_to")
+  /// The subscription an ingest alias resolved to, when one did. Turns a raw
+  /// payload into "this edition belongs to this user's subscription to this
+  /// source" without re-deriving it later.
+  subscriptionId   String?   @map("subscription_id")
+  /// Sender-authentication outcome: pass | suspect | fail. A `fail` is stored
+  /// (auditable) but never ingested.
+  authVerdict      String?   @map("auth_verdict")
+  /// The account the recipient address resolved to, when one did. Attribution
+  /// only, and no FK for the same reason `subscriptionId` has none: an audit
+  /// trail has to outlive the thing it points at.
+  accountId        String?   @map("account_id")
+  /// Idempotency key — `sha256(provider | Message-ID | envelope recipient)`,
+  /// null when the message carries no usable Message-ID.
+  ///
+  /// The recipient is in the key on purpose. A message BCC'd to two Nevarro
+  /// addresses arrives as two webhook posts sharing one Message-ID, and a key
+  /// of provider+id alone would silently drop the second — one reader loses
+  /// their delivery. Provider+id+recipient is exactly the grain of "this
+  /// provider delivered this message to this address", which is what a retry
+  /// repeats and a fan-out does not.
+  ///
+  /// Nullable-unique: Postgres treats NULLs as distinct, so the many rows with
+  /// no Message-ID (`.eml` imports, providers that drop it) never collide.
+  messageKey       String?   @unique @map("message_key")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  @@index([receivedAt])
+  @@index([subscriptionId])
+  @@index([accountId])
+  @@map("raw_inbound_emails")
+}
+
+/// Outbound delivery telemetry — one row per Postmark webhook event
+/// (delivery, bounce, spam complaint, open, click). Append-only.
+model EmailEvent {
+  id         String         @id @default(cuid())
+  type       EmailEventType
+  recipient  String
+  messageId  String?        @map("message_id")
+  metadata   Json?
+  occurredAt DateTime       @map("occurred_at")
+  createdAt  DateTime       @default(now()) @map("created_at")
+
+  @@index([recipient])
+  @@index([messageId])
+  @@index([type])
+  @@map("email_events")
+}
+
+/// Do-not-send list. The send path checks this before handing a message
+/// to the transport; hard bounces, spam complaints, and unsubscribes add
+/// rows. `email` is stored normalized (trimmed + lowercased).
+model EmailSuppression {
+  id        String                 @id @default(cuid())
+  email     String                 @unique
+  reason    EmailSuppressionReason
+  detail    String?
+  createdAt DateTime               @default(now()) @map("created_at")
+  updatedAt DateTime               @updatedAt @map("updated_at")
+
+  @@map("email_suppressions")
+}
+
+model EditorialPick {
+  id          String   @id @default(cuid())
+  senderId    String   @map("sender_id")
+  createdById String   @map("created_by_id")
+  blurb       String
+  isActive    Boolean  @default(true) @map("is_active")
+  position    Int      @default(0)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  sender    NewsletterSender @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  createdBy User             @relation("EditorialPickCreatedBy", fields: [createdById], references: [id], onDelete: Cascade)
+
+  @@index([isActive, position])
+  @@map("editorial_picks")
+}
+
+model RecommendationFeedback {
+  id        String               @id @default(cuid())
+  userId    String               @map("user_id")
+  senderId  String               @map("sender_id")
+  signal    RecommendationSignal
+  createdAt DateTime             @default(now()) @map("created_at")
+
+  user   User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sender NewsletterSender @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, senderId])
+  @@index([userId, signal])
+  @@map("recommendation_feedback")
+}
+
+/// Product feedback / suggestions a user submits to the developers from the
+/// in-app Feedback dialog. `handled` is an admin triage flag so the admin
+/// review list is a queue, not an ever-growing wall.
+///
+/// `status` + `reply` are the user-visible half: the submitter reads them back
+/// in Settings → Feedback, which is what makes this a loop rather than a
+/// suggestion box. Keep the two independent — triaging something privately
+/// shouldn't announce a decision the user hasn't been told about.
+/// A publisher asking us to correct or remove their newsletter's directory page.
+///
+/// Deliberately has NO user relation. The person filling this in is a publisher
+/// who has just found a page about their business and has no account — making
+/// them sign up in order to object would make the opt-out theatre. That means
+/// every field here is attacker-supplied, so the route is rate-limited by IP and
+/// the row is a record of a claim, not a verified fact.
+///
+/// Actioning a REMOVAL is a code change, not a database flag: the publication is
+/// moved to OPT_OUT in packages/catalog/src/editorial.ts, which drops it from
+/// the catalog, the directory and the sitemap on the next build. See
+/// docs/PUBLISHER-REQUESTS.md.
+model PublisherRequest {
+  id          String               @id @default(cuid())
+  /// Catalog slug the page linked from. Not a foreign key — the catalog is a
+  /// build-time package, not a table.
+  publication String
+  kind        PublisherRequestKind
+  /// Reply address. Never displayed publicly.
+  email       String
+  message     String
+  handled     Boolean              @default(false)
+  createdAt   DateTime             @default(now()) @map("created_at")
+
+  @@index([handled, createdAt])
+  @@index([publication])
+  @@map("publisher_requests")
+}
+
+enum PublisherRequestKind {
+  CORRECTION
+  REMOVAL
+}
+
+model ProductFeedback {
+  id        String           @id @default(cuid())
+  userId    String           @map("user_id")
+  category  FeedbackCategory
+  message   String
+  handled   Boolean          @default(false)
+  status    FeedbackStatus   @default(RECEIVED)
+  reply     String?
+  repliedAt DateTime?        @map("replied_at")
+  createdAt DateTime         @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([handled, createdAt])
+  @@index([userId, createdAt])
+  @@map("product_feedback")
+}
+
+/// One row tracking the current CF matrix: which sender ids occupy which
+/// dimensions of the embedding, and the dimension size itself. Rebuilt
+/// nightly by the `rebuild-cf-matrix` worker.
+model CfMatrixState {
+  id             Int      @id @default(1)
+  version        Int      @default(0)
+  dimension      Int      @default(0)
+  senderIdsByIdx Json     @map("sender_ids_by_idx")
+  builtAt        DateTime @default(now()) @map("built_at")
+
+  @@map("cf_matrix_state")
+}
+
+/// Per-user embedding into the current CF matrix. Stale rows
+/// (matrix_version < cf_matrix_state.version) are ignored at query time.
+model UserInteractionVector {
+  userId        String                     @id @map("user_id")
+  matrixVersion Int                        @map("matrix_version")
+  vector        Unsupported("vector(512)")
+  updatedAt     DateTime                   @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([matrixVersion])
+  @@map("user_interaction_vectors")
+}
+
+model AlternativeSwapEvent {
+  id           String             @id @default(cuid())
+  userId       String             @map("user_id")
+  fromSenderId String             @map("from_sender_id")
+  toSenderId   String?            @map("to_sender_id")
+  outcome      AlternativeOutcome
+  createdAt    DateTime           @default(now()) @map("created_at")
+
+  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fromSender NewsletterSender  @relation("AlternativeSwapFrom", fields: [fromSenderId], references: [id], onDelete: Cascade)
+  toSender   NewsletterSender? @relation("AlternativeSwapTo", fields: [toSenderId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([fromSenderId, outcome])
+  @@map("alternative_swap_events")
+}
+
+enum InboxPickVerdict {
+  UP
+  DOWN
+  DISMISS
+}
+
+/// Per-user feedback on the inbox "Top pick" agent. UP/DOWN teach sender
+/// taste; DISMISS hides that issue from future picks. One row per
+/// (user, issue) — the latest verdict wins.
+model InboxPickFeedback {
+  id        String           @id @default(cuid())
+  userId    String           @map("user_id")
+  issueId   String           @map("issue_id")
+  verdict   InboxPickVerdict
+  createdAt DateTime         @default(now()) @map("created_at")
+  updatedAt DateTime         @updatedAt @map("updated_at")
+
+  user  User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  issue NewsletterIssue @relation(fields: [issueId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, issueId])
+  @@index([userId])
+  @@map("inbox_pick_feedback")
+}
+
+/// Pre-launch email capture from the marketing waitlist page. Public and
+/// unauthenticated — one row per email (normalized to lowercase in the route
+/// Where a signup came from. One row per account, written at registration.
+///
+/// A separate table rather than columns on `User`, for three reasons. It keeps a
+/// marketing blob off a row that is read on every authenticated request; it can
+/// grow a field without migrating `users`; and it carries the `userId` FK that
+/// `WaitlistEntry` conspicuously lacks — which is exactly why waitlist
+/// attribution cannot be joined to a conversion today.
+///
+/// `landingPath` is stored with capability tokens already redacted and the query
+/// string removed. Both happen client-side in `apps/web/src/lib/attribution.ts`
+/// and again in `registerUser`, because a value from a client is a claim rather
+/// than a guarantee. A share link is a credential: `/s/<token>` renders a full
+/// edition to whoever holds it, so a landing path is a real route by which a live
+/// token could reach this table. It must not.
+///
+/// `referrerHost` is a host, never a full URL. The host is the whole signal —
+/// google.com vs t.co vs absent-meaning-direct — and the path belongs to someone
+/// else's site.
+///
+/// Note what is NOT here: no IP, no user agent, no full referrer, no landing
+/// query string. Attribution answers "which channel", and none of those are
+/// needed to answer it.
+model SignupAttribution {
+  id     String @id @default(cuid())
+  userId String @unique @map("user_id")
+
+  /// First path of the visit, token-redacted and query-stripped. Null when the
+  /// client could not capture it (blocked storage, or a non-web client).
+  landingPath  String? @map("landing_path")
+  /// Host of `document.referrer`. Null means direct — which is a real answer,
+  /// not a missing one.
+  referrerHost String? @map("referrer_host")
+
+  utmSource   String? @map("utm_source")
+  utmMedium   String? @map("utm_medium")
+  utmCampaign String? @map("utm_campaign")
+  utmContent  String? @map("utm_content")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  /// The weekly report groups by channel over a date window.
+  @@index([createdAt])
+  @@index([referrerHost])
+  @@map("signup_attribution")
+}
+
+/// so uniqueness is case-insensitive). `source` records the utm_source at
+/// first submit; a repeat submit is idempotent and never overwrites it.
+model WaitlistEntry {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  source    String?
+  // UTM attribution captured off the landing URL (utm_source/medium/campaign/
+  // content). Free-form JSON so new params don't need a migration.
+  metadata  Json?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("waitlist_entries")
+}
+
+/// One row per paid subscription a user cancels through Nevarro. Powers the
+/// cumulative "Total saved by cancelling" stat (Task 6.3). `monthlyPriceCents`
+/// snapshots the sub's effective monthly cost at cancel time (cents, matching
+/// the rest of the money domain — `NewsletterSender.costCents` /
+/// `Subscription.costCentsOverride`), so the running total survives later price
+/// changes. Written idempotently per (userId, senderId) so re-firing the
+/// unsubscribe cascade never double-counts.
+model UserSaving {
+  id                String   @id @default(cuid())
+  userId            String   @map("user_id")
+  senderId          String   @map("sender_id")
+  monthlyPriceCents Int      @map("monthly_price_cents")
+  cancelledAt       DateTime @default(now()) @map("cancelled_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, senderId])
+  @@index([userId])
+  @@map("user_savings")
+}
+
+/// Which corpus grounds an Ask conversation's answers.
+enum AskMode {
+  THIS_ISSUE
+  LIBRARY
+  DISCOVER
+}
+
+enum AskMessageRole {
+  USER
+  ASSISTANT
+}
+
+/// A saved Ask conversation. `mode` fixes which corpus grounds the answers.
+/// `boundIssueId` is the `NewsletterIssue` a THIS_ISSUE chat is pinned to — a
+/// plain id, not an FK, so the conversation survives the issue being pruned.
+model AskConversation {
+  id           String   @id @default(cuid())
+  userId       String   @map("user_id")
+  mode         AskMode
+  boundIssueId String?  @map("bound_issue_id")
+  /// Short label derived from the first question; null until the first turn.
+  title        String?
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  user     User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages AskMessage[]
+
+  @@index([userId, updatedAt(sort: Desc)])
+  @@map("ask_conversations")
+}
+
+/// One turn in an Ask conversation. Assistant turns carry `citations` — the
+/// structured `Citation[]` (issueId / subject / sender / snippet) the answer
+/// drew from — as JSON so the shape can evolve without a migration.
+model AskMessage {
+  id             String         @id @default(cuid())
+  conversationId String         @map("conversation_id")
+  role           AskMessageRole
+  content        String         @db.Text
+  citations      Json?
+  createdAt      DateTime       @default(now()) @map("created_at")
+
+  conversation AskConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+  @@map("ask_messages")
+}
+
+/// A reader highlight: a span of an issue's body a user marked. Anchored by
+/// character offsets into the rendered body's text content (`startOffset` ..
+/// `endOffset`), with the selected `text` kept for display and as a sanity
+/// check. Private per user; removed when the user or the issue is deleted.
+/**
+ * An edition the reader deliberately kept.
+ * This is the durable half of "saved". A `SAVED` event is *not* durable:
+ * `deriveState` returns the newest lifecycle event, so archiving or snoozing a
+ * saved edition silently un-saves it, and Library's "Saved" shelf is a
+ * projection of that same transient state. Keeping is a separate, explicit act
+ * that survives every later event — which is what makes "move to library" mean
+ * something rather than being a no-op on an edition Library already contains.
+ * A row, not a boolean on `NewsletterIssue`: an edition is one row shared by
+ * every reader who receives it, so a column would broadcast one reader's
+ * decision to all of them. Same reasoning as `User.pinnedStackId`.
+ */
+model LibraryItem {
+  id      String   @id @default(cuid())
+  userId  String   @map("user_id")
+  issueId String   @map("issue_id")
+  addedAt DateTime @default(now()) @map("added_at")
+
+  user  User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  issue NewsletterIssue @relation(fields: [issueId], references: [id], onDelete: Cascade)
+
+  // Keeping something twice is the same as keeping it once.
+  @@unique([userId, issueId])
+  @@index([userId, addedAt])
+  @@map("library_items")
+}
+
+/// Retained, no longer written. The reader highlight feature was removed from
+/// the product (UI, routes, client and hooks all deleted); this model and its
+/// `highlights` table are kept **deliberately** so the highlights readers
+/// already saved are not destroyed by the removal. Nothing in `src/` reads or
+/// writes it. Dropping the table is a separate, explicit decision — leaving the
+/// model in place is also what keeps `prisma migrate diff` from generating a
+/// `DROP TABLE` the next time someone runs it.
+model Highlight {
+  id          String   @id @default(cuid())
+  userId      String   @map("user_id")
+  issueId     String   @map("issue_id")
+  startOffset Int      @map("start_offset")
+  endOffset   Int      @map("end_offset")
+  text        String   @db.Text
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  user  User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  issue NewsletterIssue @relation(fields: [issueId], references: [id], onDelete: Cascade)
+
+  @@index([userId, issueId])
+  @@map("highlights")
+}
+
+/// What kind of thing Ask remembered about a reader. Bounded on purpose: an
+/// open vocabulary makes the extractor's output unvalidatable and the list the
+/// reader sees in Settings unreadable.
+enum AskMemoryKind {
+  /// Their work, field, role, or situation.
+  CONTEXT
+  /// A topic they return to, stated as their own interest.
+  INTEREST
+  /// How they want answers shaped — length, tone, what to skip.
+  PREFERENCE
+}
+
+/// A durable fact Ask learned about a reader, distilled from that reader's own
+/// turns. Never grounding for an answer: this is context for *how* to answer,
+/// it carries no citation index, and the prompt tells the model never to cite
+/// it. The reader can see and delete every row from Settings.
+model AskMemory {
+  id                   String        @id @default(cuid())
+  userId               String        @map("user_id")
+  kind                 AskMemoryKind
+  /// A stable slug the extractor is constrained to, so a restatement updates a
+  /// row rather than growing a pile of near-duplicates — that is what the
+  /// unique constraint is for. Internal; never serialized to a client.
+  key                  String
+  /// The fact, third person about the reader, plain text.
+  value                String        @db.Text
+  /// The conversation it came from. A plain id, not an FK — same reasoning as
+  /// `AskConversation.boundIssueId`: clearing chat history must not silently
+  /// erase what Ask learned, because those are different user intents.
+  sourceConversationId String?       @map("source_conversation_id")
+  /// Bumped when a later turn restates the fact. Ages out the ones that never recur.
+  confirmCount         Int           @default(1) @map("confirm_count")
+  createdAt            DateTime      @default(now()) @map("created_at")
+  /// Last write or re-confirmation. Drives recency ordering and the prune.
+  updatedAt            DateTime      @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, key])
+  @@index([userId, updatedAt(sort: Desc)])
+  @@map("ask_memories")
+}
+
+/// How someone proved they control a domain. Both prove CONTROL; neither is a
+/// form submission, a social login, or the word "mine".
+enum PublisherClaimMethod {
+  DNS_TXT
+  EMAIL
+}
+
+enum PublisherClaimStatus {
+  PENDING
+  VERIFIED
+  REVOKED
+}
+
+/// Proof that someone controls a DOMAIN.
+///
+/// THE CRITICAL DESIGN DECISION IS WHAT IS ABSENT: there is no `publication`
+/// column, and no request field names one.
+///
+/// The obvious shape — claim(publication, domain) — is the vulnerability. An
+/// attacker sends `{publication: 'stratechery', domain: 'attacker.com'}`, puts
+/// the token on a domain they really do control, verifies honestly, and now holds
+/// a claim over someone else's page. Defending that needs the server to know
+/// which domain belongs to `stratechery`, and this API deliberately does not
+/// carry the catalog — it is a build-time package, not a table.
+///
+/// So the claim is over the domain alone. Proving `attacker.com` yields authority
+/// over `attacker.com` and nothing else. The mapping from a publication to its
+/// domain happens where the catalog actually lives, and a page is claimed only
+/// when a VERIFIED claim exists for that publication's own domain. "Person A
+/// cannot claim publication B's page" stops being a check somebody has to
+/// remember and becomes a thing with nowhere to be expressed.
+model PublisherDomainClaim {
+  id     String @id @default(cuid())
+  /// Registrable domain, lowercased, no scheme or path. The unit of authority.
+  domain String
+  /// Secret issued by us and never derived from anything the claimant sent.
+  token  String @unique
+
+  method PublisherClaimMethod
+  status PublisherClaimStatus @default(PENDING)
+
+  /// Where to reply. Never displayed publicly.
+  claimantEmail String    @map("claimant_email")
+  verifiedAt    DateTime? @map("verified_at")
+  /// Set on revocation. Authorization reads STATUS live, so this is a record
+  /// rather than the mechanism — nothing caches a claim into a session.
+  revokedAt     DateTime? @map("revoked_at")
+  /// A PENDING claim is only good for so long; an unbounded one is a token
+  /// sitting around waiting for the domain to change hands.
+  expiresAt     DateTime  @map("expires_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  events PublisherClaimEvent[]
+
+  /// "Is this domain claimed right now" is the authorization question.
+  @@index([domain, status])
+  @@index([status, createdAt])
+  @@map("publisher_domain_claims")
+}
+
+/// Who changed what, and when. R2 requires it, and a correction that silently
+/// reverts is worse than never offering one — this is the record that makes a
+/// revert visible.
+model PublisherClaimEvent {
+  id      String               @id @default(cuid())
+  claimId String               @map("claim_id")
+  claim   PublisherDomainClaim @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  /// ISSUED | VERIFIED | VERIFICATION_FAILED | REVOKED
+  action  String
+  /// The email that acted, or `system`. Never a display name.
+  actor   String
+  /// Free text: the failure reason, the admin note. Never the token.
+  detail  String?
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([claimId, createdAt])
+  @@map("publisher_claim_events")
+}

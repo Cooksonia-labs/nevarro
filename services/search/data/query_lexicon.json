@@ -1,0 +1,146 @@
+[
+  {
+    "key": "maga",
+    "meaning": "Make America Great Again — the US conservative political movement",
+    "terms": ["trump", "republican", "conservative", "election", "politics", "washington"],
+    "categories": ["politics", "news"]
+  },
+  {
+    "key": "make america great again",
+    "meaning": "The slogan the MAGA movement is named for",
+    "terms": ["trump", "republican", "conservative", "election", "politics"],
+    "categories": ["politics", "news"]
+  },
+  {
+    "key": "trump",
+    "meaning": "Donald Trump — US president and political figure",
+    "terms": ["politics", "election", "president", "washington", "congress"],
+    "categories": ["politics", "news"]
+  },
+  {
+    "key": "roe v wade",
+    "meaning": "The overturned US abortion-rights ruling",
+    "terms": ["abortion", "supreme", "court", "politics", "law"],
+    "categories": ["politics", "news"]
+  },
+  {
+    "key": "supreme court",
+    "meaning": "The highest US federal court",
+    "terms": ["law", "judiciary", "politics", "justice", "ruling"],
+    "categories": ["politics", "news"]
+  },
+  {
+    "key": "supreme",
+    "meaning": "Supreme — the skate and streetwear label",
+    "terms": ["streetwear", "fashion", "skate", "style", "clothing"],
+    "categories": ["fashion"]
+  },
+  {
+    "key": "jordans",
+    "meaning": "Air Jordan basketball sneakers by Nike",
+    "terms": ["sneakers", "shoes", "streetwear", "footwear", "fashion", "style"],
+    "categories": ["fashion"]
+  },
+  {
+    "key": "air jordan",
+    "meaning": "The Nike Air Jordan sneaker line",
+    "terms": ["sneakers", "shoes", "streetwear", "basketball", "fashion"],
+    "categories": ["fashion"]
+  },
+  {
+    "key": "sneakers",
+    "meaning": "Athletic and fashion footwear",
+    "terms": ["shoes", "streetwear", "fashion", "style", "footwear", "clothing"],
+    "categories": ["fashion"]
+  },
+  {
+    "key": "sneakerhead",
+    "meaning": "A sneaker collector; the sneaker-collecting subculture",
+    "terms": ["sneakers", "shoes", "streetwear", "fashion", "style"],
+    "categories": ["fashion"]
+  },
+  {
+    "key": "yeezy",
+    "meaning": "The Yeezy sneaker and apparel line",
+    "terms": ["sneakers", "shoes", "streetwear", "fashion", "style"],
+    "categories": ["fashion"]
+  },
+  {
+    "key": "nike",
+    "meaning": "Nike — athletic footwear and apparel brand",
+    "terms": ["sneakers", "shoes", "streetwear", "fashion", "apparel"],
+    "categories": ["fashion"]
+  },
+  {
+    "key": "chatgpt",
+    "meaning": "OpenAI's conversational AI assistant",
+    "terms": ["openai", "llm", "models", "machine", "learning", "chatbot"],
+    "categories": ["ai"]
+  },
+  {
+    "key": "gpt",
+    "meaning": "The GPT family of large language models",
+    "terms": ["openai", "llm", "models", "machine", "learning"],
+    "categories": ["ai"]
+  },
+  {
+    "key": "nvidia",
+    "meaning": "Nvidia — the GPU and AI-accelerator maker",
+    "terms": ["semiconductors", "chips", "hardware", "gpu", "stocks"],
+    "categories": ["tech", "finance"]
+  },
+  {
+    "key": "ozempic",
+    "meaning": "A GLP-1 drug prescribed for diabetes and weight loss",
+    "terms": ["health", "medicine", "pharma", "drugs", "weight"],
+    "categories": ["health"]
+  },
+  {
+    "key": "michelin",
+    "meaning": "The Michelin restaurant guide and its stars",
+    "terms": ["restaurants", "dining", "food", "cooking", "chefs"],
+    "categories": ["food"]
+  },
+  {
+    "key": "taylor swift",
+    "meaning": "Taylor Swift — pop musician",
+    "terms": ["music", "pop", "celebrity", "culture", "entertainment"],
+    "categories": ["music", "culture"]
+  },
+  {
+    "key": "kpop",
+    "meaning": "Korean pop music",
+    "terms": ["music", "pop", "korean", "culture", "entertainment"],
+    "categories": ["music", "culture"]
+  },
+  {
+    "key": "f1",
+    "meaning": "Formula 1 motor racing",
+    "terms": ["formula", "motorsport", "racing", "grand", "prix"],
+    "categories": ["sports"]
+  },
+  {
+    "key": "nba",
+    "meaning": "The National Basketball Association",
+    "terms": ["basketball", "league", "hoops"],
+    "categories": ["sports"]
+  },
+  {
+    "key": "nfl",
+    "meaning": "The National Football League",
+    "terms": ["football", "league", "gridiron"],
+    "categories": ["sports"]
+  },
+  {
+    "key": "soccer",
+    "meaning": "Association football",
+    "terms": ["football", "premier", "league", "fifa"],
+    "categories": ["sports"]
+  },
+  {
+    "key": "roblox",
+    "meaning": "The Roblox online game platform",
+    "terms": ["gaming", "games", "video", "developers"],
+    "categories": ["gaming"]
+  }
+]

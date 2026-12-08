@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Apply the saved theme before first paint so the app never flashes the
+      // wrong theme (and doesn't "flip" when a toggle mounts later). Mirrors
+      // src/lib/theme.ts: an absent/unknown key means "follow the OS".
+      //
+      // Reads BOTH names. Storage was renamed `flimsi:*` -> `nevarro:*`, and
+      // the sweep that does it lives in a module (lib/storage-namespace.ts)
+      // that has not been fetched yet when this runs — this executes while the
+      // HTML is still parsing, which is the entire reason it exists. So on a
+      // returning reader's first load after the rename, the only value present
+      // is still the legacy one. Without the fallback they get one flash of the
+      // wrong theme, which is precisely the bug this script was written to
+      // prevent. It deliberately does not write anything back; the sweep runs a
+      // moment later and owns the move.
+      (function () {
+        try {
+          var v = localStorage.getItem('nevarro:theme') || localStorage.getItem('flimsi:theme');
+          var dark =
+            v === 'dark' ||
+            (v !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', dark);
+          // Same reason this script exists at all: without it the first paint
+          // uses the OS scheme for the scrollbar and canvas, so a reader who
+          // pinned light on a dark OS gets a dark flash around a light page.
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <!--
+      Warm the two cross-origin services before anything asks for them.
+
+      `api.` and `search.` are deliberately DNS-only on Cloudflare (docs/DEPLOY.md
+      pins trustProxy to exactly one hop), so there is no edge terminating TLS
+      near the reader — the first request to either pays a full DNS + TCP + TLS
+      handshake against the origin. On discovery that lands on the first
+      keystroke, in front of a search the user is already waiting for.
+
+      Safe to interpolate: `vite.config.ts` lists both as REQUIRED_IN_PROD and
+      fails the build when either is missing, so these can never ship as literal
+      placeholders. `crossorigin` is required — the app fetches both with
+      `credentials: 'include'`, and a preconnect opened in anonymous mode is a
+      different connection that the credentialed request cannot reuse.
+    -->
+    <link rel="preconnect" href="%VITE_API_URL%" crossorigin />
+    <link rel="preconnect" href="%VITE_SEARCH_URL%" crossorigin />
+    <!-- Safari can't use SVG favicons — the .ico is what its tab icon loads. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#0061FF" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0061FF" />
+    <!-- Default description; public routes overwrite it per page (lib/page-meta.ts).
+         Kept byte-identical to that file's DEFAULT_DESCRIPTION and to the copy in
+         scripts/assert-prerendered.mjs — the pre-render gate compares against this
+         exact string to catch a page whose meta never resolved, so a mismatch
+         doesn't fail, it just stops the gate from being able to fail. -->
+    <meta
+      name="description"
+      content="A newsletter reader and discovery app. Find newsletters you'll actually read, keep them in one place, and read them without the rest of your inbox."
+    />
+    <meta property="og:title" content="Nevarro" />
+    <meta
+      property="og:description"
+      content="A newsletter reader and discovery app. Find newsletters you'll actually read, keep them in one place, and read them without the rest of your inbox."
+    />
+    <!-- og:image and og:url must be ABSOLUTE — the Open Graph spec requires it, and
+         Slack / LinkedIn / iMessage silently render no preview image for a relative
+         path. These two are site-level defaults: page-meta.ts overwrites og:title,
+         og:description and the canonical per public route, but deliberately never
+         touches og:image or og:url, so nothing here fights it. -->
+    <meta property="og:image" content="https://nevarroapp.com/og-image.png" />
+    <meta property="og:url" content="https://nevarroapp.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nevarro" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Nevarro</title>
+    <!-- Product analytics are opt-in per deployment: PostHog loads from
+         src/lib/analytics.ts only when the build sets VITE_POSTHOG_KEY. Nothing
+         is hard-coded here, so a self-hosted copy reports to no one. -->
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,109 @@
+/*
+ * Reading-only theme overrides. Applied to a wrapper element via
+ * `data-reader-theme="<name>"`. Each override resets the same CSS
+ * variables the brand tokens use, so prose, chrome, and rail all
+ * pick up the new palette without per-component changes.
+ *
+ * Light + dark are the app defaults (see :root and html.dark in
+ * index.css) — only the three reading-specific themes live here.
+ */
+
+[data-reader-theme='light'] {
+  --n-50: #f8fafc;
+  --n-100: #f1f5f9;
+  --n-150: #eaeff5;
+  --n-200: #e2e8f0;
+  --n-300: #cbd5e1;
+  --n-400: #94a3b8;
+  --n-500: #64748b;
+  --n-600: #475569;
+  --n-700: #334155;
+  --n-800: #1e293b;
+  --n-900: #111e30;
+  --n-950: #0b1220;
+  --accent: #0052d9;
+  --prose-rule: #e2e8f0;
+  --prose-muted: #475569;
+  --prose-quote: #334155;
+  --prose-code-bg: #f1f5f9;
+}
+
+[data-reader-theme='dark'] {
+  --n-50: #0b1220;
+  --n-100: #101a2a;
+  --n-150: #16202f;
+  --n-200: #1e293b;
+  --n-300: #334155;
+  --n-400: #475569;
+  --n-500: #64748b;
+  --n-600: #94a3b8;
+  --n-700: #cbd5e1;
+  --n-800: #e2e8f0;
+  --n-900: #f1f5f9;
+  --n-950: #f8fafc;
+  --accent: #6ea8ff;
+  --prose-rule: #1e293b;
+  --prose-muted: #94a3b8;
+  --prose-quote: #cbd5e1;
+  --prose-code-bg: #17140f;
+}
+
+[data-reader-theme='sepia'] {
+  --n-50: #f5ecd9;
+  --n-100: #efe4c8;
+  --n-150: #e5d6b1;
+  --n-200: #d8c69a;
+  --n-300: #b9a577;
+  --n-400: #927e54;
+  --n-500: #6e5a3a;
+  --n-600: #534327;
+  --n-700: #3d3119;
+  --n-800: #2a2110;
+  --n-900: #1a1408;
+  --n-950: #0f0a04;
+  --accent: #6b3a1f;
+  --prose-rule: #d8c69a;
+  --prose-muted: #6e5a3a;
+  --prose-quote: #3d3119;
+  --prose-code-bg: #efe4c8;
+}
+
+[data-reader-theme='high-contrast'] {
+  --n-50: #ffffff;
+  --n-100: #f5f5f5;
+  --n-150: #ececec;
+  --n-200: #d4d4d4;
+  --n-300: #a8a8a8;
+  --n-400: #808080;
+  --n-500: #525252;
+  --n-600: #303030;
+  --n-700: #1a1a1a;
+  --n-800: #0a0a0a;
+  --n-900: #000000;
+  --n-950: #000000;
+  --accent: #0036b1;
+  --prose-rule: #000000;
+  --prose-muted: #303030;
+  --prose-quote: #000000;
+  --prose-code-bg: #ececec;
+}
+
+[data-reader-theme='true-black'] {
+  --n-50: #000000;
+  --n-100: #050505;
+  --n-150: #0a0a0a;
+  --n-200: #141414;
+  --n-300: #1f1f1f;
+  --n-400: #3a3a3a;
+  --n-500: #6b6b6b;
+  --n-600: #a0a0a0;
+  --n-700: #c8c8c8;
+  --n-800: #e0e0e0;
+  --n-900: #f2f2f2;
+  --n-950: #ffffff;
+  --accent: #9ec5ff;
+  --prose-rule: #1f1f1f;
+  --prose-muted: #6b6b6b;
+  --prose-quote: #c8c8c8;
+  --prose-code-bg: #0a0a0a;
+}

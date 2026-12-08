@@ -1,0 +1,49 @@
+# Nevarro background worker — BullMQ processors (email ingestion, digest,
+# unsubscribe tiers). Includes Chromium for the tier-3 Playwright unsubscribe.
+# Build context must be the repo root:
+#   docker build -f apps/api/Dockerfile.worker .
+#
+# Keep the BullMQ Playwright queue at concurrency 2 — each browser is ~300MB.
+
+FROM node:20-slim
+
+RUN apt-get update -y \
+  && apt-get install -y --no-install-recommends openssl ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+RUN corepack enable
+WORKDIR /app
+
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
+COPY apps/api/package.json apps/api/
+COPY apps/web/package.json apps/web/
+COPY apps/mobile/package.json apps/mobile/
+COPY apps/extension/package.json apps/extension/
+COPY packages/api-client/package.json packages/api-client/
+COPY packages/email/package.json packages/email/
+COPY packages/hooks/package.json packages/hooks/
+COPY packages/ui/package.json packages/ui/
+
+COPY apps/api/prisma apps/api/prisma
+
+RUN pnpm install --frozen-lockfile --filter @nevarro/api...
+
+# Chromium + its system libraries for the Playwright unsubscribe worker.
+RUN pnpm --filter @nevarro/api exec playwright install --with-deps chromium
+
+COPY apps/api apps/api
+COPY packages packages
+
+ENV NODE_ENV=production
+# Higher than the API's ceiling on purpose: this process runs the nightly CF
+# matrix rebuild and drives Chromium at concurrency 2. Same reasoning otherwise
+# — crash fast on a leak rather than degrade, and retunable without a rebuild.
+ENV NODE_OPTIONS="--max-old-space-size=1536"
+
+# No port — this service only consumes queues. Migrations are applied by the
+# API service on boot; the worker just connects.
+# `exec`d directly rather than through `pnpm run`, which does not forward
+# SIGTERM — the worker holds BullMQ leases and a Chromium pool, so a hard kill
+# strands in-flight jobs.
+WORKDIR /app/apps/api
+CMD ["node_modules/.bin/tsx", "src/workers/index.ts"]

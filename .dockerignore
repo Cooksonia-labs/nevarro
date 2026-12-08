@@ -1,0 +1,32 @@
+.git
+.github
+node_modules
+**/node_modules
+**/dist
+**/.turbo
+**/coverage
+**/test-results
+**/playwright-report
+apps/web/e2e-visual/**/*-snapshots
+apps/mobile
+!apps/mobile/package.json
+refs
+dev
+docs
+followups
+.claude
+.claude-flow
+**/.claude-flow
+# `.env` and `.env.*` match ONLY at the context root — Docker matches these
+# patterns against the full path from the build context, so `apps/api/.env` was
+# NOT excluded and got baked into the API and worker images. That file sets
+# NODE_ENV=development, and `load-env.ts` overwrites process.env from it at
+# startup, so a deployed container silently replaced every platform-provided
+# variable with a developer's local values AND disabled assertProductionReady
+# (which early-returns unless NODE_ENV === 'production'). The image booted
+# clean, pointed at localhost, using a dev JWT secret, with every guard off.
+# `**/` is what makes these match at any depth.
+**/.env
+**/.env.*
+!**/.env.example
+*.log

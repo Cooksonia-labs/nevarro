@@ -1,0 +1,16 @@
+-- The publication charges money for a subscription.
+--
+-- Publication-level on purpose. The only paid signal before this was
+-- `subscriptions.cost_cents_override`, which is written once at create and only
+-- when a reader picked a plan in the price portal. A tap from anywhere else --
+-- or a paid publication whose catalog entry carries an empty `plans` array --
+-- read as free, and the worker launched a browser at a paywall.
+--
+-- Measured across the catalog from clean egress: 8 of the 9 paid publications
+-- LOCATE a signup form, almost certainly a free-tier box beside the paywall.
+-- Filling one yields a 200 and a subscription that never delivers what the
+-- reader tapped.
+--
+-- Defaults false: unknown is not paid, and a wrong `true` would strand a free
+-- publication in a handoff nobody can complete.
+ALTER TABLE "newsletter_sources" ADD COLUMN "paid" BOOLEAN NOT NULL DEFAULT false;

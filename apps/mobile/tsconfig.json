@@ -1,0 +1,14 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "jsx": "react-jsx",
+    "paths": {
+      "@nevarro/api-client": ["../../packages/api-client/src/index.ts"],
+      "@nevarro/api-client/*": ["../../packages/api-client/src/*"],
+      "@nevarro/hooks": ["../../packages/hooks/src/index.ts"],
+      "@nevarro/hooks/*": ["../../packages/hooks/src/*"]
+    }
+  },
+  "include": ["app/**/*.ts", "app/**/*.tsx", "src/**/*.ts", "src/**/*.tsx"]
+}

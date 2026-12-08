@@ -1,0 +1,21 @@
+{
+  // The main tsconfig emits to `dist`, so tests can't just be added to its
+  // `include` — they'd be compiled into the build output. This is a
+  // check-only project over the same sources plus the suite.
+  //
+  // Without it, no test file in the repo was typechecked at all, and
+  // `@typescript-eslint/no-explicit-any` is off for `**/tests/**`, so lint
+  // didn't cover the gap either. A test could reference a deleted export, or
+  // build a `Config`-typed fixture missing half its required fields, and stay
+  // green until the moment it silently exercised the wrong thing.
+  //
+  // Run in CI by the Typecheck job (SECURITY-REVIEW F-19), so a test that
+  // references a deleted export, or a fixture missing a required field, fails
+  // the build. Locally:
+  //   pnpm --filter @nevarro/api typecheck:tests
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": ["src/**/*", "tests/**/*", "../../packages/email/src/**/*"]
+}

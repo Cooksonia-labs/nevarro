@@ -1,0 +1,12 @@
+-- Move existing MANUAL rows onto ASSISTED.
+--
+-- Separate from the migration that added the value because Postgres refuses to
+-- let a new enum value be used in the transaction that created it, and Prisma
+-- wraps each migration file in one. The previous migration committed the value;
+-- this one may now use it.
+--
+-- MANUAL meant "no amount of engineering removes it". That was wrong: a CAPTCHA
+-- is a request for a person, and rung 4 answers it with a page that opens with
+-- the reader's address ready. Nothing writes MANUAL any more — deriveServiceState
+-- cannot return it — so this is the last of them.
+UPDATE "newsletter_sources" SET "service_state" = 'ASSISTED' WHERE "service_state" = 'MANUAL';

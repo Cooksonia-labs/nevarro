@@ -1,0 +1,58 @@
+name: Bug report
+description: Something in Nevarro does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Security problems go through [SECURITY.md](../blob/main/SECURITY.md), not here.**
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to …
+        2. Click …
+        3. See …
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - nevarroapp.com (hosted)
+        - My own instance
+        - Local development
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Part of Nevarro
+      multiple: true
+      options:
+        - Web app
+        - API / worker
+        - Search service
+        - Inbound email
+        - Mobile app
+        - Browser extension
+        - Docs / self-hosting
+  - type: input
+    id: version
+    attributes:
+      label: Commit or browser
+      description: For your own instance, the commit you run. For the web app, your browser and version.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Remove any personal data, tokens or email addresses first.

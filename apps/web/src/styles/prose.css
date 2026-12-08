@@ -1,0 +1,398 @@
+/*
+ * Reading-prose styling for <Prose> from @nevarro/ui.
+ *
+ * Plain CSS (not @apply) so this file is portable to other React
+ * surfaces. Inherits size + base color from the wrapper class set on
+ * <Prose>. Selectors are designed to match the raw HTML coming out of
+ * the newsletter ingest pipeline and the web-clip extractor — no
+ * per-node className injection required.
+ */
+
+.prose-nevarro {
+  --prose-rule: var(--n-200, #e5e7eb);
+  --prose-muted: var(--text-muted, #475569);
+  --prose-quote: var(--n-700, #404040);
+  --prose-code-bg: var(--n-100, #f5f5f5);
+}
+
+html.dark .prose-nevarro {
+  --prose-rule: var(--n-200, #404040);
+  /*
+   * `--text-muted`, not `--n-500`. The token is n-600 in *both* themes because
+   * that is the AA-safe step; the dark ramp's n-500 (#64748B on #0B1220) is
+   * roughly 4.1:1 and fails for normal text, which CLAUDE.md rules out
+   * explicitly. It reached figcaptions and the endnote block, and the h5/h6
+   * rules added alongside would have inherited the same failure.
+   */
+  --prose-muted: var(--text-muted, #94a3b8);
+  --prose-quote: var(--n-700, #d4d4d4);
+  --prose-code-bg: var(--n-100, #262626);
+}
+
+/*
+ * Vertical rhythm, applied to the blocks themselves rather than with a
+ * direct-child sibling combinator.
+ *
+ * `> * + *` reached almost nothing in practice: every surface renders
+ * `<Prose><div dangerouslySetInnerHTML/></Prose>`, so the only direct child is
+ * that one wrapper and the whole document is a *grand*child. Layout tables make
+ * it worse — now that they collapse to block flow, real content sits several
+ * levels down inside `<td>`, and a depth-one rule cannot see it at all.
+ *
+ * Depth-independent margins do see it. Bottom margins on blocks, top margins on
+ * headings, and the tables themselves contribute nothing so their children keep
+ * their own spacing.
+ */
+.prose-nevarro :is(p, ul, ol, blockquote, pre, figure, hr, img) {
+  margin-bottom: 1em;
+}
+
+.prose-nevarro :is(h1, h2, h3, h4, h5, h6) {
+  margin-bottom: 0.4em;
+}
+
+.prose-nevarro > * + * {
+  margin-top: 1em;
+}
+
+.prose-nevarro h1,
+.prose-nevarro h2,
+.prose-nevarro h3,
+.prose-nevarro h4,
+.prose-nevarro h5,
+.prose-nevarro h6 {
+  font-family:
+    'Inter Variable',
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 1.6em;
+  line-height: 1.25;
+}
+
+.prose-nevarro h1 {
+  font-size: 1.75em;
+  margin-top: 0;
+}
+
+.prose-nevarro h2 {
+  font-size: 1.35em;
+}
+
+.prose-nevarro h3 {
+  font-size: 1.15em;
+}
+
+.prose-nevarro h4 {
+  font-size: 1em;
+}
+
+/*
+ * h5 and h6 both survive sanitization, and without these they fell back to the
+ * browser default — which is *smaller than body text* and bold, so a deep
+ * heading read as emphasised fine print. Same size as h4, separated by weight
+ * and colour instead.
+ */
+.prose-nevarro h5,
+.prose-nevarro h6 {
+  font-size: 1em;
+  color: var(--prose-muted);
+}
+
+.prose-nevarro h6 {
+  font-size: 0.9em;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/*
+ * Body rhythm. `line-height` comes from the `text-prose-*` step on <Prose>, so
+ * it is deliberately not set here — overriding it would break the size control.
+ * `text-wrap: pretty` keeps orphans off the last line; `overflow-wrap` stops a
+ * long unbroken URL — which newsletters are full of — from widening the column
+ * past its max-width and forcing the page to scroll sideways.
+ */
+.prose-nevarro p {
+  text-wrap: pretty;
+}
+
+.prose-nevarro p,
+.prose-nevarro li,
+.prose-nevarro td,
+.prose-nevarro blockquote {
+  overflow-wrap: break-word;
+}
+
+/* A paragraph that is only a link and only whitespace is layout residue. */
+.prose-nevarro p:empty {
+  display: none;
+}
+
+.prose-nevarro a {
+  color: var(--accent, #1f3a6b);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.prose-nevarro a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.prose-nevarro blockquote {
+  border-left: 2px solid var(--prose-rule);
+  padding-left: 1em;
+  color: var(--prose-quote);
+  font-style: italic;
+}
+
+.prose-nevarro ul,
+.prose-nevarro ol {
+  padding-left: 1.4em;
+}
+
+.prose-nevarro ul {
+  list-style: disc;
+}
+
+.prose-nevarro ol {
+  list-style: decimal;
+}
+
+.prose-nevarro li + li {
+  margin-top: 0.4em;
+}
+
+/* A nested list is part of its parent item, not a block after it — so it takes
+   the tight item spacing at both ends, not the 1em block margin. */
+.prose-nevarro li > ul,
+.prose-nevarro li > ol {
+  margin-top: 0.4em;
+  margin-bottom: 0.4em;
+}
+
+.prose-nevarro hr {
+  border: 0;
+  border-top: 1px solid var(--prose-rule);
+  margin: 2em 0;
+}
+
+.prose-nevarro code {
+  font-family: 'JetBrains Mono Variable', ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+  background: var(--prose-code-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+.prose-nevarro pre {
+  font-family: 'JetBrains Mono Variable', ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  line-height: 1.55;
+  background: var(--prose-code-bg);
+  padding: 1em 1.1em;
+  border-radius: 6px;
+  overflow-x: auto;
+  /*
+   * `overflow-x` alone does not bound the box. A `<pre>` is a block, so its
+   * width comes from its containing block — but inside the collapsed layout
+   * tables above, that chain can resolve to the content width of a long
+   * unbroken line rather than the column. `max-width: 100%` pins it to the
+   * column so the scrollbar appears on the block instead of on the page.
+   */
+  max-width: 100%;
+}
+
+.prose-nevarro pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+}
+
+/*
+ * Layout shift on decode is fixed in the sanitizer, not here.
+ *
+ * This block used to claim `aspect-ratio` reserved a box before the bytes
+ * landed. It never did — there was no such declaration, only the comment, and
+ * there could not have been a correct one: the sanitizer stripped `width` and
+ * `height`, so nothing here knew the ratio to reserve. Any value picked in CSS
+ * would have distorted every image that disagreed with it.
+ *
+ * `sanitize.ts` now keeps `width`/`height` on the allowlist (both are inert —
+ * no script vector, no URL), which restores the intrinsic size. Browsers derive
+ * `aspect-ratio` from those attributes themselves, so the box is reserved at the
+ * image's real ratio and `height: auto` still scales it down responsively.
+ *
+ * The muted background is what the reserved box looks like while empty — better
+ * than a flash of page colour that then fills.
+ */
+.prose-nevarro img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: var(--prose-code-bg);
+}
+
+/* Spacers and tracking remnants: never worth a reserved box or a background. */
+.prose-nevarro img[width='1'],
+.prose-nevarro img[height='1'] {
+  display: none;
+}
+
+.prose-nevarro figure {
+  margin: 1.5em 0;
+}
+
+.prose-nevarro figcaption {
+  font-family:
+    'Inter Variable',
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.85em;
+  color: var(--prose-muted);
+  text-align: center;
+  margin-top: 0.5em;
+}
+
+.prose-nevarro sup a,
+.prose-nevarro a.footnote-ref {
+  font-size: 0.75em;
+  text-decoration: none;
+  margin-left: 0.1em;
+}
+
+.prose-nevarro .footnotes,
+.prose-nevarro section[role='doc-endnotes'] {
+  margin-top: 2.5em;
+  padding-top: 1em;
+  border-top: 1px solid var(--prose-rule);
+  font-size: 0.9em;
+  color: var(--prose-muted);
+}
+
+/*
+ * Tables, and the single biggest source of visual noise in an emailed edition.
+ *
+ * Almost every newsletter is laid out with nested <table>/<tr>/<td> — that is
+ * how HTML email works, and the client sanitizer strips `width`, `align`,
+ * `bgcolor` and `cellpadding`, so what arrives is scaffolding with no
+ * presentation left on it. Styling all of it as a *data* table drew rules
+ * between the reader and the content: a horizontal line under every layout
+ * cell, cell padding indenting whole paragraphs, and a forced 100% width
+ * stretching single-column wrappers.
+ *
+ * So: layout tables collapse to ordinary block flow, and only tables that
+ * announce themselves as data — a <th> or a <caption>, which no email layout
+ * wrapper has — get borders, padding and the sans face.
+ *
+ * `:has()` is the mechanism, and it is available everywhere we ship (Baseline
+ * since 2023). A browser without it falls back to the block-flow rule, which is
+ * the safe direction: a data table reads as plain rows rather than a data table
+ * reading as a wall of lines.
+ */
+.prose-nevarro table {
+  display: block;
+  max-width: 100%;
+  border-collapse: collapse;
+}
+
+.prose-nevarro table tbody,
+.prose-nevarro table tr {
+  display: block;
+}
+
+.prose-nevarro table td {
+  display: block;
+  padding: 0;
+}
+
+/* Layout scaffolding contributes no rhythm of its own; its children keep theirs. */
+.prose-nevarro table,
+.prose-nevarro tbody,
+.prose-nevarro tr,
+.prose-nevarro td {
+  margin: 0;
+}
+
+/* A data table is a block in the flow, so it does get one. */
+.prose-nevarro table:has(th),
+.prose-nevarro table:has(caption) {
+  margin-bottom: 1em;
+}
+
+/*
+ * A real data table. Restores everything the block-flow rules above turned off.
+ *
+ * The table element stays `display: block` so that it is a scroll container.
+ * It previously read `display: table` with `overflow-x: auto`, and that pair
+ * does nothing: `overflow` applies to block containers, and a table box is not
+ * one — the declaration was silently dropped and a wide table went on widening
+ * the column and scrolling the whole page sideways.
+ *
+ * The table-internal children below are consecutive siblings, so the browser
+ * generates a single anonymous table box around them (CSS 2.1 §17.2.1). That
+ * anonymous box does the table layout and sizes to its content; the block
+ * element around it scrolls. `width: 100%` moves onto the row groups, since the
+ * element carrying it is no longer the table box.
+ */
+.prose-nevarro table:has(th),
+.prose-nevarro table:has(caption) {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  font-family:
+    'Inter Variable',
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.95em;
+}
+
+.prose-nevarro table:has(th) thead,
+.prose-nevarro table:has(caption) thead {
+  display: table-header-group;
+}
+
+.prose-nevarro table:has(th) tbody,
+.prose-nevarro table:has(caption) tbody {
+  display: table-row-group;
+}
+
+.prose-nevarro table:has(th) tr,
+.prose-nevarro table:has(caption) tr {
+  display: table-row;
+}
+
+.prose-nevarro table:has(th) th,
+.prose-nevarro table:has(th) td,
+.prose-nevarro table:has(caption) th,
+.prose-nevarro table:has(caption) td {
+  display: table-cell;
+  text-align: left;
+  padding: 0.55em 0.7em;
+  border-bottom: 1px solid var(--prose-rule);
+}
+
+.prose-nevarro th {
+  font-weight: 600;
+}
+
+.prose-nevarro caption {
+  font-size: 0.85em;
+  color: var(--prose-muted);
+  text-align: left;
+  padding-bottom: 0.5em;
+}
+
+/* No trailing gap under the last block. */
+.prose-nevarro > :last-child,
+.prose-nevarro > div > :last-child {
+  margin-bottom: 0;
+}

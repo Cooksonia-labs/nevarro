@@ -1,0 +1,88 @@
+/* Print rules for the printable surfaces: the stats pages
+   (/stats, /stats/advanced) and the reading view (/issue/:id).
+   Goal: a clean black-on-white sheet when the user hits Cmd+P.
+   On-screen chrome (headers, sign-out, date-range chips, CSV buttons,
+   reader top bar / rail / progress dot / TTS player) is hidden via
+   `print:hidden` Tailwind utilities in the page tree; the rules below
+   handle global tone plus the reader-specific layout reset, and a
+   shared <PrintFooter> stamps the brand mark on each printed sheet. */
+
+@media print {
+  /* Drop the warm-paper background and force a clean white sheet so
+     ink/toner doesn't waste on a tinted page. Keep our token vars
+     intact for borders, but flip the page surface to white and the
+     chart-paint variables to ink-friendly grayscale. */
+  html.dark {
+    /* When the user prints from dark mode, override to the light
+       palette so the page reads like paper, not a screenshot. */
+    --n-50: #ffffff;
+    --n-100: #f5f5f5;
+    --n-150: #ebebeb;
+    --n-200: #e2e2e2;
+    --n-300: #c9c9c9;
+    --n-400: #a8a8a8;
+    --n-500: #757575;
+    --n-600: #545454;
+    --n-700: #3a3a3a;
+    --n-800: #1e1e1e;
+    --n-900: #111111;
+    --n-950: #000000;
+    --accent: #2c3aa6;
+    --spend: #8a5b1a;
+    --success: #0c6b48;
+    --danger: #a51d1d;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  main {
+    /* Tighter than the screen layout so we don't waste a page on
+       padding. Page-break-inside avoid is applied per ChartFrame so
+       a section doesn't split awkwardly. */
+    padding: 0 !important;
+  }
+
+  /* recharts renders SVG by default — make sure it inks. */
+  svg {
+    color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* --- Reading view (/issue/:id) print rules (Task 4.14 step 6) ---
+     The reader <main> carries an inline `background: var(--n-50)` and a
+     `data-reader-theme` override; both must yield to a clean paper sheet.
+     The floating chrome (top bar, rail, progress dot, TTS player) is
+     hidden via `print:hidden` at each component, with the selectors
+     below as a backstop so a printed article is just title + prose +
+     brand mark. */
+  [data-testid='issue-page'] {
+    background: #ffffff !important;
+    color: #000000 !important;
+    min-height: 0 !important;
+  }
+
+  /* Collapse the article/rail grid to a single ink column and drop the
+     generous on-screen top/bottom padding reserved for the floating bar. */
+  [data-testid='issue-page'] > div {
+    display: block !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  [data-testid='issue-page'] article {
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  /* Backstop: never print the reader furniture even if a class drifts. */
+  [data-testid='reader-chrome'],
+  [data-testid='progress-dot'],
+  [data-testid='tts-mini-player'],
+  [data-testid='issue-page'] aside {
+    display: none !important;
+  }
+}

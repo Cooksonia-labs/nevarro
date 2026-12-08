@@ -1,0 +1,61 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+.next/
+.turbo/
+*.tsbuildinfo
+
+# Test artifacts
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# Prisma
+apps/api/prisma/*.db
+apps/api/prisma/*.db-journal
+apps/api/prisma/generated/
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Production deploy secrets staged for Railway — never commit
+.deploy-secrets.env
+
+# Secrets / keys (Sign in with Apple .p8, etc.) — never commit
+*.p8
+secrets/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Third-party reference code (read-only, not shipped)
+refs/
+
+# local .eml drop folder for the dev inbound stub (apps/api/src/dev/eml-watcher.js)
+dev/eml-drop/
+
+# Local AI-tooling session data — never commit
+.claude-flow/
+.claude/
+.playwright-mcp/

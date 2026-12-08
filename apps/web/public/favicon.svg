@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <style>
+    .bg { fill: #f8fafc }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0b1220 }
+    }
+  </style>
+  <rect class="bg" width="48" height="48" rx="11"/>
+  <g transform="translate(6.5 4.8) scale(0.2258) translate(-45 -25)">
+    <path d="M 45,25 L 95,25 L 95,195 L 45,195 Z" fill="#0061ff"/>
+    <path d="M 95,25 L 95,95 L 150,195 L 150,125 Z" fill="#0052d9"/>
+    <path d="M 150,25 L 172,25 L 200,53 L 200,195 L 150,195 Z" fill="#0061ff"/>
+    <path d="M 95,25 L 95,95 L 116,78 Z" fill="#0a2540"/>
+    <path d="M 150,195 L 150,125 L 129,142 Z" fill="#0a2540"/>
+    <path d="M 172,25 L 200,53 L 172,53 Z" fill="#bfd9ff"/>
+  </g>
+</svg>

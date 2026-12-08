@@ -1,0 +1,713 @@
+{
+  "measuredAt": "2026-09-01T17:55:40.028Z",
+  "client": "node undici fetch — the client newsletter-seed-service.ts guardedGet uses",
+  "honestUserAgent": "FlimsiFeed/1.0 (+https://nevarroapp.com)",
+  "note": "A parallel python3 urllib run of the identical URLs recovered more feeds. That difference is the client TLS/HTTP fingerprint, not the agent string, and python is not what production runs.",
+  "rows": [
+    {
+      "domain": "axios.com",
+      "verdict": "BOT_CHALLENGE",
+      "recovered": null,
+      "tried": [
+        {
+          "url": "https://axios.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://axios.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://axios.com/feed.xml",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://www.axios.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://www.axios.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        }
+      ]
+    },
+    {
+      "domain": "axios.com/newsletters/axios-pro-rata",
+      "verdict": "BOT_CHALLENGE",
+      "recovered": null,
+      "tried": [
+        {
+          "url": "https://axios.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://axios.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://axios.com/feed.xml",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://www.axios.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://www.axios.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        }
+      ]
+    },
+    {
+      "domain": "bloomberg.com",
+      "verdict": "STILL_403",
+      "recovered": null,
+      "tried": [
+        {
+          "url": "https://bloomberg.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": false
+        },
+        {
+          "url": "https://bloomberg.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": false
+        },
+        {
+          "url": "https://bloomberg.com/feed.xml",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": false
+        },
+        {
+          "url": "https://www.bloomberg.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": false
+        },
+        {
+          "url": "https://www.bloomberg.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": false
+        }
+      ]
+    },
+    {
+      "domain": "businessoffashion.com",
+      "verdict": "BOT_CHALLENGE",
+      "recovered": null,
+      "tried": [
+        {
+          "url": "https://businessoffashion.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://businessoffashion.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://businessoffashion.com/feed.xml",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://www.businessoffashion.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://www.businessoffashion.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        }
+      ]
+    },
+    {
+      "domain": "dezeen.com",
+      "verdict": "BOT_CHALLENGE",
+      "recovered": null,
+      "tried": [
+        {
+          "url": "https://dezeen.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://dezeen.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://dezeen.com/feed.xml",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://www.dezeen.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://www.dezeen.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        }
+      ]
+    },
+    {
+      "domain": "examine.com",
+      "verdict": "NO_FEED",
+      "recovered": null,
+      "tried": [
+        {
+          "url": "https://examine.com/feed",
+          "anonStatus": 429,
+          "honestStatus": 429,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": false
+        },
+        {
+          "url": "https://examine.com/rss",
+          "anonStatus": 429,
+          "honestStatus": 429,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": false
+        },
+        {
+          "url": "https://examine.com/feed.xml",
+          "anonStatus": 429,
+          "honestStatus": 429,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": false
+        },
+        {
+          "url": "https://www.examine.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 429,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": true
+        },
+        {
+          "url": "https://www.examine.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 429,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": true
+        }
+      ]
+    },
+    {
+      "domain": "join1440.com",
+      "verdict": "BOT_CHALLENGE",
+      "recovered": null,
+      "tried": [
+        {
+          "url": "https://join1440.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://join1440.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://join1440.com/feed.xml",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://www.join1440.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://www.join1440.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        }
+      ]
+    },
+    {
+      "domain": "moneysavingexpert.com",
+      "verdict": "BOT_CHALLENGE",
+      "recovered": null,
+      "tried": [
+        {
+          "url": "https://moneysavingexpert.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://moneysavingexpert.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://moneysavingexpert.com/feed.xml",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://www.moneysavingexpert.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://www.moneysavingexpert.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        }
+      ]
+    },
+    {
+      "domain": "morningbrew.com",
+      "verdict": "BOT_CHALLENGE",
+      "recovered": null,
+      "tried": [
+        {
+          "url": "https://morningbrew.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://morningbrew.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://morningbrew.com/feed.xml",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://www.morningbrew.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://www.morningbrew.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        }
+      ]
+    },
+    {
+      "domain": "techinasia.com",
+      "verdict": "STILL_403",
+      "recovered": null,
+      "tried": [
+        {
+          "url": "https://techinasia.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": false
+        },
+        {
+          "url": "https://techinasia.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": false
+        },
+        {
+          "url": "https://techinasia.com/feed.xml",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": false
+        },
+        {
+          "url": "https://www.techinasia.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": false
+        },
+        {
+          "url": "https://www.techinasia.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": false
+        }
+      ]
+    },
+    {
+      "domain": "thehustle.co",
+      "verdict": "STILL_403",
+      "recovered": null,
+      "tried": [
+        {
+          "url": "https://thehustle.co/feed",
+          "anonStatus": 404,
+          "honestStatus": 404,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": false
+        },
+        {
+          "url": "https://thehustle.co/rss",
+          "anonStatus": 404,
+          "honestStatus": 404,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": false
+        },
+        {
+          "url": "https://thehustle.co/feed.xml",
+          "anonStatus": 404,
+          "honestStatus": 404,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": false
+        },
+        {
+          "url": "https://www.thehustle.co/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": false
+        },
+        {
+          "url": "https://www.thehustle.co/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": false
+        }
+      ]
+    },
+    {
+      "domain": "theinformation.com",
+      "verdict": "BOT_CHALLENGE",
+      "recovered": null,
+      "tried": [
+        {
+          "url": "https://theinformation.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": false
+        },
+        {
+          "url": "https://theinformation.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://theinformation.com/feed.xml",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": false
+        },
+        {
+          "url": "https://www.theinformation.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": false
+        },
+        {
+          "url": "https://www.theinformation.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 404,
+          "honestIsFeed": false,
+          "honestIsChallenge": false,
+          "differs": true
+        }
+      ]
+    },
+    {
+      "domain": "thepourover.org",
+      "verdict": "BOT_CHALLENGE",
+      "recovered": null,
+      "tried": [
+        {
+          "url": "https://thepourover.org/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://thepourover.org/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://thepourover.org/feed.xml",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://www.thepourover.org/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://www.thepourover.org/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        }
+      ]
+    },
+    {
+      "domain": "theresanaiforthat.com",
+      "verdict": "BOT_CHALLENGE",
+      "recovered": null,
+      "tried": [
+        {
+          "url": "https://theresanaiforthat.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://theresanaiforthat.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://theresanaiforthat.com/feed.xml",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://www.theresanaiforthat.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://www.theresanaiforthat.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        }
+      ]
+    },
+    {
+      "domain": "tokyodev.com",
+      "verdict": "BOT_CHALLENGE",
+      "recovered": null,
+      "tried": [
+        {
+          "url": "https://tokyodev.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://tokyodev.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://tokyodev.com/feed.xml",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://www.tokyodev.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        },
+        {
+          "url": "https://www.tokyodev.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "honestIsFeed": false,
+          "honestIsChallenge": true,
+          "differs": false
+        }
+      ]
+    }
+  ]
+}

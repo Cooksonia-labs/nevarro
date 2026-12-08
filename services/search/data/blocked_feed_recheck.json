@@ -1,0 +1,604 @@
+{
+  "measuredAt": "2026-09-01T17:42:15.540390+00:00",
+  "reason": "BLOCKED_403",
+  "selfCheckPassed": true,
+  "arms": {
+    "anon": "urllib default (Python-urllib/3.x)",
+    "honest": "FlimsiFeed/1.0 (+https://nevarroapp.com)"
+  },
+  "note": "Differential: each candidate feed URL fetched twice, identical except User-Agent. Measured from a laptop IP; a datacentre IP may see different WAF behaviour in either direction.",
+  "rows": [
+    {
+      "domain": "axios.com",
+      "candidates": [
+        {
+          "url": "https://axios.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 404,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": true
+        },
+        {
+          "url": "https://axios.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 404,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": true
+        },
+        {
+          "url": "https://axios.com/feed.xml",
+          "anonStatus": 403,
+          "honestStatus": 404,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": true
+        },
+        {
+          "url": "https://www.axios.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 404,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": true
+        },
+        {
+          "url": "https://www.axios.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 404,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": true
+        }
+      ],
+      "declaredFeeds": [],
+      "verdict": "NO_FEED",
+      "homeStatus": 200
+    },
+    {
+      "domain": "axios.com/newsletters/axios-pro-rata",
+      "candidates": [
+        {
+          "url": "https://axios.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 404,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": true
+        },
+        {
+          "url": "https://axios.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 404,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": true
+        },
+        {
+          "url": "https://axios.com/feed.xml",
+          "anonStatus": 403,
+          "honestStatus": 404,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": true
+        },
+        {
+          "url": "https://www.axios.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 404,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": true
+        },
+        {
+          "url": "https://www.axios.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 404,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": true
+        }
+      ],
+      "declaredFeeds": [],
+      "verdict": "NO_FEED",
+      "homeStatus": 200
+    },
+    {
+      "domain": "bloomberg.com",
+      "candidates": [
+        {
+          "url": "https://bloomberg.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://bloomberg.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://bloomberg.com/feed.xml",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://www.bloomberg.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://www.bloomberg.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        }
+      ],
+      "declaredFeeds": [],
+      "verdict": "STILL_403",
+      "homeStatus": 403
+    },
+    {
+      "domain": "businessoffashion.com",
+      "candidates": [
+        {
+          "url": "https://www.businessoffashion.com/arc/outboundfeeds/rss/",
+          "anonStatus": 403,
+          "honestStatus": 200,
+          "anonIsFeed": false,
+          "honestIsFeed": true,
+          "differs": true
+        }
+      ],
+      "declaredFeeds": ["https://www.businessoffashion.com/arc/outboundfeeds/rss/"],
+      "verdict": "FEED_RECOVERED",
+      "homeStatus": 200
+    },
+    {
+      "domain": "dezeen.com",
+      "candidates": [
+        {
+          "url": "https://dezeen.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 200,
+          "anonIsFeed": false,
+          "honestIsFeed": true,
+          "differs": true
+        }
+      ],
+      "declaredFeeds": [],
+      "verdict": "FEED_RECOVERED",
+      "homeStatus": 200
+    },
+    {
+      "domain": "examine.com",
+      "candidates": [
+        {
+          "url": "https://examine.com/feed",
+          "anonStatus": 429,
+          "honestStatus": 429,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://examine.com/rss",
+          "anonStatus": 429,
+          "honestStatus": 429,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://examine.com/feed.xml",
+          "anonStatus": 429,
+          "honestStatus": 429,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://www.examine.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 429,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": true
+        },
+        {
+          "url": "https://www.examine.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 429,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": true
+        }
+      ],
+      "declaredFeeds": [],
+      "verdict": "NO_FEED",
+      "homeStatus": 429
+    },
+    {
+      "domain": "join1440.com",
+      "candidates": [
+        {
+          "url": "https://join1440.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://join1440.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://join1440.com/feed.xml",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://www.join1440.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://www.join1440.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        }
+      ],
+      "declaredFeeds": [],
+      "verdict": "STILL_403",
+      "homeStatus": 403
+    },
+    {
+      "domain": "moneysavingexpert.com",
+      "candidates": [
+        {
+          "url": "https://moneysavingexpert.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 404,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": true
+        },
+        {
+          "url": "https://moneysavingexpert.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://moneysavingexpert.com/feed.xml",
+          "anonStatus": 403,
+          "honestStatus": 404,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": true
+        },
+        {
+          "url": "https://www.moneysavingexpert.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 404,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": true
+        },
+        {
+          "url": "https://www.moneysavingexpert.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 404,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": true
+        }
+      ],
+      "declaredFeeds": [],
+      "verdict": "STILL_403",
+      "homeStatus": 200
+    },
+    {
+      "domain": "morningbrew.com",
+      "candidates": [
+        {
+          "url": "https://morningbrew.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://morningbrew.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://morningbrew.com/feed.xml",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://www.morningbrew.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://www.morningbrew.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        }
+      ],
+      "declaredFeeds": [],
+      "verdict": "STILL_403",
+      "homeStatus": 403
+    },
+    {
+      "domain": "techinasia.com",
+      "candidates": [
+        {
+          "url": "https://techinasia.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://techinasia.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://techinasia.com/feed.xml",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://www.techinasia.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://www.techinasia.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        }
+      ],
+      "declaredFeeds": [],
+      "verdict": "STILL_403",
+      "homeStatus": 403
+    },
+    {
+      "domain": "thehustle.co",
+      "candidates": [
+        {
+          "url": "https://thehustle.co/feed",
+          "anonStatus": 403,
+          "honestStatus": 404,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": true
+        },
+        {
+          "url": "https://thehustle.co/rss",
+          "anonStatus": 403,
+          "honestStatus": 404,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": true
+        },
+        {
+          "url": "https://thehustle.co/feed.xml",
+          "anonStatus": 403,
+          "honestStatus": 404,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": true
+        },
+        {
+          "url": "https://www.thehustle.co/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://www.thehustle.co/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        }
+      ],
+      "declaredFeeds": [],
+      "verdict": "STILL_403",
+      "homeStatus": 200
+    },
+    {
+      "domain": "theinformation.com",
+      "candidates": [
+        {
+          "url": "https://theinformation.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 200,
+          "anonIsFeed": false,
+          "honestIsFeed": true,
+          "differs": true
+        }
+      ],
+      "declaredFeeds": [],
+      "verdict": "FEED_RECOVERED",
+      "homeStatus": 403
+    },
+    {
+      "domain": "thepourover.org",
+      "candidates": [
+        {
+          "url": "https://thepourover.org/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://thepourover.org/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://thepourover.org/feed.xml",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://www.thepourover.org/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://www.thepourover.org/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        }
+      ],
+      "declaredFeeds": [],
+      "verdict": "STILL_403",
+      "homeStatus": 403
+    },
+    {
+      "domain": "theresanaiforthat.com",
+      "candidates": [
+        {
+          "url": "https://theresanaiforthat.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        },
+        {
+          "url": "https://theresanaiforthat.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 200,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": true
+        },
+        {
+          "url": "https://theresanaiforthat.com/feed.xml",
+          "anonStatus": 403,
+          "honestStatus": 404,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": true
+        },
+        {
+          "url": "https://www.theresanaiforthat.com/feed",
+          "anonStatus": 403,
+          "honestStatus": 200,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": true
+        },
+        {
+          "url": "https://www.theresanaiforthat.com/rss",
+          "anonStatus": 403,
+          "honestStatus": 403,
+          "anonIsFeed": false,
+          "honestIsFeed": false,
+          "differs": false
+        }
+      ],
+      "declaredFeeds": [],
+      "verdict": "STILL_403",
+      "homeStatus": 200
+    },
+    {
+      "domain": "tokyodev.com",
+      "candidates": [
+        {
+          "url": "https://www.tokyodev.com/atom.xml",
+          "anonStatus": 403,
+          "honestStatus": 200,
+          "anonIsFeed": false,
+          "honestIsFeed": true,
+          "differs": true
+        }
+      ],
+      "declaredFeeds": ["https://www.tokyodev.com/atom.xml"],
+      "verdict": "FEED_RECOVERED",
+      "homeStatus": 200
+    }
+  ]
+}

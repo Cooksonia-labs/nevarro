@@ -1,0 +1,24 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+PyJWT==2.15.0
+# ES256 session verification (JWT_PUBLIC_KEY). PyJWT needs it for any
+# asymmetric algorithm and does not pull it in itself.
+cryptography==44.0.3
+rank-bm25==0.2.2
+psycopg[binary]==3.2.3
+model2vec==0.8.2
+# Declared explicitly even though model2vec and rank-bm25 both pull it in.
+# `embeddings.cosine_all` imports it directly on the ranking path, so it is a
+# real dependency of ours; leaving it transitive means a model2vec bump that
+# dropped or re-pinned it would break search ranking rather than the model load,
+# which is not where anyone would look.
+numpy>=1.26,<3
+
+boto3==1.43.29
+typesense==2.0.0
+# Headless rendering for JS-heavy harvest pages (Substack/beehiiv). Used only by
+# the crawl job; the crawler degrades to plain HTTP when the browser isn't
+# installed. Prod crawler image must also run `playwright install chromium`.
+playwright==1.49.1

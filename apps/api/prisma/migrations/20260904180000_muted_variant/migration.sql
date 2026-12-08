@@ -1,0 +1,26 @@
+-- A publisher variant the reader did not ask for -- stored, never surfaced.
+--
+-- Some publishers send more than one product from the same address, so there is
+-- no catalog row to unsubscribe from: the sender is the same, only the contents
+-- differ. `services/email/muted-variants.ts` matches those at ingest against a
+-- table of (senderDomain, matchField, pattern) rules, scoped so a rule can only
+-- ever silence mail from the publisher it was written for.
+--
+-- Suppression, not deletion. The `raw_inbound_emails` row and this row are both
+-- written in full and the stored HTML is uploaded as usual; only the surfaces
+-- that *offer* editions exclude it -- the inbox list and its counts, the list
+-- serializer, Top pick, the digest, and the Typesense `discoverable` field.
+-- Reads by explicit id still resolve, so a reader holding a link still gets
+-- their mail. Deleting publisher mail is irreversible and buys nothing: a
+-- mistaken rule is one UPDATE away from being undone, where a delete would have
+-- destroyed editions we cannot re-fetch.
+--
+-- Defaults false: an edition is shown unless a rule positively identified it.
+-- Absence of evidence must never suppress a reader's mail, which is the same
+-- reason the matcher refuses to match on an absent header.
+--
+-- No index. The flag is only ever an extra predicate on queries already scoped
+-- by sender and ordered by `received_at`, and muted editions are a small
+-- minority of the table -- a standalone low-cardinality boolean index would not
+-- be chosen by the planner.
+ALTER TABLE "newsletter_issues" ADD COLUMN "muted_variant" BOOLEAN NOT NULL DEFAULT false;

@@ -1,0 +1,51 @@
+{
+  "_comment": "Directed citation edges among seed newsletters: citer domain -> domains it links/cites. Curated to reflect real-world reference patterns (aggregators cite primary sources; primary sources cite each other). Phase 6's crawler augments this from links in stored issues.",
+  "tldr.tech": [
+    "stratechery.com",
+    "theinformation.com",
+    "platformer.news",
+    "bigtechnology.com",
+    "ben-evans.com",
+    "deeplearning.ai"
+  ],
+  "hackernewsletter.com": [
+    "stratechery.com",
+    "pragmaticengineer.com",
+    "bitsaboutmoney.com",
+    "marginalrevolution.com",
+    "astralcodexten.com"
+  ],
+  "thebrowser.com": [
+    "marginalrevolution.com",
+    "astralcodexten.com",
+    "bitsaboutmoney.com",
+    "whyisthisinteresting.substack.com"
+  ],
+  "morningbrew.com": ["stratechery.com", "theinformation.com", "bloomberg.com"],
+  "thehustle.co": ["stratechery.com", "notboring.co", "theinformation.com"],
+  "ben-evans.com": ["stratechery.com", "theinformation.com", "platformer.news"],
+  "notboring.co": ["stratechery.com", "thediff.co", "ben-evans.com", "bitsaboutmoney.com"],
+  "thediff.co": [
+    "stratechery.com",
+    "bloomberg.com",
+    "marginalrevolution.com",
+    "bitsaboutmoney.com"
+  ],
+  "platformer.news": ["stratechery.com", "theinformation.com", "garbageday.email"],
+  "bigtechnology.com": ["stratechery.com", "theinformation.com", "platformer.news"],
+  "garbageday.email": ["platformer.news", "astralcodexten.com"],
+  "nodeweekly.com": ["javascriptweekly.com", "reactnewsletter.com", "pragmaticengineer.com"],
+  "javascriptweekly.com": ["reactnewsletter.com", "css-weekly.com", "nodeweekly.com"],
+  "reactnewsletter.com": ["javascriptweekly.com", "css-weekly.com"],
+  "css-weekly.com": ["javascriptweekly.com", "sidebar.io"],
+  "sidebar.io": ["css-weekly.com", "densediscovery.com"],
+  "densediscovery.com": ["sidebar.io"],
+  "importai.net": ["deeplearning.ai", "stratechery.com", "astralcodexten.com"],
+  "deeplearning.ai": ["importai.net"],
+  "astralcodexten.com": ["marginalrevolution.com"],
+  "marginalrevolution.com": ["astralcodexten.com", "bitsaboutmoney.com"],
+  "bitsaboutmoney.com": ["bloomberg.com", "thediff.co"],
+  "whyisthisinteresting.substack.com": ["thebrowser.com", "marginalrevolution.com"],
+  "axios.com": ["stratechery.com", "theinformation.com", "bloomberg.com"],
+  "defector.com": ["garbageday.email"]
+}

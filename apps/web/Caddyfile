@@ -1,0 +1,307 @@
+# Serves the built SPA. PORT is injected by the platform (Railway); default
+# to 8080 for local runs.
+:{$PORT:8080} {
+	root * /srv
+	encode gzip zstd
+
+	# Baseline security headers for every response. The CSP below is ENFORCING as
+	# of 2026-08-31, having spent its life as Report-Only.
+	#
+	# Why it matters here specifically: the reader injects publisher-authored HTML
+	# into the page with `dangerouslySetInnerHTML` (IssuePage.tsx,
+	# ReaderOverlay.tsx). Until now the client-side DOMPurify pass was the *only*
+	# thing between a hostile newsletter and a reader's session, so one sanitizer
+	# bypass was total. This is the second line of defence that makes a bypass
+	# survivable rather than fatal.
+	#
+	# It was promoted on evidence, not on a guess. The violations were measured
+	# against real traffic first — 6 on every public route, all of them script
+	# sources — then each was resolved at the source (two SHA-256 hashes, one
+	# allowlisted PostHog host, Zod's eval probe disabled) and re-measured to 0
+	# across seven public and nine authenticated routes.
+	#
+	# A collector now exists (`report-uri` below → the API's /csp-report), so this
+	# is monitored rather than merely declared. That
+	# ordering was the point: an unwatched policy collects nothing, and enforcing
+	# without a collector means the first thing it breaks is invisible.
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+		# Reports go to `report-uri` ONLY, and that is a measured decision rather
+		# than an oversight — the intent was to ship `report-to` with `report-uri`
+		# as the legacy fallback, which is the usual advice.
+		#
+		# It does not work. Chromium suppresses `report-uri` whenever `report-to`
+		# is also present, and `report-to` itself delivered nothing. Measured three
+		# ways against a local collector, triggering a real violation:
+		#
+		#   report-uri only   →  1 report   (application/csp-report)
+		#   report-to  only   →  0
+		#   both              →  0          ← the "correct" config, collecting nothing
+		#
+		# Identical over http and https, with the page left open 90s and again
+		# after close, so it is neither a secure-context nor a batching-delay
+		# effect. Declaring both would have produced exactly the failure this whole
+		# sequence was ordered to avoid: an enforcing policy nobody is watching.
+		#
+		# Caveat on the evidence: measured in headless Chromium, which may disable
+		# the Reporting API. This is not proof `report-to` is broken everywhere —
+		# only that it cannot be verified here while demonstrably disabling the
+		# mechanism that can. Revisit by adding `report-to` alone and confirming
+		# reports still arrive BEFORE removing `report-uri`, never the reverse.
+		#
+		# The collector redacts share tokens out of the URIs before logging; see
+		# apps/api/src/routes/csp-report.ts.
+		# `style-src` needs 'unsafe-inline': the app sets inline style attributes
+		# (per-toast --accent-line, virtualiser row transforms). `img-src` and
+		# `connect-src` allow https: because the API, image proxy and search
+		# service are all on sibling origins that are not known at build time.
+		#
+		# `script-src` carries one SHA-256 hash, deliberately NOT 'unsafe-inline'.
+		# A hash permits exactly one known script; 'unsafe-inline' would permit
+		# every inline script including one an XSS injects, which is most of what
+		# a script-src is for.
+		#
+		#   YeAYGa…  index.html anti-FOUC theme bootstrap. Runs before first paint
+		#            so the app never flashes the wrong theme.
+		#
+		# PostHog is no longer inline: src/lib/analytics.ts loads it only when the
+		# build sets VITE_POSTHOG_KEY, and injects array.js from
+		# us-assets.i.posthog.com — hence that host in the allowlist. A deployment
+		# using another PostHog region or a self-hosted PostHog adds its own host.
+		#
+		# THESE HASHES ARE CONTENT-EXACT. Edit the inline script by one byte —
+		# including whitespace — and the browser refuses it. Now that this header
+		# ENFORCES, that failure is no longer silent: it kills the anti-FOUC theme
+		# script and shows a wrong-theme flash on first paint, which looks like a
+		# CSS bug nowhere near the CSP. Pinned by `tests/csp-inline-hashes.test.ts`,
+		# which recomputes it from index.html and fails if they drift.
+		#
+		# ENFORCING as of 2026-08-31, on measurement rather than on a guess. Before
+		# the hashes: 6 violations on every public route. After, verified against a
+		# real build served behind this exact header: 0 on the seven public routes
+		# and 0 on nine authenticated routes including the reader with hostile
+		# publisher HTML rendered into it.
+		#
+		# `script-src 'self'` also blocks `eval`, which Zod probes for — silenced at
+		# the source via `config({ jitless: true })` in src/lib/zod-config.ts rather
+		# than by adding 'unsafe-eval' here.
+		#
+		# static.cloudflareinsights.com is deliberately NOT allowed. That beacon was
+		# injected by the Cloudflare proxy, not by this repo, and it was collecting
+		# `/s/<token>` share paths — Web Analytics is being switched off rather than
+		# allowlisted. If it reappears, this policy blocks it and the collector says so.
+		#
+		# Known accepted residual: a newsletter carrying a plain `http:` asset trips
+		# img-src. Worst case is one broken image, and browsers block mixed content
+		# on https pages independently of us. The collector makes it visible.
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-YeAYGa6uFb8KO68kGwI2LnqEP38eQ7tYwMoVy7YMdWI=' https://us-assets.i.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; frame-src 'self' blob: data:; media-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; report-uri {$CSP_REPORT_URI:https://api.nevarroapp.com/csp-report}"
+		# Don't advertise the server software.
+		-Server
+	}
+
+	# Hashed build assets are content-addressed, so they are safe forever.
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	# EVERYTHING ELSE is a stable URL whose CONTENT changes on deploy: the
+	# pre-rendered pages, index.html, robots.txt, sitemap.xml, sw.js, the icons.
+	#
+	# This replaces `header /index.html Cache-Control "no-cache"`, which matched
+	# only a LITERAL request for /index.html. `header` runs BEFORE try_files
+	# rewrites, so a request for `/` never matched it and was served with no
+	# Cache-Control at all — i.e. heuristically cached, for however long the
+	# browser felt like. That was survivable while index.html was an empty shell
+	# whose only job was to load a script. It stops being survivable here:
+	# /pricing.html now carries the page copy AND a hashed <script src> that the
+	# next deploy deletes, so a stale document is a white screen, not stale text.
+	# `no-cache` still permits a 304 against the ETag file_server already sends,
+	# so the cost is one conditional GET, not a re-download.
+	@mutable not path /assets/*
+	header @mutable Cache-Control "no-cache"
+
+	# ── www → apex ───────────────────────────────────────────────────────────
+	# Placed at the top for readability, not for correctness — Caddy sorts by its
+	# built-in DIRECTIVE ORDER, not by position in the file, and `redir` is
+	# ordered ahead of `handle`. Measured: moving this rule to the very end of the
+	# block still 301s. Do not "fix" a future rule by moving it up and assume that
+	# did anything.
+	#
+	# WHAT DOES BREAK IT is nesting it inside a `handle` block, because those are
+	# mutually exclusive and scoped to their own matcher. Also measured: with this
+	# rule inside `handle @spa`, `www/inbox` redirected but `www/pricing` returned
+	# 200 and SERVED THE APP — a second live origin for most of the site, which is
+	# the exact failure this rule exists to prevent. Keep it at site-block level.
+	#
+	# This site block listens on a PORT, not a hostname, so it answers for every
+	# Host the platform sends it. Without this rule, attaching `www` to the
+	# service would make `www` SERVE the app — two live origins for one site,
+	# splitting cookies and duplicating every page to a crawler.
+	# `scripts/verify-live.sh` §6 treats a 200 on `www` as a failure for exactly
+	# that reason, so the naive version trades one red check for another.
+	#
+	# `{uri}` carries the path AND the query. A redirect to the bare apex silently
+	# breaks every deep link, and §6 only checks `/`, so that bug would ship green.
+	#
+	# 301 rather than 302: the apex is the canonical host permanently, and a
+	# temporary redirect does not consolidate ranking signals.
+	#
+	# NOTE ON ORDERING — this rule must be DEPLOYED before `www.nevarroapp.com` is
+	# attached to the Railway service. Today `www` 404s because no service claims
+	# it; attaching it first would turn that 404 into a 200-serving second origin,
+	# which is worse. See followups/www-redirect-404.md.
+	@www host www.nevarroapp.com
+	redir @www https://nevarroapp.com{uri} 301
+
+	# ── Routing ──────────────────────────────────────────────────────────────
+	# Three shapes of request exist now, and `try_files {path} /index.html`
+	# answered all of them with 200 + the shell:
+	#
+	#   1. a pre-rendered public page     → a real .html file, 200
+	#   2. a real route, client-rendered  → serve the shell, 200
+	#   3. anything else                  → 404, for real
+	#
+	# So /pricingg, /prcing and every mistyped or truncated shared link was an
+	# indexable 200 duplicate of the home page, and no uptime check could tell a
+	# dead link from a live one. Search engines were being told this site has
+	# infinitely many pages, all of which are the same page.
+	#
+	# The @spa list is the routes the client router owns. It is pinned by
+	# tests/caddy-spa-fallback.test.ts, which reads src/routes.tsx and fails if a
+	# route is added there without a home here. That test is not optional
+	# bookkeeping: a missing entry means a hard refresh, deep link or pasted URL
+	# 404s on a route that exists — and for /s/<token> (a share link, the one URL
+	# shape strangers paste) and /reset-password (a single-use token) that is
+	# unrecoverable for the person holding it.
+	# A `*` token here is a promise that the segment is genuinely dynamic. Only
+	# /issue/:id, /s/:token, /stack/:token and /stacks/:id are. /settings/*,
+	# /stats/* and /admin/* were the obvious way to write those groups and they
+	# quietly reintroduced the bug this block fixes: /settings/nonsense matched
+	# the prefix, served the shell at 200, and the client rendered NotFound under
+	# a success status. Their children are a finite known list, so they are
+	# listed. The pinning test enforces the rule — a wildcard token must
+	# correspond to a route that actually takes a parameter.
+	#
+	# A pre-rendered route is NOT in this list, and must not be: @spa is matched
+	# first, so leaving /pricing here would serve the shell and the pre-rendered
+	# file would never be reached — a green build shipping a dead artefact. The
+	# pinning test asserts the two sets are disjoint.
+	# /discover is an ALIAS for the public directory, not a second copy of it.
+	#
+	# The discovery surface already lives at /newsletters — public search, browse
+	# by category, one page per publication, all pre-rendered and in sitemap.xml.
+	# Building a second search-and-browse page at /discover would put two URLs in
+	# front of one intent, which is the duplicate-content problem the directory
+	# work exists to avoid; and moving the pages to /discover would throw away
+	# whatever the 116 live /newsletters URLs have accumulated, for nothing.
+	#
+	# So: 301, permanent, at the edge. A client-side redirect would still hand a
+	# crawler a 200 and an empty shell to index before the JS ran.
+	#
+	# The query string is carried across explicitly. `redir` rewrites to exactly
+	# the target given, so without this /discover?q=investing would arrive at
+	# /newsletters having silently dropped the search — the one thing somebody
+	# pasting that link wanted. Two matchers rather than one because appending
+	# `?{query}` unconditionally leaves a bare `?` on every query-less hit, and a
+	# URL that differs from its own canonical by a trailing `?` is exactly the
+	# kind of fork this file keeps having to undo.
+	# Query-carrying variants come FIRST in each pair: Caddy takes the first
+	# matching `redir`, so the unconditional one would otherwise win and drop the
+	# query before the conditional one was ever consulted.
+	@discover_q {
+		path /discover /discover/
+		expression {query} != ""
+	}
+	redir @discover_q /newsletters?{query} 301
+
+	@discover_sub_q {
+		path_regexp discoverq ^/discover/(.+)$
+		expression {query} != ""
+	}
+	redir @discover_sub_q /newsletters/{re.discoverq.1}?{query} 301
+
+	redir /discover /newsletters 301
+	redir /discover/ /newsletters 301
+
+	@discover_sub path_regexp discover ^/discover/(.+)$
+	redir @discover_sub /newsletters/{re.discover.1} 301
+
+	# `/` is pre-rendered into index.html and handled explicitly rather than left
+	# to file_server's directory-index behaviour, because the `not file` matcher
+	# below treats a directory ambiguously and a wrong answer there 404s the home
+	# page. Explicit beats clever for the busiest URL on the site.
+	handle / {
+		rewrite * /index.html
+		file_server
+	}
+
+	@spa path /forgot-password /reset-password /inbox /home /issue/* /s/* /stack/* /creator/* /recommendations /stats /stats/advanced /subscriptions /stacks/* /settings /settings/digest /admin/editorial /admin/feedback /admin/newsletter-requests /admin/senders /onboarding /landing /waitlist /dashboard /publishers/request
+	handle @spa {
+		# app.html, NOT index.html. index.html is the pre-rendered home page now,
+		# so serving it here would paint the marketing hero for a frame on every
+		# hard refresh of /inbox or /settings before React wiped it — main.tsx
+		# mounts with createRoot, not hydrateRoot, so the pre-rendered DOM is
+		# discarded rather than adopted. Two different documents, two names.
+		rewrite * /app.html
+		file_server
+	}
+
+	handle {
+		# `{path}.html` is the pre-rendered page; `{path}` is a hashed asset or a
+		# public/ file. Flat files (pricing.html) rather than directories
+		# (pricing/index.html) on purpose: try_files stats a directory as
+		# existing, so file_server would answer /pricing with a 301 adding a
+		# trailing slash — forking the live URL away from the /pricing in
+		# sitemap.xml and from the canonical the page itself claims.
+		#
+		# `.html` is tried FIRST, and the order is load-bearing rather than
+		# stylistic. The directory pages nest — dist/newsletters/ai.html,
+		# dist/newsletter/stratechery.html — which makes dist/newsletters a real
+		# directory. With `{path}` first, a request for /newsletters would match
+		# that directory, and file_server would 301 to /newsletters/, forking the
+		# index away from its own canonical and from the sitemap. Trying the file
+		# first means /newsletters resolves to newsletters.html and the directory
+		# is only ever reached via a path that names a file inside it.
+		#
+		# Nothing is lost the other way: /assets/index-abc.js has no .html
+		# sibling, so it falls through to {path} on the second candidate.
+		try_files {path}.html {path}
+
+		# Anything left is either a real file (hashed assets, robots.txt, the
+		# icons) or a path nobody routes. `not file` is how we tell them apart.
+		#
+		# This deliberately does NOT use `handle_errors`, which is the obvious
+		# way to write it. `handle_errors` runs in a separate chain that the
+		# `header` block above does not reach, so the 404 came back with no CSP,
+		# no HSTS, no X-Frame-Options and an advertised `Server: Caddy` — while
+		# still booting the entire SPA. An unknown path is the one URL an
+		# attacker fully controls, so it is the last response that should be the
+		# one without a Content-Security-Policy. Measured, not assumed: compare
+		# `curl -sI /pricing` with `curl -sI /nope` after touching this.
+		@missing not file
+		handle @missing {
+			# `status 404` is NOT optional. Without it Caddy writes 200 and we
+			# ship a page that says "Page not found" with a success status — the
+			# exact bug this block exists to fix, now invisible to everything
+			# except a human reading it. Assert with
+			# `curl -o /dev/null -w '%{http_code}'`, never a grep of the body:
+			# the body is byte-identical either way.
+			#
+			# /404.html is pre-rendered, so the branded NotFound is in the served
+			# bytes and no longer depends on JavaScript running. It deliberately
+			# claims no canonical: it renders for arbitrary URLs, and a canonical
+			# would tell a crawler every mistyped path is a real page.
+			rewrite * /404.html
+			file_server {
+				status 404
+			}
+		}
+
+		handle {
+			file_server
+		}
+	}
+}

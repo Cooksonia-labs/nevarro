@@ -1,0 +1,74 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: nevarro-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nevarro
+      POSTGRES_PASSWORD: nevarro
+      POSTGRES_DB: nevarro
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U nevarro -d nevarro']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: nevarro-redis
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Typesense — the newsletter catalog search backend (services/search). The
+  # search service indexes the catalog into it on startup and answers /discover
+  # from it. Point the search service at it with TYPESENSE_HOST=localhost +
+  # TYPESENSE_API_KEY (the dev key below). The service falls back to its
+  # in-memory BM25 index if this isn't running, so the inbox still works.
+  typesense:
+    image: typesense/typesense:27.1
+    container_name: nevarro-typesense
+    restart: unless-stopped
+    command: '--data-dir /data --api-key=nevarro-dev-typesense-key --enable-cors'
+    ports:
+      - '8108:8108'
+    volumes:
+      - typesense-data:/data
+
+  # Local S3-compatible object storage standing in for Cloudflare R2 in dev, so
+  # newsletter issue bodies are stored + served locally. Point the API at it
+  # with R2_ENDPOINT=http://localhost:9000 (+ matching R2_* creds). The API
+  # creates the bucket on boot (see ensureBucket in services/r2.ts), so no setup
+  # container is needed. Console at http://localhost:9001 (minioadmin/minioadmin).
+  minio:
+    image: minio/minio:latest
+    container_name: nevarro-minio
+    restart: unless-stopped
+    command: server /data --console-address ':9001'
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+      # Let the web app (localhost:5173) fetch presigned body URLs cross-origin.
+      MINIO_API_CORS_ALLOW_ORIGIN: '*'
+    ports:
+      - '9000:9000'
+      - '9001:9001'
+    volumes:
+      - minio-data:/data
+
+volumes:
+  postgres-data:
+  redis-data:
+  typesense-data:
+  minio-data:
