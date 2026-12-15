@@ -1,5 +1,19 @@
 # Nevarro
 
+## Product brief
+
+_The short, true summary of this product. Rhynia reads it to write outreach emails, so every line here must stay true. Do not promise anything that is not listed under "What it does today"._
+
+- **What it is:** Nevarro, a newsletter reader and discovery app. Subscribe inside Nevarro and issues arrive in a calm reading inbox, not your personal email.
+- **Who it is for:** people who read many newsletters.
+- **The problem:** newsletters crowd the personal inbox, leak your address and are hard to find, read and cancel.
+- **What it does today:** newsletter discovery and one-click subscribe; a separate delivery address with an alias per subscription; a long-form reader (themes, table of contents, footnotes); one-click unsubscribe; reading stats; what your paid newsletters cost; shareable Stacks; daily digest and weekly saved email; optional Ask (answers from your own newsletters, with citations).
+- **Not built or not proven yet:** the browser extension and the mobile app are in development and not in any store.
+- **Status:** live at nevarroapp.com.
+- **Price:** free, every feature for every account. Open source (AGPL-3.0); you can host your own copy.
+- **Never say:** that there is a paid plan, or that the extension or mobile app can be installed from a store.
+- **Website:** https://nevarroapp.com
+
 **A newsletter reader and discovery app.** Subscribe to newsletters inside Nevarro and their
 issues arrive in a calm reading inbox instead of your personal email.
 
